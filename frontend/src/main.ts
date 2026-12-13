@@ -1,0 +1,13 @@
+// SpaceFlyover
+// Copyright (C) 2026 雲際科技工作室(CLOUDXACT STUDIO)
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import { createApp } from 'vue'
+import App from './App.vue'
+import { router } from './router'
+import { initTheme } from './theme'
+import './style.css'
+
+initTheme()
+const app = createApp(App).use(router)
+void router.isReady().then(() => app.mount('#app'))

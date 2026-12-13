@@ -1,0 +1,43 @@
+{
+  "name": "spaceflyover-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc -b",
+    "lint": "eslint .",
+    "format": "prettier --write src/",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "apexcharts": "^8.4.0",
+    "satellite.js": "7.2.0",
+    "three": "0.187.0",
+    "topojson-client": "3.1.0",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0",
+    "vue3-apexcharts": "^1.11.3",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/three": "0.187.0",
+    "@types/topojson-client": "3.1.5",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/tsconfig": "^0.9.1",
+    "eslint": "^10.13.0",
+    "eslint-plugin-vue": "^10.11.1",
+    "jsdom": "^30.1.3",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.0",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5",
+    "vue-tsc": "^3.3.13"
+  }
+}
