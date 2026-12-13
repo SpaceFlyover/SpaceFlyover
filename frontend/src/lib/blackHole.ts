@@ -1,0 +1,716 @@
+// SpaceFlyover
+// Copyright (C) 2026 雲際科技工作室(CLOUDXACT STUDIO)
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import * as THREE from 'three'
+
+export const NOISE = `
+float hash3(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float noise3(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x),
+        mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x),
+        mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y),
+    f.z);
+}
+float fbm3(vec3 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += a * noise3(p);
+    p = p * 2.02 + vec3(1.7, 9.2, 3.1);
+    a *= 0.5;
+  }
+  return v;
+}
+`
+
+const LENS_VS = `
+varying vec3 vView;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vView = mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}`
+
+// 光線照史瓦西黑洞的重力彎曲，單位是史瓦西半徑
+const LENS_FS = `
+uniform vec3 camRel;
+uniform mat3 camRot;
+uniform vec3 nrm;
+uniform vec3 axis;
+uniform float time;
+uniform float rin;
+uniform float rout;
+uniform float glow;
+uniform float beam;
+uniform vec3 hot;
+uniform vec3 warm;
+uniform float steps;
+uniform float grain;
+uniform float fade;
+uniform float flare;
+uniform float flareAng;
+uniform float flareR;
+varying vec3 vView;
+${NOISE}
+vec4 disk(vec3 p, vec3 dir) {
+  float r = length(p);
+  if (r < rin || r > rout) return vec4(0.0);
+  vec3 by = cross(nrm, axis);
+  float a = atan(dot(p, by), dot(p, axis));
+  float ang = a - time * 2.2 / pow(r / rin, 1.5);
+  vec3 q = vec3(cos(ang) * r * 0.9, sin(ang) * r * 0.9, r * 6.0);
+  float n = fbm3(q);
+  float band = 0.78 + 0.22 * sin(r * 5.5 + n * 2.0) * sin(r * 1.7 + 1.3);
+  float streak = mix(band, 0.55 + 0.9 * pow(n, 2.0), grain);
+  float k = (r - rin) / (rout - rin);
+  float edge = smoothstep(0.0, 0.04, k) * (1.0 - smoothstep(0.7, 1.0, k));
+  vec3 v = normalize(cross(nrm, p));
+  float b = sqrt(0.5 / r);
+  float d = 1.0 / (1.0 - b * dot(v, -dir));
+  float boost = mix(1.0, d * d * d, beam);
+  float g = sqrt(max(0.0, 1.0 - 1.0 / r));
+  float hotness = pow(rin / r, 0.9);
+  vec3 c = mix(warm, hot, clamp(pow(rin / r, 1.5) * 1.4, 0.0, 1.0));
+  c = mix(c, vec3(0.75, 0.85, 1.0), clamp((boost - 1.6) * 0.25, 0.0, 0.5) * grain);
+  float I = glow * hotness * streak * boost * g * edge * 1.8;
+  I *= 1.0 + flare * 0.6 * exp(-(r - rin) / 3.0);
+  return vec4(c * I, clamp(I * 1.8, 0.0, 1.0));
+}
+void main() {
+  vec3 ro = camRel;
+  vec3 rd = normalize(camRot * vView);
+  float R = rout * 1.6;
+  float bq = dot(ro, rd);
+  float cq = dot(ro, ro) - R * R;
+  float hq = bq * bq - cq;
+  if (hq < 0.0) discard;
+  float t0 = max(0.0, -bq - sqrt(hq));
+  vec3 p = ro + rd * t0;
+  vec3 v = rd;
+  vec3 hv = cross(p, v);
+  float h2 = dot(hv, hv);
+  vec4 acc = vec4(0.0);
+  float side0 = dot(p, nrm);
+  vec3 spot = (axis * cos(flareAng) + cross(nrm, axis) * sin(flareAng)) * flareR + nrm * 0.3;
+  float minR = 1e9;
+  bool hole = false;
+  for (int i = 0; i < 260; i++) {
+    if (float(i) >= steps) break;
+    float r = length(p);
+    minR = min(minR, r);
+    if (r < 1.0) { hole = true; break; }
+    if (r > R + 0.5 && dot(p, v) > 0.0) break;
+    float dt = clamp(0.06 * r, 0.015, 0.8);
+    v += -1.5 * h2 * p / pow(r, 5.0) * dt;
+    vec3 np = p + v * dt;
+    if (flare > 0.0) {
+      vec3 ds = p - spot;
+      float e = flare * exp(-dot(ds, ds) / 1.2) * dt * 2.2;
+      acc.rgb += (1.0 - acc.a) * vec3(0.35, 0.6, 1.0) * e;
+      acc.a += (1.0 - acc.a) * clamp(e * 0.5, 0.0, 1.0);
+    }
+    float side = dot(np, nrm);
+    if (side * side0 < 0.0) {
+      vec3 hit = p + (np - p) * (side0 / (side0 - side));
+      vec4 dc = disk(hit, normalize(v));
+      acc.rgb += (1.0 - acc.a) * dc.rgb;
+      acc.a += (1.0 - acc.a) * dc.a;
+    }
+    side0 = side;
+    p = np;
+    if (acc.a > 0.98) break;
+  }
+  if (!hole) {
+    float ring = exp(-pow((minR - 1.52) * 9.0, 2.0)) * 0.9;
+    acc.rgb += (1.0 - acc.a) * hot * ring * glow;
+    acc.a += (1.0 - acc.a) * ring * 0.6;
+    acc.a = max(acc.a, smoothstep(4.2, 2.8, minR));
+  } else {
+    acc.a = 1.0;
+  }
+  vec3 col = 1.0 - exp(-acc.rgb * 1.5);
+  gl_FragColor = vec4(col, acc.a) * fade;
+}`
+
+export interface HoleOptions {
+  // 吸積盤的法線，世界座標
+  normal: THREE.Vector3
+  spin: number
+  feed: number
+  hot: string
+  warm: string
+  rout: number
+  grain?: number
+  fadeFar?: boolean
+}
+
+// lensHole 畫一個光線追蹤的黑洞。unit 是一個史瓦西半徑在場景裡的長度
+export function lensHole(o: HoleOptions) {
+  const rin = 3 - 0.8 * o.spin
+  const nrm = o.normal.clone().normalize()
+  const axis = new THREE.Vector3(1, 0, 0).cross(nrm)
+  if (axis.lengthSq() < 1e-4) axis.set(0, 0, 1).cross(nrm)
+  axis.normalize()
+  const weak = (navigator.hardwareConcurrency ?? 8) <= 4
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      camRel: { value: new THREE.Vector3() },
+      camRot: { value: new THREE.Matrix3() },
+      nrm: { value: nrm },
+      axis: { value: axis },
+      time: { value: 0 },
+      rin: { value: rin },
+      rout: { value: o.rout },
+      glow: { value: 0.5 + 0.5 * o.feed },
+      beam: { value: 0.35 + 0.5 * o.spin },
+      hot: { value: new THREE.Color(o.hot) },
+      warm: { value: new THREE.Color(o.warm) },
+      steps: { value: weak ? 120 : 220 },
+      grain: { value: o.grain ?? 1 },
+      fade: { value: 1 },
+      flare: { value: 0 },
+      flareAng: { value: 0 },
+      flareR: { value: 4 },
+    },
+    vertexShader: LENS_VS,
+    fragmentShader: LENS_FS,
+    transparent: true,
+    premultipliedAlpha: true,
+    depthWrite: false,
+    depthTest: false,
+    side: THREE.DoubleSide,
+  })
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat)
+  quad.frustumCulled = false
+  quad.renderOrder = 10
+  const v = new THREE.Vector3()
+  const ws = new THREE.Vector3()
+  return {
+    mesh: quad,
+    rout: o.rout,
+    // update 讓方框對著鏡頭並更新位置。unit 是場景長度
+    update(camera: THREE.Camera, t: number) {
+      quad.getWorldPosition(v)
+      const s = quad.parent ? quad.parent.getWorldScale(ws).x : 1
+      mat.uniforms.camRel!.value.copy(camera.position).sub(v).divideScalar(s)
+      mat.uniforms.camRot!.value.setFromMatrix4(camera.matrixWorld)
+      mat.uniforms.time!.value = t
+      const far = camera.position.distanceTo(v) / (o.rout * s)
+      const f = o.fadeFar ? Math.min(1, Math.max(0, (14 - far) / 8)) : 1
+      mat.uniforms.fade!.value = f * f * (3 - 2 * f)
+      quad.visible = f > 0
+      quad.quaternion.copy(camera.quaternion)
+      if (quad.parent) {
+        const pq = quad.parent.getWorldQuaternion(new THREE.Quaternion()).invert()
+        quad.quaternion.premultiply(pq)
+      }
+      quad.scale.setScalar(o.rout * 1.7)
+    },
+    // setFlare 設定吸積盤上熱點的亮度和位置
+    setFlare(amount: number, angle: number, r: number) {
+      mat.uniforms.flare!.value = amount
+      mat.uniforms.flareAng!.value = angle
+      mat.uniforms.flareR!.value = r
+    },
+    dispose() {
+      quad.geometry.dispose()
+      mat.dispose()
+    },
+  }
+}
+
+export const STAR_VS = `
+uniform vec3 pull;
+uniform float stretch;
+varying vec3 vN;
+varying vec3 vP;
+varying vec3 vView;
+void main() {
+  vec3 n = normalize(position);
+  float c = dot(n, pull);
+  float lobe = pow(max(0.0, c), 2.6);
+  float along = c * 0.07 + lobe * stretch / length(position);
+  vec3 pos = position + pull * along * length(position);
+  vP = position;
+  float slope = 2.6 * pow(max(0.0, c), 1.6) * stretch / length(position) + 0.07;
+  vec3 tang = pull - n * c;
+  vN = normalize(normalMatrix * normalize(n - tang * slope * 0.5));
+  vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+  vView = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}`
+
+export const STAR_FS = `
+uniform float time;
+uniform vec3 base;
+uniform vec3 bright;
+varying vec3 vN;
+varying vec3 vP;
+varying vec3 vView;
+${NOISE}
+void main() {
+  float mu = max(dot(normalize(vN), normalize(vView)), 0.0);
+  vec3 q = normalize(vP) * 3.0;
+  float n = fbm3(q + vec3(0.0, time * 0.05, time * 0.03));
+  float m = fbm3(q * 4.0 - vec3(time * 0.1));
+  vec3 c = mix(base, bright, smoothstep(0.35, 0.75, n) * 0.8 + m * 0.3);
+  c *= 0.55 + 0.45 * pow(mu, 0.5);
+  c += bright * pow(1.0 - mu, 3.0) * 0.6;
+  gl_FragColor = vec4(c, 1.0);
+}`
+
+const HOT_FS = `
+uniform float time;
+uniform vec3 base;
+uniform vec3 bright;
+varying vec3 vN;
+varying vec3 vP;
+varying vec3 vView;
+${NOISE}
+void main() {
+  float mu = max(dot(normalize(vN), normalize(vView)), 0.0);
+  vec3 q = normalize(vP);
+  float g1 = fbm3(q * 5.0 + vec3(time * 0.03, 0.0, time * 0.02));
+  float g2 = fbm3(q * 22.0 - vec3(time * 0.07));
+  float g3 = fbm3(q * 60.0 + vec3(time * 0.1));
+  float m = clamp(0.25 + 0.6 * g1 + 0.45 * (g2 - 0.5) + 0.3 * (g3 - 0.5), 0.0, 1.0);
+  vec3 c = mix(base, bright, m * m * (3.0 - 2.0 * m));
+  c *= 0.7 + 0.45 * pow(mu, 0.6);
+  c += vec3(0.45, 0.75, 1.0) * pow(1.0 - mu, 3.0) * 1.2;
+  gl_FragColor = vec4(min(c, vec3(1.0)), 1.0);
+}`
+
+const JET_VS = `
+varying vec2 vU;
+void main() {
+  vU = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`
+
+const JET_FS = `
+uniform float time;
+varying vec2 vU;
+void main() {
+  float s = 1.0 - vU.y;
+  float edge = 1.0 - abs(vU.x - 0.5) * 2.0;
+  float knots = 0.55 + 0.45 * sin(s * 34.0 - time * 9.0);
+  float v = pow(edge, 3.0) * pow(1.0 - s, 1.6) * smoothstep(0.0, 0.03, s) * mix(1.0, knots, smoothstep(0.02, 0.15, s));
+  gl_FragColor = vec4(vec3(0.7, 0.85, 1.0) * v * 3.0, min(1.0, v * 2.0));
+}`
+
+const FLAT_VS = `
+varying vec2 vP;
+void main() {
+  vP = position.xy;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`
+
+const FLAT_FS = `
+uniform float time;
+uniform float rout;
+uniform vec3 hot;
+uniform vec3 warm;
+varying vec2 vP;
+${NOISE}
+void main() {
+  float r = length(vP) / rout;
+  float a = atan(vP.y, vP.x) - time * 0.6 / pow(max(r, 0.02), 1.5);
+  float n = fbm3(vec3(cos(a) * r * 6.0, sin(a) * r * 6.0, r * 14.0));
+  float I = pow(1.0 - r, 1.4) * (0.6 + 0.7 * n) * (1.0 - smoothstep(0.85, 1.0, r));
+  vec3 c = mix(warm, hot, pow(1.0 - r, 3.0));
+  gl_FragColor = vec4(c * I * 1.4, min(1.0, I * 1.4));
+}`
+
+// flatDisk 是看不出重力彎曲時的吸積盤
+function flatDisk(normal: THREE.Vector3, rout: number, hot: string, warm: string) {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 },
+      rout: { value: rout },
+      hot: { value: new THREE.Color(hot) },
+      warm: { value: new THREE.Color(warm) },
+    },
+    vertexShader: FLAT_VS,
+    fragmentShader: FLAT_FS,
+    transparent: true,
+    premultipliedAlpha: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+  })
+  const mesh = new THREE.Mesh(new THREE.RingGeometry(rout * 0.002, rout, 160, 1), mat)
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal)
+  return { mesh, mat }
+}
+
+function soft(color: string, opacity: number) {
+  const c = document.createElement('canvas')
+  c.width = c.height = 128
+  const g = c.getContext('2d')!
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+  r.addColorStop(0, 'rgba(255,255,255,0.8)')
+  r.addColorStop(0.3, 'rgba(255,255,255,0.25)')
+  r.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = r
+  g.fillRect(0, 0, 128, 128)
+  return new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(c),
+      color,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  )
+}
+
+export interface SpaceModel {
+  group: THREE.Group
+  // 標籤要離中心多遠，用模型單位
+  reach: number
+  tick(t: number, camera: THREE.Camera): void
+  dispose(): void
+  // trueSize 切換真實大小和放大顯示
+  trueSize?(on: boolean): void
+}
+
+function disposeAll(o: THREE.Object3D) {
+  o.traverse((c) => {
+    if (c instanceof THREE.Mesh || c instanceof THREE.Sprite || c instanceof THREE.Points) {
+      c.geometry.dispose()
+      const m = c.material as THREE.Material & { map?: THREE.Texture | null }
+      m.map?.dispose()
+      m.dispose()
+    }
+  })
+}
+
+// sgrA 是銀河中心的超大質量黑洞
+export function sgrA(): SpaceModel {
+  const group = new THREE.Group()
+  const hole = lensHole({
+    normal: new THREE.Vector3(0, 1, 0),
+    spin: 0.9,
+    feed: 1.5,
+    hot: '#fff8ec',
+    warm: '#e9a44a',
+    rout: 18,
+    grain: 0.15,
+  })
+  group.add(hole.mesh)
+  // X 射線閃焰。GRAVITY 2018 看到閃焰是繞著黑洞轉的熱點，離中心約 3.5 個史瓦西半徑
+  const rin = 3 - 0.8 * 0.9
+  const FR = 3.5
+  const EVERY = 14
+  let amount = 0
+  return {
+    group,
+    reach: 20,
+    tick: (t, cam) => {
+      const k = (t % EVERY) - 4
+      amount = k < 0 ? 0 : k < 0.6 ? k / 0.6 : Math.exp(-(k - 0.6) / 1.4)
+      const ang = (t * 2.2) / Math.pow(FR / rin, 1.5) + Math.floor(t / EVERY) * 2.1
+      hole.setFlare(amount > 0.01 ? amount : 0, ang, FR)
+      hole.update(cam, t)
+    },
+    dispose: () => {
+      hole.dispose()
+      disposeAll(group)
+    },
+  }
+}
+
+const M87_JET_VS = `
+varying float vY;
+varying float vFace;
+void main() {
+  vY = uv.y;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vec3 n = normalize(normalMatrix * normal);
+  vFace = abs(dot(n, normalize(-mv.xyz)));
+  gl_Position = projectionMatrix * mv;
+}`
+const M87_JET_FS = `
+uniform float time;
+uniform vec3 color;
+varying float vY;
+varying float vFace;
+void main() {
+  float fade = smoothstep(0.0, 0.06, vY) * pow(1.0 - vY, 1.6);
+  float knots = 0.65 + 0.35 * sin(vY * 38.0 - time * 2.4);
+  float a = fade * knots * pow(vFace, 2.5) * 0.9;
+  gl_FragColor = vec4(color * a, a);
+}`
+
+// m87 是 M87 星系中心的黑洞，2019 年事件視界望遠鏡拍到它的影子
+export function m87(tilt = new THREE.Vector3(0.3, 1, 0.2)): SpaceModel {
+  const group = new THREE.Group()
+  const normal = tilt.clone().normalize()
+  const hole = lensHole({
+    normal,
+    spin: 0.9,
+    feed: 1.2,
+    hot: '#fff3df',
+    warm: '#e58a35',
+    rout: 16,
+    grain: 0.6,
+  })
+  group.add(hole.mesh)
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { time: { value: 0 }, color: { value: new THREE.Color('#a8c6ff') } },
+    vertexShader: M87_JET_VS,
+    fragmentShader: M87_JET_FS,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+  })
+  const L = 140
+  const up = new THREE.Vector3(0, 1, 0)
+  for (const sign of [1, -1]) {
+    const g = new THREE.CylinderGeometry(7, 0.5, L, 40, 1, true)
+    g.translate(0, L / 2 + 2.5, 0)
+    const jet = new THREE.Mesh(g, mat)
+    jet.quaternion.setFromUnitVectors(up, normal.clone().multiplyScalar(sign))
+    jet.renderOrder = 11
+    jet.frustumCulled = false
+    group.add(jet)
+  }
+  return {
+    group,
+    reach: 20,
+    tick: (t, cam) => {
+      mat.uniforms.time!.value = t
+      hole.update(cam, t)
+    },
+    dispose: () => {
+      hole.dispose()
+      disposeAll(group)
+    },
+  }
+}
+
+// cygX1 是黑洞和藍超巨星 HDE 226868 組成的雙星
+export function cygX1(): SpaceModel {
+  const group = new THREE.Group()
+  const inner = new THREE.Group()
+  const normal = new THREE.Vector3(0.35, 1, 0.25).normalize()
+  const hole = lensHole({
+    normal,
+    spin: 0.95,
+    feed: 1,
+    hot: '#fff6e0',
+    warm: '#ff5a1f',
+    rout: 12,
+  })
+  hole.mesh.scale.setScalar(1)
+  const unit = 0.25
+  const holeBox = new THREE.Group()
+  holeBox.scale.setScalar(unit)
+  const flat = flatDisk(normal, 12, '#fff6e0', '#ff5a1f')
+  flat.mesh.visible = false
+  holeBox.add(hole.mesh, flat.mesh)
+  let real = false
+
+  const R = 5.6
+  const starPos = new THREE.Vector3(-13, 0.6, -2.5)
+  const pull = starPos.clone().negate().normalize()
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 },
+      pull: { value: pull },
+      stretch: { value: R * 0.1 },
+      base: { value: new THREE.Color('#2f7cf0') },
+      bright: { value: new THREE.Color('#eaf7ff') },
+    },
+    vertexShader: STAR_VS,
+    fragmentShader: HOT_FS,
+  })
+  const star = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), starMat)
+  star.position.copy(starPos)
+  const corona = soft('#7cc4ff', 1)
+  corona.position.copy(starPos)
+  corona.scale.setScalar(R * 3.4)
+  const aura = soft('#2f6fff', 0.6)
+  aura.position.copy(starPos)
+  aura.scale.setScalar(R * 7)
+
+  const N = 9000
+  const pos = new Float32Array(N * 3)
+  const col = new Float32Array(N * 3)
+  const seed = new Float32Array(N * 5)
+  for (let i = 0; i < N; i++) {
+    seed[i * 5] = Math.random()
+    const r = Math.pow(Math.random(), 0.7)
+    const a = Math.random() * Math.PI * 2
+    seed[i * 5 + 1] = Math.cos(a) * r
+    seed[i * 5 + 2] = Math.sin(a) * r
+    seed[i * 5 + 3] = Math.random()
+    seed[i * 5 + 4] = Math.random()
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
+  const dot = document.createElement('canvas')
+  dot.width = dot.height = 64
+  const dg = dot.getContext('2d')!
+  const dr = dg.createRadialGradient(32, 32, 0, 32, 32, 32)
+  dr.addColorStop(0, 'rgba(255,255,255,1)')
+  dr.addColorStop(0.35, 'rgba(255,255,255,0.35)')
+  dr.addColorStop(1, 'rgba(255,255,255,0)')
+  dg.fillStyle = dr
+  dg.fillRect(0, 0, 64, 64)
+  const stream = new THREE.Points(
+    geo,
+    new THREE.PointsMaterial({
+      size: 0.55,
+      map: new THREE.CanvasTexture(dot),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  )
+  stream.frustumCulled = false
+  const by = new THREE.Vector3().crossVectors(normal, new THREE.Vector3(1, 0, 0)).normalize()
+  const bx = new THREE.Vector3().crossVectors(by, normal).normalize()
+  const side1 = new THREE.Vector3().crossVectors(pull, normal).normalize()
+  const side2 = new THREE.Vector3().crossVectors(side1, pull).normalize()
+  const edge = 12 * unit * 0.95
+  const neck = starPos.clone().addScaledVector(pull, R * 1.45)
+  const entryA = Math.atan2(neck.dot(by), neck.dot(bx)) - 0.9
+  const end = bx
+    .clone()
+    .multiplyScalar(Math.cos(entryA) * edge)
+    .add(by.clone().multiplyScalar(Math.sin(entryA) * edge))
+  const white = new THREE.Color('#eef6ff')
+  const blue = new THREE.Color('#7fb4ff')
+  const warm = new THREE.Color('#ffb070')
+  const tmp = new THREE.Vector3()
+  const start = new THREE.Vector3()
+  const ctrl = new THREE.Vector3()
+  const c = new THREE.Color()
+  const place = (time: number) => {
+    for (let i = 0; i < N; i++) {
+      const u = (seed[i * 5]! + time * 0.05) % 1
+      const sx = seed[i * 5 + 1]!
+      const sy = seed[i * 5 + 2]!
+      const tw = seed[i * 5 + 3]!
+      if (u < 0.78) {
+        const s = u / 0.78
+        start
+          .copy(pull)
+          .addScaledVector(side1, sx * 1.6)
+          .addScaledVector(side2, sy * 1.6)
+          .normalize()
+          .multiplyScalar(R * 1.02)
+          .add(starPos)
+        ctrl
+          .copy(neck)
+          .addScaledVector(side1, sx * R * 0.6)
+          .addScaledVector(side2, sy * R * 0.6)
+        ctrl.addScaledVector(normal, -0.8)
+        const e = Math.pow(s, 1.7)
+        const k = e * e * (3 - 2 * e)
+        tmp
+          .copy(start)
+          .multiplyScalar((1 - k) * (1 - k))
+          .add(ctrl.clone().multiplyScalar(2 * k * (1 - k)))
+          .add(end.clone().multiplyScalar(k * k))
+        const curl = (1 - s) * 0.5 + 0.08
+        tmp.addScaledVector(side1, Math.sin(s * 9 + tw * 20 + time * 0.8) * curl * 0.35)
+        tmp.addScaledVector(side2, Math.cos(s * 7 + tw * 17 - time * 0.6) * curl * 0.35)
+        c.copy(white)
+          .lerp(blue, Math.min(1, s * 1.6))
+          .lerp(warm, Math.max(0, s - 0.6) / 0.4)
+        const f = Math.min(1, s * 30) * (0.4 + 0.6 * (1 - Math.hypot(sx, sy))) * (1.35 - 0.7 * s)
+        col[i * 3] = c.r * f
+        col[i * 3 + 1] = c.g * f
+        col[i * 3 + 2] = c.b * f
+      } else {
+        const s = (u - 0.78) / 0.22
+        const a = entryA + s * 2.6
+        const r = edge * (1 - 0.6 * s) * (1 + (tw - 0.5) * 0.08)
+        tmp
+          .copy(bx)
+          .multiplyScalar(Math.cos(a) * r)
+          .add(by.clone().multiplyScalar(Math.sin(a) * r))
+        tmp.addScaledVector(normal, sx * 0.06)
+        c.copy(warm)
+        const f = 0.7 * (1 - s)
+        col[i * 3] = c.r * f
+        col[i * 3 + 1] = c.g * f
+        col[i * 3 + 2] = c.b * f
+      }
+      pos[i * 3] = tmp.x
+      pos[i * 3 + 1] = tmp.y
+      pos[i * 3 + 2] = tmp.z
+    }
+    geo.attributes.position!.needsUpdate = true
+    geo.attributes.color!.needsUpdate = true
+  }
+
+  const jets: THREE.ShaderMaterial[] = []
+  for (const dir of [1, -1]) {
+    const jm = new THREE.ShaderMaterial({
+      uniforms: { time: { value: 0 } },
+      vertexShader: JET_VS,
+      fragmentShader: JET_FS,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    })
+    jets.push(jm)
+    const len = 16
+    const g = new THREE.CylinderGeometry(0.05, 0.5, len, 20, 1, true)
+    g.translate(0, -len / 2, 0)
+    const jet = new THREE.Mesh(g, jm)
+    jet.quaternion.setFromUnitVectors(
+      new THREE.Vector3(0, -1, 0),
+      normal.clone().multiplyScalar(dir),
+    )
+    inner.add(jet)
+  }
+  const glow = soft('#ff8a4a', 0.35)
+  glow.scale.setScalar(12 * unit * 4)
+  const base = soft('#bfe2ff', 0.55)
+  base.position.copy(starPos).addScaledVector(pull, R * 1.15)
+  base.scale.setScalar(R * 1.6)
+  inner.add(glow, aura, holeBox, corona, star, base, stream)
+  inner.position.copy(starPos).multiplyScalar(-0.5)
+  group.add(inner)
+  return {
+    group,
+    reach: 17,
+    tick: (t, cam) => {
+      if (real) flat.mat.uniforms.time!.value = t
+      else hole.update(cam, t)
+      starMat.uniforms.time!.value = t
+      jets.forEach((m) => (m.uniforms.time!.value = t))
+      place(t)
+    },
+    dispose: () => {
+      hole.dispose()
+      disposeAll(group)
+    },
+    trueSize: (on) => {
+      real = on
+      hole.mesh.visible = !on
+      flat.mesh.visible = on
+    },
+  }
+}
