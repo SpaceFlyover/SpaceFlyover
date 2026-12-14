@@ -6,8 +6,8 @@ The satellite API, web server and data fetcher. One Go program with several comm
 
 ## Requirements
 
-- Go 1.27
-- PostgreSQL 16
+- Go 1.27.5 or later
+- PostgreSQL 16.16 or later
 
 ## Environment variables
 

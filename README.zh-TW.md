@@ -134,7 +134,7 @@ flowchart LR
 
 ## 快速開始
 
-需要 Go、Node.js 和 PostgreSQL。
+需要 Go 1.27.5 以上、Node.js 和 PostgreSQL 16.16 以上。
 
 ```bash
 git clone https://github.com/SpaceFlyover/SpaceFlyover.git

@@ -134,7 +134,7 @@ Sources and licenses for all data, images and models are listed in [NOTICE](NOTI
 
 ## Getting started
 
-You need Go, Node.js and PostgreSQL.
+You need Go 1.27.5+, Node.js and PostgreSQL 16.16+.
 
 ```bash
 git clone https://github.com/SpaceFlyover/SpaceFlyover.git
