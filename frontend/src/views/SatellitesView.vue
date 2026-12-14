@@ -2397,9 +2397,9 @@ onBeforeUnmount(() => {
           <RouterLink :to="{ name: 'about', query: langQuery }">{{ t('關於') }}</RouterLink> ·
           <RouterLink :to="{ name: 'privacy', query: langQuery }">{{ t('隱私權政策') }}</RouterLink>
           · <RouterLink :to="{ name: 'terms', query: langQuery }">{{ t('使用條款') }}</RouterLink>
-          <template v-if="siteStats">
-            · {{ t('瀏覽人次 {n}', { n: formatNumber(siteStats.visits) }) }} ·
-            {{ t('目前在線 {n}', { n: formatNumber(siteStats.online) }) }}</template
+          <span v-if="siteStats" class="stats"
+            ><span>{{ t('瀏覽人次 {n}', { n: formatNumber(siteStats.visits) }) }}</span> ·
+            <span>{{ t('目前在線 {n}', { n: formatNumber(siteStats.online) }) }}</span></span
           >
         </p>
       </div>
@@ -3257,6 +3257,13 @@ h1 {
 }
 .credit a:hover {
   color: var(--text);
+}
+.credit .stats {
+  display: block;
+  margin-top: 0.2rem;
+}
+.credit .stats span {
+  white-space: nowrap;
 }
 .credit {
   grid-column: 3;
