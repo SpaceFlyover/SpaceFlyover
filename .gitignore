@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.env
+.env*
+!/frontend/.env
+/backend/spacemap
+/backend/spacemap.exe
+.idea/
+.claude/
+/scripts/
+/brand/

@@ -1,0 +1,377 @@
+SpaceFlyover
+Copyright (C) 2026 雲際科技工作室(CLOUDXACT STUDIO)
+
+本專案以 GNU Affero General Public License v3.0 授權，全文見 LICENSE。
+
+---
+
+參考與重用的專案
+
+ApexCharts 與 vue3-apexcharts（網站的圖表）
+  來源：https://apexcharts.com
+  授權：ApexCharts License，這是雙授權，不是開源授權。本站依其 Community License 使用。
+  這兩個套件透過 npm 安裝，沒有包含在本倉庫中。
+  自行架設本專案前，請依你的組織規模與用途確認授權條件：https://apexcharts.com/license
+
+Material Icons Round（介面圖示，透過 @fontsource/material-icons-round 自架）
+  授權：SIL Open Font License 1.1（字型由 Google 以 Apache-2.0 釋出）
+
+d3-celestial 星表與星座線（衛星地圖的恆星與星座連線）
+  來源：https://github.com/ofrohn/d3-celestial
+  檔案：frontend/src/assets/sky/sky.json，由 stars.8.json 中 6.5 等以內的恆星與 constellations.lines.json 轉成較小的格式
+  檔案：frontend/src/assets/sky/mansions.json，二十八宿取自 constellations.lines.cn.json，黃道十二星座取自 constellations.lines.json。印度二十七月宿和阿拉伯二十八月站用 stars.6.json 與 starnames.json 的星連成
+  檔案：frontend/src/assets/sky/mansions.json 的亮星中文名稱取自 starnames.cn.json，改成繁體字
+  授權：BSD 3-Clause，原文如下
+
+  Copyright (c) 2015, Olaf Frohn
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+  1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+  3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+NASA 地球影像（衛星地圖的地表與夜間燈光）
+  來源：NASA Earth Observatory 的 Blue Marble Next Generation 與 Black Marble 2016
+  檔案：frontend/src/assets/earth/
+  授權：公有領域
+
+行星軌道根數（衛星地圖的太陽系）
+  來源：E. M. Standish, Keplerian Elements for Approximate Positions of the Major Planets, NASA JPL
+  檔案：frontend/src/lib/spaceData.ts
+  授權：公有領域
+
+JPL Horizons 星曆（衛星地圖星盤的測試比對值）
+  來源：NASA JPL Solar System Dynamics, Horizons System https://ssd.jpl.nasa.gov/horizons/
+  檔案：frontend/src/lib/skyChart.test.ts
+  授權：公有領域
+
+太陽系天體的球體貼圖（衛星地圖的太陽系）
+  來源：Solar System Scope https://www.solarsystemscope.com/textures/
+  檔案：frontend/src/assets/solar/tex-*.webp，木衛一到木衛四、土衛二到土衛八、天衛一到天衛五、海衛一、冥王星、冥衛一、穀神星除外
+  授權：CC BY 4.0
+  鬩神星、妊神星、鳥神星的表面是想像圖
+
+太陽系衛星與矮行星的地圖（衛星地圖的太陽系）
+  來源：NASA、JPL、USGS、JHUAPL、SwRI、Space Science Institute 公開的全球影像
+  檔案：frontend/src/assets/solar/tex-io.webp、tex-europa.webp、tex-callisto.webp、tex-titan.webp、tex-triton.webp、tex-pluto.webp、tex-ceres.webp
+  授權：公有領域。土衛六改為單色上色，冥王星和海衛一沒拍到的區域用平均顏色補上
+
+衛星的表面貼圖和縮圖（衛星地圖的太陽系）
+  來源：NASA 3D Resources 的衛星模型，原始影像來自卡西尼號、航海家 2 號、新視野號
+  檔案：frontend/src/assets/solar/tex-charon.webp、tex-enceladus.webp、tex-tethys.webp、tex-dione.webp、tex-rhea.webp、tex-iapetus.webp、tex-miranda.webp、tex-ariel.webp、tex-umbriel.webp、tex-titania.webp、tex-oberon.webp、thumb-phobos.webp、thumb-deimos.webp、thumb-mimas.webp
+  授權：公有領域。冥衛一的貼圖調亮了，天王星衛星沒拍到的區域是灰色
+
+冥衛一照片（衛星地圖的太陽系介紹）
+  來源：NASA/JHUAPL/SwRI 新視野號
+  檔案：frontend/src/assets/solar/photo-charon.webp
+  授權：公有領域
+
+恆星照片（衛星地圖的近鄰恆星介紹）
+  來源：ESA/Hubble、ESA/Webb、ESO，esahubble.org、esawebb.org、eso.org。每張照片的作者標示在介紹面板裡
+  檔案：frontend/src/assets/stars/photo-proxima.webp、photo-proxima-2.webp、photo-alpha-cen.webp、photo-alpha-cen-2.webp、photo-barnard.webp、photo-eps-ind.webp、photo-eps-ind-2.webp、photo-ross128.webp、photo-fomalhaut.webp
+  授權：CC BY 4.0。本站裁切並縮小
+
+銀河系天體照片（衛星地圖的銀河系介紹）
+  來源：ESA/Hubble、ESO、EHT Collaboration，esahubble.org、eso.org。每張照片的作者標示在介紹面板裡
+  檔案：frontend/src/assets/galaxy/photo-sgra.webp、photo-carina.webp、photo-eagle.webp、photo-crab.webp、photo-orion.webp、photo-omegacen.webp、photo-magellan.webp
+  授權：CC BY 4.0。本站裁成正方形並縮小
+
+銀河系旋臂與結構數據（衛星地圖的銀河系）
+  來源：Reid et al. 2019, ApJ 885, 131、GRAVITY Collaboration、Wegg et al. 2015, MNRAS、Dias et al. 2019, MNRAS 486, 5726、Portail et al. 2017, MNRAS
+  用途：旋臂位置、太陽到銀河中心的距離、棒狀結構和轉速
+
+恆星照片，公有領域（衛星地圖的近鄰恆星介紹）
+  來源：NASA、ESA、STScI、JPL-Caltech、Klaus Hohmann、Giuseppe Donatiello，經 Wikimedia Commons 取得
+  檔案：frontend/src/assets/stars/photo-sirius.webp、photo-wolf359.webp、photo-procyon.webp、photo-vega.webp、photo-fomalhaut-2.webp、photo-fomalhaut-3.webp、photo-arcturus.webp
+  授權：公有領域或 CC0。本站裁成正方形並縮小
+
+天鵝座 61 和河鼓二的照片（衛星地圖的近鄰恆星介紹）
+  來源：Гоша0102、Mike Durkin，經 Wikimedia Commons 取得
+  檔案：frontend/src/assets/stars/photo-61-cyg.webp（CC BY-SA 4.0）、photo-altair.webp（CC BY-SA 2.0）
+  授權：CC BY-SA。本站裁成正方形並縮小，修改後的檔案以相同授權釋出
+
+木衛三地圖（衛星地圖的太陽系）
+  來源：Björn Jónsson，以 NASA 航海家號與伽利略號影像製作 https://bjj.mmedia.is/data/ganymede/
+  檔案：frontend/src/assets/solar/tex-ganymede.webp
+  授權：作者允許自由使用，需註明出處
+
+鳥神星照片（衛星地圖的太陽系介紹）
+  來源：NASA、ESA、A. Parker、M. Buie（Southwest Research Institute），經 Wikimedia Commons 取得
+  檔案：frontend/src/assets/solar/photo-makemake.webp
+  授權：CC BY 4.0
+
+鬩神星和妊神星照片（衛星地圖的太陽系介紹）
+  來源：NASA、ESA、M. Brown，以及 Renerpho 處理的哈伯影像，經 Wikimedia Commons 取得
+  檔案：frontend/src/assets/solar/photo-eris.webp、photo-haumea.webp
+  授權：公有領域
+
+土星的選單縮圖（衛星地圖的太陽系）
+  來源：NASA/JPL 航海家 2 號 PIA02225
+  檔案：frontend/src/assets/solar/thumb-saturn.webp
+  授權：公有領域
+
+哈雷彗星彗核的 3D 模型（衛星地圖）
+  作品：The Nucleus Of Halley's Comet，作者 Void
+  來源：sketchfab.com/3d-models/the-nucleus-of-halleys-comet-8315b626bf984173b53186e87dd814d2
+  檔案：frontend/src/assets/models/comet-halley.glb
+  授權：CC BY 4.0。本站轉成網頁用的格式並縮小貼圖
+
+Starlink 衛星的 3D 模型（衛星地圖）
+  作品：Starlink Spacex Satellite，作者 Malacodart
+  來源：sketchfab.com/3d-models/starlink-spacex-satellite-0a60f6720c5141c9a1c6d71aac108b31
+  檔案：frontend/src/assets/models/starlink*.glb
+  授權：CC BY 4.0。本站轉成網頁用的格式並縮小貼圖
+
+衛星和探測器的 3D 模型（衛星地圖）
+  來源：NASA 3D Resources，github.com/nasa/NASA-3D-Resources
+  檔案：frontend/src/assets/models/*.glb
+  授權：公有領域。NASA 標示這些素材免費且沒有著作權。本站轉成網頁用的格式，-lite 版本減了面數
+  阿金納火箭上節、TDRS、GOES、Terra、Aura、Landsat 等模型也來自同一處
+
+旅行者號照片（衛星地圖的太陽系介紹）
+  來源：NASA、NASA/JPL，經 Wikimedia Commons 取得
+  檔案：frontend/src/assets/solar/photo-voyager*.webp、thumb-voyager*.webp
+  授權：公有領域
+
+旅行者號軌跡（衛星地圖的太陽系）
+  來源：NASA JPL Horizons
+  檔案：frontend/src/lib/voyagerPath.ts
+
+國際太空站計畫標誌（衛星地圖的常看衛星）
+  來源：NASA，經 Wikimedia Commons 取得（ISS emblem.png）
+  檔案：frontend/src/assets/earth/iss-logo.webp
+  授權：公有領域。標誌屬於 NASA 和國際太空站合作機構，使用不代表它們認可本站
+
+太陽系天體照片（衛星地圖的太陽系介紹）
+  來源：NASA、JPL、ESA、USGS、JHUAPL、SwRI、Space Science Institute，經 Wikimedia Commons 取得
+  檔案：frontend/src/assets/solar/photo-*.webp，包含介紹面板裡的第二、三張照片
+  授權：公有領域。每張照片的來源標示在介紹面板裡。海王星環的照片來自 NASA、ESA、CSA、STScI 的韋伯望遠鏡。1910 年的哈雷彗星照片是 Yerkes 天文台 E. E. Barnard 拍的，已超過著作權期限
+
+矮行星和哈雷彗星的軌道根數（衛星地圖的太陽系）
+  來源：NASA JPL Small-Body Database https://ssd.jpl.nasa.gov/
+  檔案：frontend/src/lib/spaceBodies.ts
+  授權：公有領域
+
+近鄰恆星的速度和 26 光年內的其他恆星（衛星地圖的近鄰恆星）
+  來源：David Nash, HYG Database v4.1 https://github.com/astronexus/HYG-Database
+  檔案：frontend/src/lib/spaceData.ts 的 NEAR_STARS 速度欄位、frontend/src/lib/faintStars.ts
+  授權：CC BY-SA 4.0。本站篩出 26 光年內的恆星並換算單位，修改後的資料以相同授權釋出
+
+拉尼亞凱亞超星系團的星系位置（衛星地圖的拉尼亞凱亞）
+  來源：Huchra et al. 2012, The 2MASS Redshift Survey—Description and Data Release, ApJS 199, 26。經 NASA HEASARC 取得
+  檔案：frontend/src/assets/lani/lani.bin
+  授權：未標示授權，依學術慣例標示出處。本站用紅移換算距離並轉成超星系座標
+
+拉尼亞凱亞超星系團的速度場和邊界（衛星地圖的拉尼亞凱亞）
+  來源：Courtois et al. 2023, Gravity in the local Universe: Density and velocity fields using CosmicFlows-4, A&A 670, L15。Dupuy & Courtois 2023, Dynamic cosmography of the local Universe: Laniakea and five more watershed superclusters, A&A 678, A176。經 Cosmicflows 網站取得
+  檔案：frontend/src/assets/lani/lani.bin
+  授權：未標示授權，依學術慣例標示出處。本站從速度場算出流線，從盆地標籤算出邊界
+
+拉尼亞凱亞星系團照片（衛星地圖的拉尼亞凱亞介紹）
+  來源：ESO、ESA/Hubble，eso.org、esahubble.org。每張照片的作者標示在介紹面板裡
+  檔案：frontend/src/assets/lani/photo-*.webp，photo-perseus.webp、photo-shapley.webp、photo-shapley-2.webp 除外
+  授權：CC BY 4.0。本站裁切並縮小
+
+夏普利超星系團照片（衛星地圖的拉尼亞凱亞介紹）
+  來源：Judy Schmidt，"Galaxies in the Shapley Supercluster"，哈伯望遠鏡資料，經 Wikimedia Commons
+  檔案：frontend/src/assets/lani/photo-shapley-2.webp
+  授權：CC BY 2.0。本站縮小
+
+英仙座星系團照片（衛星地圖的拉尼亞凱亞介紹）
+  來源：ESA/Euclid/Euclid Consortium/NASA，影像處理 J.-C. Cuillandre (CEA Paris-Saclay)、G. Anselmi，esa.int
+  檔案：frontend/src/assets/lani/photo-perseus.webp
+  授權：CC BY-SA 3.0 IGO。本站裁成正方形並縮小，修改後的檔案以相同授權釋出
+
+可觀測宇宙的星系和類星體（衛星地圖的可觀測宇宙）
+  來源：DESI Collaboration et al. 2026, Data Release 1 of the Dark Energy Spectroscopic Instrument, AJ 171, 285。經 data.desi.lbl.gov 取得
+  檔案：frontend/src/assets/web/web.bin
+  授權：CC BY 4.0。本站隨機抽出一部分天體，用紅移換算共動距離並轉成超星系座標
+  致謝：This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No. DE–AC02–05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S. National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF's National Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA); the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is honored to be permitted to conduct scientific research on I'oligam Du'ag (Kitt Peak), a mountain with particular significance to the Tohono O'odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.
+
+可觀測宇宙的全天類星體（衛星地圖的可觀測宇宙）
+  來源：Storey-Fisher et al. 2024, Quaia, the Gaia-unWISE Quasar Catalog: An All-sky Spectroscopic Quasar Sample, ApJ 964, 69。經 NASA/IPAC IRSA 取得
+  檔案：frontend/src/assets/web/web.bin
+  授權：CC BY 4.0。本站用 G < 20 的樣本，隨機抽出一部分，用紅移換算共動距離
+
+宇宙微波背景（衛星地圖的可觀測宇宙）
+  來源：NASA / WMAP Science Team，WMAP 九年資料全天圖，science.nasa.gov
+  檔案：frontend/src/assets/web/cmb.webp、frontend/src/assets/web/photo-cmb.webp
+  授權：NASA 公有領域。本站把莫爾威德投影換成等距圓柱投影並縮小
+
+太陽照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA/SDO and the AIA, EVE, and HMI science teams，https://sdo.gsfc.nasa.gov/data/
+  檔案：frontend/src/assets/galaxy/photo-sun-1.webp
+  授權：NASA 公有領域。本站縮小，修改後的檔案以相同授權釋出
+
+太陽照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA/SDO and the AIA, EVE, and HMI science teams，https://sdo.gsfc.nasa.gov/data/
+  檔案：frontend/src/assets/galaxy/photo-sun-2.webp
+  授權：NASA 公有領域。本站縮小，修改後的檔案以相同授權釋出
+
+天鵝座 X-1 示意圖照片（衛星地圖的銀河系和本星系群介紹）
+  來源：Illustration: NASA/CXC/M.Weiss，https://chandra.harvard.edu/photo/2011/cygx1/
+  檔案：frontend/src/assets/galaxy/photo-cygx1-1.webp
+  授權：NASA 公有領域。本站縮小，修改後的檔案以相同授權釋出
+
+天鵝座 X-1 示意圖照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, Martin Kornmesser (ESA/Hubble)，https://esahubble.org/images/cygx1_illust_orig/
+  檔案：frontend/src/assets/galaxy/photo-cygx1-2.webp
+  授權：CC BY 4.0。本站縮小
+
+昴宿星團照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA/JPL-Caltech，https://science.nasa.gov/photojournal/the-seven-sisters-pose-for-spitzer/
+  檔案：frontend/src/assets/galaxy/photo-pleiades-1.webp
+  授權：NASA 公有領域。本站縮小，修改後的檔案以相同授權釋出
+
+昴宿星團照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), Richard Cool (University of Arizona) and WIYN，https://commons.wikimedia.org/wiki/File:M45_Pleiades_(noao-m45).jpg
+  檔案：frontend/src/assets/galaxy/photo-pleiades-2.webp
+  授權：CC BY 4.0。本站縮小
+
+昴宿星團照片（衛星地圖的銀河系和本星系群介紹）
+  來源：Yaumgui24 / Wikimedia Commons，https://commons.wikimedia.org/wiki/File:The_Pleiades_Epsilon-180ED_extender_1.5x_ASI2600MC_Pro.png
+  檔案：frontend/src/assets/galaxy/photo-pleiades-3.webp
+  授權：CC BY 4.0。本站縮小
+
+武仙座球狀星團照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, and the Hubble Heritage Team (STScI/AURA)，https://esahubble.org/images/opo0840a/
+  檔案：frontend/src/assets/galaxy/photo-m13-1.webp
+  授權：CC BY 4.0。本站縮小
+
+武仙座球狀星團照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESA/Hubble and NASA，https://esahubble.org/images/potw1011a/
+  檔案：frontend/src/assets/galaxy/photo-m13-2.webp
+  授權：CC BY 4.0。本站縮小
+
+銀河系俯視示意圖照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA/JPL-Caltech，https://science.nasa.gov/photojournal/our-milky-way-gets-a-makeover-artist-concept/
+  檔案：frontend/src/assets/galaxy/photo-arm-1.webp
+  授權：NASA 公有領域。本站縮小，修改後的檔案以相同授權釋出
+
+仙女座星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, B. Williams (University of Washington)，https://esahubble.org/images/heic2501a/
+  檔案：frontend/src/assets/galaxy/photo-m31-1.webp
+  授權：CC BY 4.0。本站縮小
+
+仙女座星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：Bill Schoening, Vanessa Harvey/REU program/NOIRLab/NSF/AURA，https://commons.wikimedia.org/wiki/File:The_Andromeda_Galaxy_(noao0001a).jpg
+  檔案：frontend/src/assets/galaxy/photo-m31-2.webp
+  授權：CC BY 4.0。本站縮小
+
+三角座星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO，https://www.eso.org/public/images/eso1424a/
+  檔案：frontend/src/assets/galaxy/photo-m33-1.webp
+  授權：CC BY 4.0。本站縮小
+
+三角座星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington)，https://esahubble.org/images/heic1901a/
+  檔案：frontend/src/assets/galaxy/photo-m33-2.webp
+  授權：CC BY 4.0。本站縮小
+
+人馬座矮橢球星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO，https://www.eso.org/public/images/eso1428a/
+  檔案：frontend/src/assets/galaxy/photo-sgr-2.webp
+  授權：CC BY 4.0。本站縮小
+
+小熊座矮星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESA/Gaia/DPAC，https://www.esa.int/ESA_Multimedia/Images/2018/04/Draco_and_Ursa_Minor_dwarf_galaxies
+  檔案：frontend/src/assets/galaxy/photo-umi-2.webp
+  授權：CC BY-SA 3.0 IGO。本站裁出單一星系並調亮，修改後的檔案以相同授權釋出
+
+天龍座矮星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESA/Gaia/DPAC，https://www.esa.int/ESA_Multimedia/Images/2018/04/Draco_and_Ursa_Minor_dwarf_galaxies
+  檔案：frontend/src/assets/galaxy/photo-dra-2.webp
+  授權：CC BY-SA 3.0 IGO。本站裁出單一星系並調亮，修改後的檔案以相同授權釋出
+
+玉夫座矮星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO，https://www.eso.org/public/images/eso1536a/
+  檔案：frontend/src/assets/galaxy/photo-scl-1.webp
+  授權：CC BY 4.0。本站縮小
+
+玉夫座矮星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESA/Hubble & NASA，https://esahubble.org/images/heic1719a/
+  檔案：frontend/src/assets/galaxy/photo-scl-2.webp
+  授權：CC BY 4.0。本站縮小
+
+船底座矮星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO/G. Bono & CTIO，https://www.eso.org/public/images/potw1126a/
+  檔案：frontend/src/assets/galaxy/photo-car-1.webp
+  授權：CC BY 4.0。本站縮小
+
+獅子座 I照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA/ESA Hubble ACS; Tammy Smecker-Hane et al. & Melina Thévenot，https://commons.wikimedia.org/wiki/File:Leo_I_Hubble.jpg
+  檔案：frontend/src/assets/galaxy/photo-leo1-1.webp
+  授權：CC BY-SA 4.0。本站縮小，修改後的檔案以相同授權釋出
+
+獅子座 I照片（衛星地圖的銀河系和本星系群介紹）
+  來源：Andy.niko / Wikimedia Commons，https://commons.wikimedia.org/wiki/File:Leo-I_dwarf_galaxy_near_Regul_star.jpg
+  檔案：frontend/src/assets/galaxy/photo-leo1-2.webp
+  授權：CC0。本站縮小
+
+NGC 6822照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO，https://www.eso.org/public/images/eso0938a/
+  檔案：frontend/src/assets/galaxy/photo-ngc6822-1.webp
+  授權：CC BY 4.0。本站縮小
+
+NGC 6822照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESA/Webb, NASA & CSA, M. Meixner，https://esawebb.org/images/potm2307a/
+  檔案：frontend/src/assets/galaxy/photo-ngc6822-2.webp
+  授權：CC BY 4.0。本站縮小
+
+NGC 6822照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, and The Hubble Heritage Team (STScI/AURA)，https://esahubble.org/images/opo0139a/
+  檔案：frontend/src/assets/galaxy/photo-ngc6822-3.webp
+  授權：CC BY 4.0。本站縮小
+
+IC 1613照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO. Acknowledgement: VST/Omegacam Local Group Survey，https://www.eso.org/public/images/eso1603a/
+  檔案：frontend/src/assets/galaxy/photo-ic1613-1.webp
+  授權：CC BY 4.0。本站縮小
+
+M32照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NOIRLab/NSF/AURA，https://commons.wikimedia.org/wiki/File:M32,_NGC_221_(noao-02326).jpg
+  檔案：frontend/src/assets/galaxy/photo-m32-2.webp
+  授權：CC BY 4.0。本站縮小
+
+M110照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESA/Hubble & NASA, L. Ferrarese et al.，https://esahubble.org/images/potw1937a/
+  檔案：frontend/src/assets/galaxy/photo-m110-1.webp
+  授權：CC BY 4.0。本站縮小
+
+WLM 星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：ESO. Acknowledgement: VST/Omegacam Local Group Survey，https://www.eso.org/public/images/eso1610a/
+  檔案：frontend/src/assets/galaxy/photo-wlm-1.webp
+  授權：CC BY 4.0。本站縮小
+
+WLM 星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, CSA, STScI, and K. McQuinn (Rutgers University), A. Pagan (STScI)，https://esawebb.org/images/WLMb/
+  檔案：frontend/src/assets/galaxy/photo-wlm-2.webp
+  授權：CC BY 4.0。本站縮小
+
+天爐座矮星系照片（衛星地圖的銀河系和本星系群介紹）
+  來源：NASA, ESA, S. Larsen (Radboud University, the Netherlands)，https://esahubble.org/images/heic1425a/
+  檔案：frontend/src/assets/galaxy/photo-fnx-1.webp
+  授權：CC BY 4.0。本站縮小
+
+附近恆星的近紅外線影像（衛星地圖的近鄰恆星介紹）
+  來源：2MASS，University of Massachusetts 和 IPAC/Caltech，經 CDS hips2fits 取得
+  檔案：frontend/src/assets/stars/photo-*-2mass.webp
+  授權：2MASS 資料公開使用，依要求標示出處。本站縮小
+
+---
+
+資料來源
+
+衛星軌道根數與衛星目錄
+  來源：CelesTrak https://celestrak.org
+  說明：CelesTrak 免費提供，經本站整理
+
+衛星目錄與墜落日期
+  來源：Space-Track.org https://www.space-track.org
+  說明：依 Space-Track 使用條款標示出處
