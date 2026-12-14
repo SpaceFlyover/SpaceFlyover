@@ -32,6 +32,10 @@ const pages: Pages = {
       { h: 'Get in touch' },
       { p: 'Questions, data corrections and press requests are all welcome by email.' },
       { mail: MAIL },
+      { h: 'Source code' },
+      {
+        p: 'The code is open source under AGPL-3.0 on [GitHub](https://github.com/SpaceFlyover/SpaceFlyover). Report problems on [GitHub Issues](https://github.com/SpaceFlyover/SpaceFlyover/issues) or [Discord](https://discord.gg/gU5gndueZH), and send changes as a pull request.',
+      },
       { h: 'Data sources' },
       {
         dl: [

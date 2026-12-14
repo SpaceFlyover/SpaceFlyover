@@ -26,6 +26,10 @@ const pages: Pages = {
       { h: '聯絡我們' },
       { p: '有問題、想指正資料錯誤或是媒體採訪，都歡迎來信。' },
       { mail: MAIL },
+      { h: '原始碼' },
+      {
+        p: '程式碼以 AGPL-3.0 授權公開在 [GitHub](https://github.com/SpaceFlyover/SpaceFlyover)。問題可以到 [GitHub Issues](https://github.com/SpaceFlyover/SpaceFlyover/issues) 或 [Discord](https://discord.gg/gU5gndueZH) 回報，修改請送 Pull Request。',
+      },
       { h: '資料來源' },
       {
         dl: [

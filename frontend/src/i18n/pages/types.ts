@@ -24,3 +24,4 @@ export interface Pages {
 }
 
 export const MAIL = 'support@spaceflyover.com'
+export const REPO = 'https://github.com/SpaceFlyover/SpaceFlyover'
