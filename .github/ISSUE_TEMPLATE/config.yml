@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord
+    url: https://discord.gg/gU5gndueZH
+    about: 提問、討論和回報問題都可以到 Discord。
+  - name: 資安問題
+    url: https://github.com/SpaceFlyover/SpaceFlyover/security/advisories/new
+    about: 資安問題請私下回報，不要開公開的 issue。

@@ -1,45 +1,47 @@
-# SpaceFlyover 後端
+# SpaceFlyover backend
 
-衛星 API、網頁伺服器和資料抓取程式。同一個 Go 程式，用指令切換。
+English · [繁體中文](README.zh-TW.md)
 
-## 需要
+The satellite API, web server and data fetcher. One Go program with several commands.
+
+## Requirements
 
 - Go 1.27
 - PostgreSQL 16
 
-## 環境變數
+## Environment variables
 
-| 名稱 | 說明 |
+| Name | Description |
 |---|---|
-| `DATABASE_URL` | PostgreSQL 連線字串。必填。 |
-| `ADDR` | API 監聽位址。預設 `127.0.0.1:3100`。 |
-| `SPACETRACK_USER` | Space-Track 帳號。沒有設定時不抓 Space-Track。 |
-| `SPACETRACK_PASSWORD` | Space-Track 密碼。 |
-| `USER_AGENT` | 抓資料時送出的 User-Agent。預設 `space-map-worker`。 |
-| `WEB_DIR` | 前端建置後的 `dist` 資料夾。有設定時 `serve` 也會提供網頁，並依 `?lang=` 輸出對應語言的分享資訊。 |
-| `SITE_URL` | 網站網址，用在分享資訊。預設 `https://spaceflyover.com`。 |
+| `DATABASE_URL` | PostgreSQL connection string. Required. |
+| `ADDR` | API listen address. Default `127.0.0.1:3100`. |
+| `SPACETRACK_USER` | Space-Track username. Space-Track is skipped when unset. |
+| `SPACETRACK_PASSWORD` | Space-Track password. |
+| `USER_AGENT` | User-Agent sent when fetching data. Default `space-map-worker`. |
+| `WEB_DIR` | The frontend `dist` folder. When set, `serve` also serves the website with share previews for each `?lang=`. |
+| `SITE_URL` | Site URL used in share previews. Default `https://spaceflyover.com`. |
 
-## 指令
+## Commands
 
-先建立資料表：
+Create the tables first:
 
 ```
 go run ./cmd/spacemap migrate
 ```
 
-啟動 API：
+Start the API:
 
 ```
 go run ./cmd/spacemap serve
 ```
 
-照排程抓資料：
+Fetch data on a schedule:
 
 ```
 go run ./cmd/spacemap worker
 ```
 
-手動抓一次：
+Fetch once by hand:
 
 ```
 go run ./cmd/spacemap fetch gp
@@ -49,43 +51,43 @@ go run ./cmd/spacemap fetch spacetrack
 
 ## API
 
-- `GET /api/v1/satellites`：運作中的衛星
-- `GET /api/v1/satellites/history`：所有繞地球的物體，包含已經墜落的
-- `GET /api/v1/satellites/objects`：火箭殘骸、碎片和停用的衛星
+- `GET /api/v1/satellites`: active satellites
+- `GET /api/v1/satellites/history`: every object that has orbited Earth, including decayed ones
+- `GET /api/v1/satellites/objects`: rocket bodies, debris and inactive satellites
 
-## 程式結構
+## Code layout
 
 ```
-cmd/spacemap/            指令進入點
-internal/api/            衛星 API，回應加上 ETag 和快取標頭
-internal/cache/          記憶體快取，資料更新時清掉
-internal/config/         環境變數
-internal/fetch/          抓取、排程和最短間隔
-internal/migrate/        資料表遷移
-internal/screen/         從資料庫組出 API 回應
-internal/sources/        CelesTrak 和 Space-Track 的資料管線
-internal/web/            網頁和每頁的分享資訊
+cmd/spacemap/            command entry point
+internal/api/            satellite API with ETag and cache headers
+internal/cache/          in-memory cache, cleared when data changes
+internal/config/         environment variables
+internal/fetch/          fetching, schedule and minimum gaps
+internal/migrate/        database migrations
+internal/screen/         builds API responses from the database
+internal/sources/        CelesTrak and Space-Track pipelines
+internal/web/            web pages and per-page share previews
 migrations/              SQL
 ```
 
-`worker` 抓完資料會用 PostgreSQL 的 NOTIFY 通知 `serve` 清快取。
+After a fetch, `worker` uses PostgreSQL NOTIFY to tell `serve` to clear its cache.
 
-## 排程
+## Schedule
 
-| 工作 | 來源 | 頻率 | 起算時間 | 最短間隔 |
+| Job | Source | Every | Starts at | Minimum gap |
 |---|---|---|---|---|
-| `gp` | CelesTrak | 每 6 小時 | 01:07 | 2 小時 |
-| `cat` | CelesTrak | 每 24 小時 | 03:43 | 12 小時 |
-| `spacetrack` | Space-Track | 每 6 小時 | 02:17 | 1 小時 |
+| `gp` | CelesTrak | 6 hours | 01:07 | 2 hours |
+| `cat` | CelesTrak | 24 hours | 03:43 | 12 hours |
+| `spacetrack` | Space-Track | 6 hours | 02:17 | 1 hour |
 
-時間是臺北時間。
+Times are Taipei time (UTC+8).
 
-抓取失敗時不重試，等下一次排程。
-還沒到最短間隔時，排程和手動抓取都會略過。
+Failed fetches are not retried. The next scheduled run tries again.
+Both scheduled and manual fetches are skipped until the minimum gap has passed.
 
-CelesTrak 的同一個檔案在更新前重抓會被擋。Space-Track 的 GP 資料一小時最多抓一次。
+CelesTrak blocks repeated downloads of the same file before it updates. Space-Track allows GP data at most once an hour.
 
-## 測試
+## Tests
 
 ```
 gofmt -l .
@@ -93,5 +95,5 @@ go vet ./...
 go test ./...
 ```
 
-有設定 `TEST_DATABASE_URL` 時會跑資料庫測試。
-測試都在交易裡進行，結束時回滾。
+Database tests run when `TEST_DATABASE_URL` is set.
+Each test runs in a transaction that is rolled back at the end.

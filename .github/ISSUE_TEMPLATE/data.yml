@@ -1,0 +1,22 @@
+name: 天體資料有誤
+description: 位置、距離、大小、名稱或介紹寫錯
+labels: [data]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 網頁連結
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 看到的內容
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: 正確的內容和出處
+    validations:
+      required: true

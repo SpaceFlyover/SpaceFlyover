@@ -1,0 +1,32 @@
+name: 網站問題
+description: 畫面錯誤、操作不正常或載入失敗
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 網頁連結
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步驟
+      placeholder: 1. 打開…
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 看到的結果和應該的結果
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 瀏覽器與裝置
+      placeholder: Chrome 140、Windows 11
+  - type: textarea
+    id: shots
+    attributes:
+      label: 截圖
