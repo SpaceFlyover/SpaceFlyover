@@ -56,6 +56,8 @@ import { SCALE_INFO } from '../lib/scaleInfo'
 import { drawEarth } from '../lib/earthPreview'
 import { earthShare, homeDistance } from '../lib/homeView'
 import { SITE_NAME } from '../lib/site'
+import { siteStats } from '../lib/presence'
+import { formatNumber } from '../lib/format'
 import {
   SITE_COORDS,
   dayOf,
@@ -2395,6 +2397,10 @@ onBeforeUnmount(() => {
           <RouterLink :to="{ name: 'about', query: langQuery }">{{ t('關於') }}</RouterLink> ·
           <RouterLink :to="{ name: 'privacy', query: langQuery }">{{ t('隱私權政策') }}</RouterLink>
           · <RouterLink :to="{ name: 'terms', query: langQuery }">{{ t('使用條款') }}</RouterLink>
+          <template v-if="siteStats">
+            · {{ t('瀏覽人次 {n}', { n: formatNumber(siteStats.visits) }) }} ·
+            {{ t('目前在線 {n}', { n: formatNumber(siteStats.online) }) }}</template
+          >
         </p>
       </div>
 
