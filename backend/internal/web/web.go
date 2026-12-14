@@ -131,9 +131,11 @@ var subject = map[string]map[string]string{
 func key(p, scale, code string) string { return p + "?" + scale + "&" + code }
 
 type Handler struct {
-	dir   string
-	files http.Handler
-	index map[string][]byte
+	dir     string
+	files   http.Handler
+	index   map[string][]byte
+	sitemap []byte
+	robots  []byte
 }
 
 func New(dir, siteURL string) (*Handler, error) {
@@ -158,17 +160,41 @@ func New(dir, siteURL string) (*Handler, error) {
 			h.index[key(en.path, en.scale, l.code)] = out
 		}
 	}
+	h.sitemap = sitemap(siteURL)
+	h.robots = []byte("User-agent: *\nAllow: /\n\nSitemap: " + siteURL + "/sitemap.xml\n")
 	return h, nil
+}
+
+func pageURL(site string, en entry, code string) string {
+	q := ""
+	if en.scale != "" {
+		q = "scale=" + en.scale + "&"
+	}
+	return site + en.path + "?" + q + "lang=" + code
+}
+
+func sitemap(site string) []byte {
+	e := html.EscapeString
+	var b strings.Builder
+	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
+	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
+	for _, en := range entries {
+		for _, l := range langs {
+			fmt.Fprintf(&b, "  <url>\n    <loc>%s</loc>\n", e(pageURL(site, en, l.code)))
+			for _, o := range langs {
+				fmt.Fprintf(&b, `    <xhtml:link rel="alternate" hreflang="%s" href="%s" />`+"\n", o.html, e(pageURL(site, en, o.code)))
+			}
+			b.WriteString("  </url>\n")
+		}
+	}
+	b.WriteString("</urlset>\n")
+	return []byte(b.String())
 }
 
 func meta(site string, en entry, l lang) string {
 	info := en.text[l.code]
 	e := html.EscapeString
-	q := ""
-	if en.scale != "" {
-		q = "scale=" + en.scale + "&"
-	}
-	link := func(code string) string { return site + en.path + "?" + q + "lang=" + code }
+	link := func(code string) string { return pageURL(site, en, code) }
 	img := site + "/og/" + en.image + "-" + l.code + ".jpg"
 	what := subject[l.code][en.image]
 	if what == "" {
@@ -212,6 +238,18 @@ func meta(site string, en entry, l lang) string {
 
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	clean := path.Clean("/" + r.URL.Path)
+	switch clean {
+	case "/sitemap.xml":
+		w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		_, _ = w.Write(h.sitemap)
+		return
+	case "/robots.txt":
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		_, _ = w.Write(h.robots)
+		return
+	}
 	if clean != "/" && clean != "/index.html" {
 		if st, err := os.Stat(filepath.Join(h.dir, filepath.FromSlash(clean))); err == nil && !st.IsDir() {
 			if strings.HasPrefix(clean, "/assets/") {

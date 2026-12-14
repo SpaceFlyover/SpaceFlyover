@@ -103,3 +103,25 @@ func TestMissingMarker(t *testing.T) {
 		t.Error("沒有標記時應該回傳錯誤")
 	}
 }
+
+func TestSitemapAndRobots(t *testing.T) {
+	h := newTest(t)
+	body, _ := get(t, h, "/sitemap.xml")
+	if want := len(entries) * len(langs); strings.Count(body, "<loc>") != want {
+		t.Fatalf("loc count %d, want %d", strings.Count(body, "<loc>"), want)
+	}
+	for _, s := range []string{
+		"<loc>https://example.com/?lang=tw</loc>",
+		"<loc>https://example.com/?scale=web&amp;lang=en</loc>",
+		"<loc>https://example.com/privacy?lang=cn</loc>",
+		`hreflang="zh-Hant-TW" href="https://example.com/about?lang=tw"`,
+	} {
+		if !strings.Contains(body, s) {
+			t.Fatalf("sitemap missing %s", s)
+		}
+	}
+	body, _ = get(t, h, "/robots.txt")
+	if !strings.Contains(body, "Sitemap: https://example.com/sitemap.xml") {
+		t.Fatalf("robots %s", body)
+	}
+}
