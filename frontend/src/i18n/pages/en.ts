@@ -74,7 +74,17 @@ const pages: Pages = {
       {
         p: 'The site uses your browser storage to remember display settings, such as dark mode, text size, layers and satellite size. They stay on your device and are never sent to us. Clearing your browser data removes them.',
       },
-      { p: 'There are no ads, no tracking cookies and no third-party analytics.' },
+      { p: 'There are no ads.' },
+      { h: 'Traffic statistics' },
+      {
+        p: 'We use Google Analytics and Cloudflare Web Analytics to count visits, where they come from and which devices are used. Google Analytics stores cookies in your browser. The statistics are not used to identify you.',
+      },
+      {
+        p: 'The visit and online counts in the footer are counted by the site itself. Your browser keeps a random code that contains no personal details.',
+      },
+      {
+        p: 'To opt out of Google Analytics, install the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout) or block cookies in your browser.',
+      },
       { h: 'Server logs' },
       {
         p: 'When you visit, our server and Cloudflare log your IP address, browser details, the page and the time. These logs are only used to keep the site running and block attacks. They are not used to identify you.',
@@ -82,7 +92,8 @@ const pages: Pages = {
       { h: 'Third-party services' },
       {
         ul: [
-          'Cloudflare: network delivery and protection.',
+          'Cloudflare: network delivery, protection and traffic statistics.',
+          'Google Analytics: traffic statistics.',
           'Web host: stores the site and its data.',
         ],
       },

@@ -51,7 +51,7 @@ func TestGetError(t *testing.T) {
 }
 
 func TestRoutes(t *testing.T) {
-	h := New(nil)
+	h := New(nil, nil)
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/nope", nil))
 	if rec.Code != 404 || rec.Body.String() != `{"error":{"code":"not_found","message":"Not found"}}` {

@@ -233,6 +233,8 @@ export default {
   '、': ', ',
   網站導覽: 'Site navigation',
   網站資訊: 'Site information',
+  '瀏覽人次 {n}': 'Visits {n}',
+  '目前在線 {n}': 'Online now {n}',
   關於: 'About',
   隱私權政策: 'Privacy',
   使用條款: 'Terms',

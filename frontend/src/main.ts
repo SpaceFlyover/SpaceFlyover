@@ -6,8 +6,10 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import { router } from './router'
 import { initTheme } from './theme'
+import { startPresence } from './lib/presence'
 import './style.css'
 
 initTheme()
+startPresence()
 const app = createApp(App).use(router)
 void router.isReady().then(() => app.mount('#app'))

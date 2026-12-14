@@ -9,6 +9,8 @@ import { computed } from 'vue'
 import { langQuery, t } from '../i18n'
 import { MAIL, REPO } from '../i18n/pages/types'
 import { SCALE_INFO } from '../lib/scaleInfo'
+import { formatNumber } from '../lib/format'
+import { siteStats } from '../lib/presence'
 
 const ORDER = ['sky', 'earth', 'solar', 'stars', 'galaxy', 'group', 'lani', 'web'] as const
 
@@ -62,7 +64,14 @@ const explore = computed(() =>
       </div>
     </nav>
     <div class="bar">
-      <span>© 2026 SpaceFlyover</span>
+      <span class="links">
+        <span>© 2026 SpaceFlyover</span>
+        <span v-if="siteStats"
+          >{{ t('瀏覽人次 {n}', { n: formatNumber(siteStats.visits) }) }}｜{{
+            t('目前在線 {n}', { n: formatNumber(siteStats.online) })
+          }}</span
+        >
+      </span>
       <span class="links">
         <a :href="REPO" target="_blank" rel="noopener" class="gh"
           ><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">

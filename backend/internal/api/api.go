@@ -17,8 +17,11 @@ import (
 
 const cacheSatellites = "public, max-age=1800, stale-while-revalidate=3600, stale-if-error=86400"
 
-func New(svc *screen.Service) http.Handler {
+func New(svc *screen.Service, db visitStore) http.Handler {
 	mux := http.NewServeMux()
+	if db != nil {
+		mux.Handle("/api/v1/presence", newPresence(db))
+	}
 	mux.Handle("/api/v1/satellites", get(svc.Satellites))
 	mux.Handle("/api/v1/satellites/history", get(svc.SatelliteHistory))
 	mux.Handle("/api/v1/satellites/objects", get(svc.SatelliteObjects))

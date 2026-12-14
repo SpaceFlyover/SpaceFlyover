@@ -180,7 +180,7 @@ func serve(ctx context.Context, cfg config.Config) error {
 	svc := screen.New(db)
 	go listen(ctx, cfg.DatabaseURL, svc)
 
-	var handler http.Handler = api.New(svc)
+	var handler http.Handler = api.New(svc, db)
 	if cfg.WebDir != "" {
 		site, err := web.New(cfg.WebDir, cfg.SiteURL)
 		if err != nil {
