@@ -984,13 +984,14 @@ export class SatGlobe {
 
   // fitControlSpeed 讓拖曳時地面跟著手指走，放大後不會一下轉太多
   private fitControlSpeed() {
-    const t = this.controls.target
     // 近看衛星時是繞著模型轉，不跟地面距離有關
-    if (t.lengthSq() >= 1e-6) {
+    if (this.following) {
       this.controls.rotateSpeed = 0.45
       return
     }
-    const gap = this.camera.position.distanceTo(t) - 1
+    const t = this.controls.target
+    const d = this.camera.position.distanceTo(t)
+    const gap = t.lengthSq() < 1e-6 ? d - 1 : d
     const fov = (this.camera.fov * Math.PI) / 180
     this.controls.rotateSpeed = Math.min(0.5, Math.max(0.004, (gap * fov) / (2 * Math.PI)))
   }
