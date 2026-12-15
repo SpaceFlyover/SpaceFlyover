@@ -155,7 +155,7 @@ function inline(s: string) {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 0.25rem;
-  color: var(--muted, #888);
+  color: var(--text-muted);
   font-size: 0.8125rem;
 }
 .crumbs a {
@@ -181,12 +181,12 @@ function inline(s: string) {
 .doc-main > .page-title + p + p,
 .doc-main > .page-title + p + p + p,
 .doc-main > .updated + p {
-  color: var(--muted, #aaa);
+  color: var(--text-muted);
   font-size: 1.125rem;
 }
 .updated {
   margin: 0 0 1.5rem;
-  color: var(--muted, #888);
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 h2 {
@@ -217,7 +217,7 @@ dt {
 }
 dd {
   margin: 0;
-  color: var(--muted, #aaa);
+  color: var(--text-muted);
 }
 .site {
   display: flex;
@@ -245,7 +245,7 @@ dd {
 }
 .site small,
 .site .url {
-  color: var(--muted, #aaa);
+  color: var(--text-muted);
   font-size: 0.8125rem;
 }
 .site strong {
@@ -253,7 +253,7 @@ dd {
   font-weight: 600;
 }
 .site .desc {
-  color: var(--muted, #aaa);
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 .site .url {

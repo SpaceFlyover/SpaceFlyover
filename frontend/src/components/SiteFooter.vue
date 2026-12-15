@@ -92,7 +92,7 @@ const explore = computed(() =>
   margin: 3rem auto 0;
   padding: 1.5rem 0 2rem;
   border-top: 1px solid var(--border, rgba(127, 127, 127, 0.25));
-  color: var(--muted, #888);
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 .groups {
