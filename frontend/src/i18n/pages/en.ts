@@ -29,6 +29,19 @@ const pages: Pages = {
           href: 'https://dashboard.tw',
         },
       },
+      { h: 'FAQ' },
+      {
+        dl: [
+          [
+            'Why does time start again when I switch scales after pausing?',
+            'Each scale has its own clock. When you switch to a new scale, it starts playing from now. If reduced motion is turned on in your device settings, the new scale starts paused.',
+          ],
+          [
+            'Why does time run at a different speed in each scale?',
+            'Objects at each scale move over very different time spans. Planets take months to over a century to orbit the Sun. Stars take thousands of years to visibly shift in the sky. Galaxies move over millions of years. Each scale uses its own speed so you can see things move.',
+          ],
+        ],
+      },
       { h: 'Get in touch' },
       { p: 'Questions, data corrections and press requests are all welcome by email.' },
       { mail: MAIL },
