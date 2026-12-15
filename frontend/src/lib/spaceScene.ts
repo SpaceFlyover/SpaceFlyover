@@ -617,6 +617,13 @@ export class SpaceScene {
     return this.skyLabels.filter((l) => l.kind && this.skyOn[l.kind])
   }
 
+  lookSky(ra: number, dec: number) {
+    if (this.scale !== 'sky') return
+    skyDir(ra, dec, 0.01, this.camera.position).negate()
+    this.controls.target.set(0, 0, 0)
+    this.controls.update()
+  }
+
   setSkyLayers(on: SkyLayers) {
     this.skyOn = { ...on }
     for (const k of Object.keys(this.skyLines) as SkyLayer[]) this.skyLines[k].visible = on[k]

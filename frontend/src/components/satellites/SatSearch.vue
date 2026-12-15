@@ -5,12 +5,35 @@ SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { t } from '../../i18n'
 import { ORBITS, displayName, type Meta } from '../../lib/satellites'
 
-const props = defineProps<{ meta: Meta | null }>()
-const emit = defineEmits<{ select: [i: number] }>()
+const props = defineProps<{ meta: Meta | null; sky?: boolean }>()
+const emit = defineEmits<{ select: [i: number]; sky: [ra: number, dec: number, kind: SkyKind] }>()
+
+type SkyKind = 'names' | 'zodiac' | 'cn' | 'in' | 'ar'
+type SkyItem = { n: string; zh?: string; at: number[]; kind: SkyKind }
+const SKY_KINDS: { id: SkyKind; name: string }[] = [
+  { id: 'names', name: '亮星名稱' },
+  { id: 'zodiac', name: '黃道十二星座' },
+  { id: 'cn', name: '中國二十八宿' },
+  { id: 'in', name: '印度二十七月宿' },
+  { id: 'ar', name: '阿拉伯二十八月站' },
+]
+const skyList = shallowRef<SkyItem[]>([])
+watch(
+  () => props.sky,
+  async (on) => {
+    if (!on || skyList.value.length) return
+    const m = (await import('../../assets/sky/mansions.json')).default as unknown as Record<
+      SkyKind,
+      Omit<SkyItem, 'kind'>[]
+    >
+    skyList.value = SKY_KINDS.flatMap((k) => m[k.id].map((x) => ({ ...x, kind: k.id })))
+  },
+  { immediate: true },
+)
 
 const q = ref('')
 const open = ref(false)
@@ -19,7 +42,30 @@ const input = ref<HTMLInputElement | null>(null)
 
 const loose = (v: string) => v.toUpperCase().replace(/[\s\-_.()/]/g, '')
 
+const skyResults = computed(() => {
+  const s = q.value.trim().toUpperCase()
+  if (!s) return []
+  const out: { i: number; name: string; raw: string; orbit: string }[] = []
+  const list = skyList.value
+  for (let i = 0; i < list.length && out.length < 8; i++) {
+    const x = list[i]!
+    const name = t(x.n)
+    const hit = [x.n, name, x.zh ?? ''].some((v) => v && v.toUpperCase().includes(s))
+    if (hit) {
+      const label = x.zh ? `${name}・${t(x.zh)}` : name
+      out.push({
+        i,
+        name: label,
+        raw: label,
+        orbit: t(SKY_KINDS.find((k) => k.id === x.kind)!.name),
+      })
+    }
+  }
+  return out
+})
+
 const results = computed(() => {
+  if (props.sky) return skyResults.value
   const m = props.meta
   const s = q.value.trim().toUpperCase()
   if (!m || !s) return []
@@ -40,7 +86,9 @@ const results = computed(() => {
 })
 
 function choose(i: number) {
-  emit('select', i)
+  const x = props.sky ? skyList.value[i] : null
+  if (x) emit('sky', x.at[0]!, x.at[1]!, x.kind)
+  else emit('select', i)
   q.value = ''
   open.value = false
   input.value?.blur()
@@ -76,7 +124,7 @@ defineExpose({ focus: () => input.value?.focus() })
 
 <template>
   <div class="search" role="search">
-    <label for="sat-q" class="visually-hidden">{{ t('搜尋衛星') }}</label>
+    <label for="sat-q" class="visually-hidden">{{ sky ? t('搜尋星空') : t('搜尋衛星') }}</label>
     <span class="mi" aria-hidden="true">search</span>
     <input
       id="sat-q"
@@ -86,7 +134,7 @@ defineExpose({ focus: () => input.value?.focus() })
       role="combobox"
       autocomplete="off"
       spellcheck="false"
-      :placeholder="t('搜尋名稱或編號')"
+      :placeholder="sky ? t('搜尋星名或星座') : t('搜尋名稱或編號')"
       maxlength="40"
       aria-autocomplete="list"
       aria-controls="sat-q-list"
@@ -112,8 +160,8 @@ defineExpose({ focus: () => input.value?.focus() })
         <span class="sub">{{ r.name === r.raw ? '' : r.raw + '・' }}{{ r.orbit }}</span>
       </li>
     </ul>
-    <p v-if="open && q.trim() && meta && !results.length" class="empty" role="status">
-      {{ t('找不到這顆衛星') }}
+    <p v-if="open && q.trim() && (sky || meta) && !results.length" class="empty" role="status">
+      {{ sky ? t('找不到這個星名') : t('找不到這顆衛星') }}
     </p>
   </div>
 </template>

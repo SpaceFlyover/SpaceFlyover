@@ -222,6 +222,7 @@ defineExpose({
   },
   whenReady: () => ready,
   focus: (id: string) => scene?.select(id),
+  lookSky: (ra: number, dec: number) => scene?.lookSky(ra, dec),
   reset: () => {
     scene?.setScale(props.scale)
     if (scene) labels.value = scene.labels

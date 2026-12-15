@@ -848,7 +848,7 @@ function setScale(s: Scale) {
     spaceStart = s === 'solar' ? simTime() : Date.now()
     spaceSpeed.value =
       s === 'sky' || s === 'lani' || s === 'web' ? 0 : SPACE_SPEEDS[s][s === 'stars' ? 1 : 0]!.s
-    spacePlaying.value = true
+    spacePlaying.value = false
     spaceDir.value = 1
     scale.value = s
     spaceSet(spaceStart)
@@ -1261,6 +1261,11 @@ async function refreshPasses() {
   selPasses.value = null
   const p = await passes(m.norad[i]!, t, 72)
   if (selected.value === i) selPasses.value = p
+}
+
+function lookSky(ra: number, dec: number, kind: SkyLayer) {
+  skyLayers[kind] = true
+  space.value?.lookSky(ra, dec)
 }
 
 async function pickFromSearch(i: number) {
@@ -1796,7 +1801,13 @@ onBeforeUnmount(() => {
             @open="spaceWarm = true"
             @toggle="(v) => (scaleOpen = v)"
           />
-          <SatSearch ref="search" :meta="meta" @select="pickFromSearch" />
+          <SatSearch
+            ref="search"
+            :meta="meta"
+            :sky="scale === 'sky'"
+            @select="pickFromSearch"
+            @sky="lookSky"
+          />
           <NavButton kind="stats" text />
           <NavButton kind="about" />
           <LangSwitch />
