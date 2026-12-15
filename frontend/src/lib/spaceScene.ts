@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import * as THREE from 'three'
+import { idle, smooth } from './quality'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GALAXIES, NEAR_STARS, starAt, galactic, type Scale } from './spaceData'
 import { FAINT_STARS } from './faintStars'
@@ -386,6 +387,16 @@ export class SpaceScene {
   private saved: { pos: THREE.Vector3; target: THREE.Vector3 } | null = null
   private flyRate = 5
   private backdropLoaded = false
+  private uploads: THREE.Texture[] = []
+
+  // pumpUploads 一次只把一張貼圖送進顯示卡，避免一次卡很久
+  private pumpUploads() {
+    idle(() => {
+      const t = this.uploads.shift()
+      if (t) this.renderer.initTexture(t)
+      if (this.uploads.length) this.pumpUploads()
+    })
+  }
   private skyLines: Record<SkyLayer, THREE.Group> = {
     stars: new THREE.Group(),
     names: new THREE.Group(),
@@ -414,7 +425,7 @@ export class SpaceScene {
 
   constructor(el: HTMLElement) {
     this.el = el
-    this.renderer = new THREE.WebGLRenderer({ antialias: true })
+    this.renderer = new THREE.WebGLRenderer({ antialias: smooth })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     this.renderer.setClearColor('#000000')
     el.appendChild(this.renderer.domElement)
@@ -461,6 +472,23 @@ export class SpaceScene {
     this.resize()
     this.build()
     this.loop()
+    this.warmUp()
+  }
+
+  // warmUp 趁閒置時一個尺度一個尺度先編譯著色器，切換尺度時就不用等
+  private warmUp() {
+    const list = [...this.groups.values()]
+    const next = () =>
+      idle(() => {
+        const g = list.shift()
+        if (!g) return
+        const was = g.visible
+        g.visible = true
+        const job = this.renderer.compileAsync(this.scene, this.camera)
+        g.visible = was
+        void job.finally(next)
+      })
+    next()
   }
 
   private resize() {
@@ -635,6 +663,11 @@ export class SpaceScene {
 
   private build() {
     this.solar = new SolarSystem(points, lines)
+    this.solar.onTexture = (t) => {
+      this.uploads.push(t)
+      if (this.uploads.length === 1) this.pumpUploads()
+    }
+    idle(() => this.loadBackdrop())
     const solar = this.solar.group
     this.groups.set('solar', solar)
 

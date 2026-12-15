@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import * as THREE from 'three'
+import { smooth } from './quality'
 import { legIn, poseAt, type Base } from './scaleFlight'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { Line2 } from 'three/examples/jsm/lines/Line2.js'
@@ -494,7 +495,7 @@ export class SatGlobe {
   constructor(el: HTMLElement) {
     this.el = el
     this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: smooth,
       alpha: false,
       powerPreference: 'high-performance',
     })
@@ -984,8 +985,12 @@ export class SatGlobe {
   // fitControlSpeed 讓拖曳時地面跟著手指走，放大後不會一下轉太多
   private fitControlSpeed() {
     const t = this.controls.target
-    const d = this.camera.position.distanceTo(t)
-    const gap = t.lengthSq() < 1e-6 ? d - 1 : d
+    // 近看衛星時是繞著模型轉，不跟地面距離有關
+    if (t.lengthSq() >= 1e-6) {
+      this.controls.rotateSpeed = 0.45
+      return
+    }
+    const gap = this.camera.position.distanceTo(t) - 1
     const fov = (this.camera.fov * Math.PI) / 180
     this.controls.rotateSpeed = Math.min(0.5, Math.max(0.004, (gap * fov) / (2 * Math.PI)))
   }

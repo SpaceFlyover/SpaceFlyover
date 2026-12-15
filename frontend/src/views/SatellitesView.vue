@@ -41,6 +41,7 @@ import { GALAXY_SPAN, SUN_PERIOD } from '../lib/milkyWay'
 import { BODY } from '../lib/spaceBodies'
 import { eventsOn } from '../lib/satNotable'
 import SatPanel from '../components/satellites/SatPanel.vue'
+import { idle, motion } from '../lib/quality'
 import SatSearch from '../components/satellites/SatSearch.vue'
 import SatTimeline from '../components/satellites/SatTimeline.vue'
 import type { SatGlobe } from '../lib/satGlobe'
@@ -993,6 +994,15 @@ function nextFrame() {
 }
 
 // travelTo 連續縮放到目標尺度。交接時兩個尺度同時畫，同一個天體一樣大，慢慢交疊
+// warmSecond 先在背景建好第二個場景，切換尺度時就不用當場建立
+async function warmSecond() {
+  if (slotB.value || traveling.value) return
+  slotB.value = 'stars'
+  await nextTick()
+  await space2.value?.whenReady()
+  if (!traveling.value) space2.value?.setPaused(true)
+}
+
 async function travelTo(s: Scale) {
   if (traveling.value) return
   if (s === scale.value || reducedMotion()) {
@@ -1043,6 +1053,7 @@ async function travelTo(s: Scale) {
   slotA.value = firstOf('a') ?? slotA.value
   if (firstOf('b')) slotB.value = firstOf('b')!
   traveling.value = true
+  motion.busy = true
   await nextTick()
   paint(weights(path, knots[0]!))
   if (firstOf('a')) await space.value?.whenReady()
@@ -1120,6 +1131,7 @@ async function travelTo(s: Scale) {
     if (s !== 'earth') slotA.value = s as SpaceScale
     setScale(s)
     traveling.value = false
+    motion.busy = false
     for (const node of [el.value, space.value?.$el, space2.value?.$el] as (HTMLElement | null)[]) {
       if (node?.style) {
         node.style.visibility = ''
@@ -1704,6 +1716,8 @@ onMounted(async () => {
     const wait = () => {
       if (globe?.ready && textures) {
         ready.value = true
+        setTimeout(() => (spaceWarm.value = true), 4000)
+        setTimeout(() => idle(() => void warmSecond()), 9000)
         if (intro.value)
           setTimeout(() => {
             if (intro.value && tab.value === null && selected.value === null) tab.value = 'explore'

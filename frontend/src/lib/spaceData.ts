@@ -100,7 +100,11 @@ export function planetXYZ(p: Planet, t: number, meanAnomaly?: number): [number, 
   let M = meanAnomaly ?? ((((L - w) % 360) + 540) % 360) - 180
   M *= D
   let E = M + 0.85 * e * Math.sign(Math.sin(M))
-  for (let k = 0; k < 30; k++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E))
+  for (let k = 0; k < 30; k++) {
+    const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E))
+    E -= d
+    if (Math.abs(d) < 1e-12) break
+  }
   const xp = a * (Math.cos(E) - e)
   const yp = a * Math.sqrt(1 - e * e) * Math.sin(E)
   const om = (w - O) * D

@@ -51,13 +51,14 @@ export class SolarSystem {
   group = new THREE.Group()
   nodes = new Map<string, Node>()
   private loader = new THREE.TextureLoader()
+  onTexture: ((t: THREE.Texture) => void) | null = null
   private tail: THREE.Points | null = null
   private tailSeed: number[] = []
   private dots: THREE.Points
   private asteroids: THREE.Points
   private dotList: Node[] = []
   private orbits = new Map<string, { line: THREE.LineSegments; base: number }>()
-  private trails: { body: Body; line: THREE.Line; days: number }[] = []
+  private trails: { body: Body; line: THREE.Line; days: number; at: number; sq: number }[] = []
   private statics: { attr: THREE.BufferAttribute; raw: Float32Array }[] = []
   private sq = 0
   private sqGoal = 0
@@ -263,7 +264,7 @@ export class SolarSystem {
       }),
     )
     const period = 365.25 * Math.pow(b.orbit!.el[0]!, 1.5)
-    this.trails.push({ body: b, line, days: period / 8 })
+    this.trails.push({ body: b, line, days: period / 8, at: NaN, sq: NaN })
     this.group.add(line)
   }
 
@@ -276,6 +277,10 @@ export class SolarSystem {
       }
       const attr = tr.line.geometry.getAttribute('position') as THREE.BufferAttribute
       const n = attr.count
+      // 時間移動不到一小段時，軌跡看起來不會變，就不重算
+      if (tr.sq === this.sq && Math.abs(t - tr.at) < span / (n - 1) / 4) continue
+      tr.at = t
+      tr.sq = this.sq
       for (let i = 0; i < n; i++) {
         const v = this.place(helio(tr.body, t - (span * i) / (n - 1))!)
         attr.setXYZ(i, v.x, v.y, v.z)
@@ -331,7 +336,7 @@ export class SolarSystem {
   }
 
   private texture(url: string) {
-    const t = this.loader.load(url)
+    const t = this.loader.load(url, (x) => this.onTexture?.(x))
     t.colorSpace = THREE.SRGBColorSpace
     t.anisotropy = 4
     return t
