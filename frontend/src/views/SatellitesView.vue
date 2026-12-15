@@ -848,7 +848,7 @@ function setScale(s: Scale) {
     spaceStart = s === 'solar' ? simTime() : Date.now()
     spaceSpeed.value =
       s === 'sky' || s === 'lani' || s === 'web' ? 0 : SPACE_SPEEDS[s][s === 'stars' ? 1 : 0]!.s
-    spacePlaying.value = false
+    spacePlaying.value = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     spaceDir.value = 1
     scale.value = s
     spaceSet(spaceStart)
