@@ -156,4 +156,160 @@ export default {
   馬頭星雲: 'Horsehead Nebula',
   '馬頭星雲是一團很濃的塵埃。': 'The Horsehead Nebula is a thick cloud of dust.',
   麒麟座: 'Monoceros',
+  '1572 年': '1572',
+  '1572 年天文學家第谷記錄了這顆超新星。':
+    'In 1572 the astronomer Tycho Brahe recorded this supernova.',
+  '1604 年': '1604',
+  '1604 年克卜勒仔細觀測了這顆超新星。': 'In 1604 Johannes Kepler studied this supernova closely.',
+  '1840 年代它大爆發，一度變成全天第二亮的星。':
+    'It erupted in the 1840s and briefly became the second brightest star in the sky.',
+  '2019 年底到 2020 年初，它突然變暗了很多，後來又慢慢變回來。':
+    'From late 2019 to early 2020 it dimmed sharply, then slowly recovered.',
+  'M35 在雙子座的腳邊，用雙筒望遠鏡就看得到。':
+    'M35 is at the feet of Gemini and easy to see with binoculars.',
+  'M35 星團': 'Messier 35',
+  'M5 是銀河系裡最老的球狀星團之一，大約 130 億歲。':
+    'M5 is one of the oldest globular clusters in the Milky Way, about 13 billion years old.',
+  'M5 球狀星團': 'Messier 5',
+  'M78 是天空上最亮的反射星雲。': 'M78 is the brightest reflection nebula in the sky.',
+  'M92 和武仙座球狀星團在同一個星座。':
+    'M92 is in the same constellation as the Hercules Globular Cluster.',
+  'M92 球狀星團': 'Messier 92',
+  '中間的恆星被厚厚的塵埃擋住。': 'Its central star is hidden behind thick dust.',
+  '中間的黑色塵埃帶讓它看起來像一團火。':
+    'A dark dust lane through the middle makes it look like a fire.',
+  克卜勒超新星殘骸: "Kepler's Supernova Remnant",
+  '兩顆星加起來超過太陽的 100 倍': 'Over 100 times the Sun for the two stars together',
+  加州星雲: 'California Nebula',
+  '加州星雲的形狀很像美國的加州。':
+    'The California Nebula is shaped like the US state of California.',
+  '半人馬座 A': 'Centaurus A',
+  '半人馬座 A 是天空上最亮的電波星系之一。中心的黑洞往兩邊噴出很長的噴流。':
+    'Centaurus A is one of the brightest radio galaxies in the sky. The black hole at its center shoots long jets out both sides.',
+  南十字座: 'Crux',
+  南環星雲: 'Southern Ring Nebula',
+  '南環星雲是 2022 年韋伯太空望遠鏡最早公布的照片之一。':
+    'The Southern Ring Nebula was in the first set of images released by the Webb telescope in 2022.',
+  南風車星系: 'Southern Pinwheel Galaxy',
+  '南風車星系是離我們最近的棒旋星系之一。這裡已經觀測到好幾顆超新星。':
+    'The Southern Pinwheel is one of the closest barred spiral galaxies. Several supernovae have been seen in it.',
+  '參宿七是獵戶座最亮的星，顏色偏藍。': 'Rigel is the brightest star in Orion and looks bluish.',
+  '參宿四是獵戶座左上角那顆偏紅的亮星。':
+    'Betelgeuse is the reddish bright star at the upper left of Orion.',
+  反射星雲: 'Reflection nebula',
+  '在南半球用肉眼看，銀河裡有一塊黑黑的地方。':
+    'From the southern hemisphere you can see it with the naked eye as a dark patch in the Milky Way.',
+  '大約西元 130 年，托勒密就記錄過它。': 'Ptolemy recorded it around the year 130.',
+  '天津四是夏季大三角的其中一顆。': 'Deneb is one of the three stars of the Summer Triangle.',
+  '太陽的約 680 倍': 'About 680 times the Sun',
+  '太陽的約 74 倍': 'About 74 times the Sun',
+  '太陽的約 760 倍': 'About 760 times the Sun',
+  '它在天空上很長，但很暗，肉眼看不到。':
+    'It is long in the sky but too faint to see with the naked eye.',
+  '它就在心宿二旁邊，拍起來顏色很多。':
+    'It sits right next to Antares and is very colorful in photos.',
+  '它是銀河系裡最老的星團之一。': 'It is one of the oldest star clusters in the Milky Way.',
+  '它本身不發光，是塵埃反射附近恆星的光。':
+    "It doesn't shine on its own. Its dust reflects light from nearby stars.",
+  '它的亮度大約是太陽的 10 萬倍。': 'It is about 100,000 times as luminous as the Sun.',
+  '它的形狀像一隻水母。': 'It is shaped like a jellyfish.',
+  '它的英文名字意思是「火星的對手」。': 'Its name means "rival of Mars".',
+  '它被塵埃擋住，要用紅外線才看得到。': 'Dust hides it, so it can only be seen in infrared.',
+  '它離我們很遠，卻還是很亮，所以本身非常亮。':
+    'It is very far away yet still bright, so it must be extremely luminous.',
+  寶盒星團: 'Jewel Box',
+  '寶盒星團裡有藍色和橘色的亮星。': 'The Jewel Box has bright blue and orange stars.',
+  巨蛇座: 'Serpens',
+  '心宿二是天蠍座的心臟，顏色很紅。': 'Antares is the heart of Scorpius and looks very red.',
+  心臟星雲: 'Heart Nebula',
+  '心臟星雲的形狀像一顆心。': 'The Heart Nebula is shaped like a heart.',
+  手槍星: 'Pistol Star',
+  '手槍星在銀河中心附近，是銀河系裡最亮的恆星之一。':
+    'The Pistol Star is near the galactic center and is one of the most luminous stars in the Milky Way.',
+  托勒密星團: 'Ptolemy Cluster',
+  '托勒密星團在天蠍座的尾巴旁邊，肉眼看得到。':
+    'The Ptolemy Cluster is next to the tail of Scorpius and visible to the naked eye.',
+  '旁邊的靈魂星雲和它常被拍在同一張照片裡。':
+    'It is often photographed together with the Soul Nebula next to it.',
+  星暴星系: 'Starburst galaxy',
+  武仙座: 'Hercules',
+  水母星雲: 'Jellyfish Nebula',
+  '水母星雲是一顆超新星爆發後留下的氣體。':
+    'The Jellyfish Nebula is gas left behind by a supernova.',
+  波德星系: "Bode's Galaxy",
+  '波德星系在大熊座，用雙筒望遠鏡就看得到。它的重力正在拉扯旁邊的雪茄星系。':
+    "Bode's Galaxy is in Ursa Major and can be seen with binoculars. Its gravity is tugging on the nearby Cigar Galaxy.",
+  海山二: 'Eta Carinae',
+  '海山二在船底座星雲裡，是銀河系裡質量最大的恆星之一。':
+    'Eta Carinae is inside the Carina Nebula and is one of the most massive stars in the Milky Way.',
+  渦狀星系: 'Whirlpool Galaxy',
+  '渦狀星系是第一個被看出有旋臂的星系。旁邊有一個小星系正在和它互相拉扯。':
+    'The Whirlpool was the first galaxy seen to have spiral arms. A small galaxy next to it is pulling on it.',
+  火焰星雲: 'Flame Nebula',
+  '火焰星雲就在獵戶座腰帶的參宿一旁邊。':
+    "The Flame Nebula is right next to Alnitak in Orion's Belt.",
+  煤袋星雲: 'Coalsack Nebula',
+  '煤袋星雲是最有名的暗星雲。': 'The Coalsack is the best known dark nebula.',
+  玉夫座星系: 'Sculptor Galaxy',
+  '玉夫座星系是天空上最亮的星系之一，用雙筒望遠鏡就看得到。它也是一個星暴星系。':
+    'The Sculptor Galaxy is one of the brightest galaxies in the sky and can be seen with binoculars. It is also a starburst galaxy.',
+  '當時它亮到白天也看得到。': 'It was bright enough to be seen in daylight.',
+  白超巨星: 'White supergiant',
+  '看起來像一盒顏色不同的寶石，所以叫這個名字。':
+    'It looks like a box of different colored gems, which is how it got its name.',
+  第谷超新星殘骸: "Tycho's Supernova Remnant",
+  '約 1,000 光年': 'About 1,000 light-years',
+  '約 1,350 光年': 'About 1,350 light-years',
+  '約 1,500 到 2,600 光年': 'About 1,500 to 2,600 light-years',
+  '約 1,600 光年': 'About 1,600 light-years',
+  '約 2 萬光年': 'About 20,000 light-years',
+  '約 2,000 光年': 'About 2,000 light-years',
+  '約 2,800 光年': 'About 2,800 light-years',
+  '約 2.5 萬光年': 'About 25,000 light-years',
+  '約 2.6 萬光年': 'About 26,000 light-years',
+  '約 2.7 萬光年': 'About 27,000 light-years',
+  '約 3,400 光年': 'About 3,400 light-years',
+  '約 5,000 光年': 'About 5,000 light-years',
+  '約 550 光年': 'About 550 light-years',
+  '約 6,400 光年': 'About 6,400 light-years',
+  '約 600 光年': 'About 600 light-years',
+  '約 8,000 光年': 'About 8,000 light-years',
+  '約 8,000 到 9,800 光年': 'About 8,000 to 9,800 light-years',
+  '約 860 光年': 'About 860 light-years',
+  '約 980 光年': 'About 980 light-years',
+  船底座: 'Carina',
+  草帽星系: 'Sombrero Galaxy',
+  '草帽星系幾乎是側面朝著我們。中間有一條很明顯的塵埃帶，看起來像一頂草帽。':
+    'We see the Sombrero almost edge-on. A clear dust lane across the middle makes it look like a hat.',
+  藍超巨星: 'Blue supergiant',
+  蛇夫座: 'Ophiuchus',
+  '蛇夫座 ρ 雲氣': 'Rho Ophiuchi Cloud',
+  '蛇夫座 ρ 雲氣是離太陽最近的恆星誕生區之一。':
+    'The Rho Ophiuchi Cloud is one of the closest star-forming regions to the Sun.',
+  蝴蝶星團: 'Butterfly Cluster',
+  '蝴蝶星團的星星排起來像一隻張開翅膀的蝴蝶。':
+    'The stars of the Butterfly Cluster form a butterfly with open wings.',
+  蝴蝶星雲: 'Butterfly Nebula',
+  '蝴蝶星雲的兩邊像翅膀一樣張開。': 'The two sides of the Butterfly Nebula spread out like wings.',
+  '裡面有幾顆質量很大的年輕恆星。': 'It holds several young, very massive stars.',
+  貓掌星雲: "Cat's Paw Nebula",
+  '貓掌星雲有幾團圓圓的氣體，看起來像貓的腳掌。':
+    "The Cat's Paw Nebula has round clumps of gas that look like a cat's paw print.",
+  '這是到現在為止，銀河系裡最後一顆肉眼看到的超新星。':
+    'It is the most recent supernova in the Milky Way seen with the naked eye.',
+  '這裡正在形成很多大質量的恆星。': 'Many massive stars are forming here.',
+  雪茄星系: 'Cigar Galaxy',
+  '雪茄星系形成恆星的速度比銀河系快很多。大量氣體從中間往上下兩邊噴出去。':
+    'The Cigar Galaxy forms stars much faster than the Milky Way. Huge amounts of gas blow out from its center above and below.',
+  靈魂星雲: 'Soul Nebula',
+  '靈魂星雲在心臟星雲旁邊，兩個都是恆星誕生區。':
+    'The Soul Nebula is next to the Heart Nebula. Both are star-forming regions.',
+  風車星系: 'Pinwheel Galaxy',
+  '風車星系比銀河系大，正面朝著我們。2011 年和 2023 年都有超新星在這裡爆發。':
+    'The Pinwheel is larger than the Milky Way and faces us. Supernovae went off here in 2011 and 2023.',
+  高光度藍變星: 'Luminous blue variable',
+  龍蝦星雲: 'Lobster Nebula',
+  '龍蝦星雲在天空上就在貓掌星雲旁邊。':
+    "In the sky the Lobster Nebula sits right next to the Cat's Paw Nebula.",
+  超巨星: 'Stars',
 }

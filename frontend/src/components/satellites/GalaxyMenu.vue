@@ -65,7 +65,7 @@ const SRC: {
             tabs: [
               { title: '重要天體', group: 'main' },
               { title: '星雲星團', group: 'nebula' },
-              { title: '巨星', group: 'star' },
+              { title: '超巨星', group: 'star' },
               { title: '旋臂', group: 'arm' },
             ],
           }
@@ -236,7 +236,7 @@ function thumb(id: string, color: string): Record<string, string> {
 .tabs {
   flex-shrink: 0;
   display: grid;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: auto;
   grid-auto-flow: column;
   gap: 0.15rem;
   margin: 0 0.6rem 0.4rem;
@@ -245,7 +245,7 @@ function thumb(id: string, color: string): Record<string, string> {
   background: rgba(255, 255, 255, 0.06);
 }
 .tabs button {
-  padding: 0.35rem 0;
+  padding: 0.35rem 0.25rem;
   border: 0;
   border-radius: 0.5rem;
   background: none;
