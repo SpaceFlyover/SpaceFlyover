@@ -61,9 +61,11 @@ const formSteps = computed(() =>
 const formLabel = computed(() =>
   merging.value
     ? t('播放銀河系和仙女座相撞')
-    : t('播放{name}的形成過程', {
-        name: t((props.selected && GALAXY_OBJECT.get(props.selected)?.name) || ''),
-      }),
+    : props.selected === 'betelgeuse'
+      ? t('播放參宿四爆炸')
+      : t('播放{name}的形成過程', {
+          name: t((props.selected && GALAXY_OBJECT.get(props.selected)?.name) || ''),
+        }),
 )
 const formText = computed(() => {
   const s = formSteps.value

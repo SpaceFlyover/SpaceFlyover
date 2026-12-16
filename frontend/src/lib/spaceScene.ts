@@ -23,16 +23,18 @@ import {
 import { GALAXY_OBJECT, GALAXY_OBJECTS, type GalaxyObject } from './galaxyObjects'
 import { legIn, poseAt, type Base, type Focus } from './scaleFlight'
 import { SolarSystem } from './solarScene'
+import { BODY } from './spaceBodies'
 import { starSize } from './nearStars'
-import { sgrA, cygX1 } from './blackHole'
+import { sgrA, cygX1, v404, gaiaBH1, gaiaBH3 } from './blackHole'
 import { cloudModel, cloudSize, fadeCloud, sunBall, type GalaxyModel } from './galaxyModels'
-import { formation, merger, type Formation } from './formation'
+import { FORM_R, formation, merger, type Formation } from './formation'
 import { Laniakea, laniSpot, pickGalaxy, type LaniLayers } from './laniScene'
 import { CosmicWeb, webSpot } from './webScene'
 import { t } from '../i18n'
 import { bigNum } from '../i18n/units'
 
 const FORM_RATE = 0.65
+const BLINKERS = GALAXY_OBJECTS.filter((o) => o.blink)
 
 export type SkyLayer = 'stars' | 'names' | 'cn' | 'in' | 'ar' | 'zodiac' | 'signs' | 'animals'
 export type SkyLayers = Record<SkyLayer, boolean>
@@ -238,6 +240,9 @@ function weak(): boolean {
 const CLOSE: Record<string, { unit: number; view: number; min: number }> = {
   cygx1: { unit: 0.0183, view: 45, min: 2 },
   sgra: { unit: 0.085, view: 55, min: 8 },
+  v404: { unit: 0.0183, view: 34, min: 1 },
+  gaiabh1: { unit: 0.07, view: 52, min: 0.5 },
+  gaiabh3: { unit: 0.81, view: 52, min: 0.5 },
 }
 // 銀河系場景裡飛到多近就切換到近看，單位是千光年
 const CLOSE_AT = 0.003
@@ -358,6 +363,7 @@ export class SpaceScene {
   private cloudR = new Map<string, number>()
   private forming: {
     id: string
+    cr?: number
     sec: number
     tick: number
     paused: boolean
@@ -1075,7 +1081,8 @@ export class SpaceScene {
         pos: this.solar!.position(b.id)!,
         big: b.id === 'sun',
         near: b.parent ? 30 : undefined,
-        rank: b.kind === '小行星' || b.id === 'c67p' ? 10 : undefined,
+        rank:
+          b.kind === '小行星' || ['c67p', 'atlas3i', 'oumuamua'].includes(b.id) ? 10 : undefined,
       }))
     if (s === 'stars')
       return [
@@ -1283,7 +1290,7 @@ export class SpaceScene {
       return
     }
     this.flyGoal = null
-    const comet = id === 'halley'
+    const comet = BODY.get(id)?.kind === '彗星'
     const tiny = this.solar.isTrueSize
     this.controls.minDistance = Math.min(0.3, r * 1.5)
     const narrow = this.renderer.domElement.clientWidth < 768
@@ -1389,12 +1396,12 @@ export class SpaceScene {
   playForm(id: string) {
     if (this.scale === 'group') return this.playMerge(id)
     const m = this.galaxyMarks.get(id)
-    const cloud = m?.children[0]
-    if (this.scale !== 'galaxy' || !m || !cloud) return
+    if (this.scale !== 'galaxy' || !m) return
+    const cloud = this.cloudR.has(id) ? m.children[0] : undefined
     this.stopForm(true)
     const f = formation(id)
     if (!f) return
-    const cr = this.cloudR.get(id) ?? 1
+    const cr = this.cloudR.get(id) ?? FORM_R[id] ?? 0.005
     f.group.scale.setScalar(cr)
     m.add(f.group)
     const pq = m.getWorldQuaternion(new THREE.Quaternion()).invert()
@@ -1404,8 +1411,9 @@ export class SpaceScene {
       new THREE.Matrix4().lookAt(back, new THREE.Vector3(), up),
     )
     f.group.quaternion.copy(pq.multiply(face))
-    fadeCloud(cloud, 0)
-    this.forming = { id, sec: 0, tick: performance.now(), paused: false, f, last: -1 }
+    if (cloud) fadeCloud(cloud, 0)
+    this.controls.minDistance = Math.min(this.controls.minDistance, cr * 0.5)
+    this.forming = { id, cr, sec: 0, tick: performance.now(), paused: false, f, last: -1 }
     this.flying = true
     this.flyLag = null
     this.flyRate = 1.5
@@ -1471,6 +1479,20 @@ export class SpaceScene {
     this.camera.updateProjectionMatrix()
   }
 
+  // blink 讓脈衝星和磁星照自轉的節奏閃爍
+  private blink(t: number) {
+    for (const o of BLINKERS) {
+      const m = this.galaxyMarks.get(o.id)
+      if (!m) continue
+      const ph = (t % o.blink!) / o.blink!
+      const f = 0.2 + 0.8 * Math.exp(-ph * (o.blink! > 3 ? 40 : 8))
+      const c = new THREE.Color(o.color).multiplyScalar(f)
+      const col = m.geometry.getAttribute('color') as THREE.BufferAttribute
+      col.setXYZ(0, c.r, c.g, c.b)
+      col.needsUpdate = true
+    }
+  }
+
   // stopForm 結束形成過程。quiet 用在重新播放，不通知畫面
   stopForm(quiet = false) {
     if (!this.forming) return
@@ -1480,7 +1502,7 @@ export class SpaceScene {
       this.showGroup(true)
     }
     const m = host ? undefined : this.galaxyMarks.get(this.forming.id)
-    const cloud = m?.children[0]
+    const cloud = this.cloudR.has(this.forming.id) ? m?.children[0] : undefined
     if (cloud) fadeCloud(cloud, 1)
     this.forming.f.group.removeFromParent()
     this.forming.f.dispose()
@@ -1509,7 +1531,15 @@ export class SpaceScene {
   }
 
   private makeModel(id: string): GalaxyModel | null {
-    return id === 'sgra' ? sgrA() : id === 'cygx1' ? cygX1() : id === 'sun' ? sunBall() : null
+    const make: Record<string, () => GalaxyModel> = {
+      sgra: sgrA,
+      cygx1: cygX1,
+      v404,
+      gaiabh1: gaiaBH1,
+      gaiabh3: gaiaBH3,
+      sun: sunBall,
+    }
+    return make[id]?.() ?? null
   }
 
   // prewarm 在飛過去的路上先建好模型並編譯著色程式
@@ -1869,6 +1899,7 @@ export class SpaceScene {
       this.follow(Math.min(0.1, (now - this.lastReal) / 1000))
       this.lastReal = now
     }
+    if (this.scale === 'galaxy') this.blink(performance.now() / 1000)
     this.shakeOff.set(0, 0, 0)
     this.liftView(!!this.forming)
     if (this.forming) {
@@ -1883,7 +1914,7 @@ export class SpaceScene {
       if (!m || this.scale !== (fm.host ? 'group' : 'galaxy')) this.stopForm()
       else {
         m.visible = true
-        const cr = fm.host ? 1 : (this.cloudR.get(fm.id) ?? 1)
+        const cr = fm.host ? 1 : (fm.cr ?? 1)
         const px =
           this.renderer.getDrawingBufferSize(new THREE.Vector2()).y /
           (2 * Math.tan((this.camera.fov * Math.PI) / 360))
@@ -1895,7 +1926,8 @@ export class SpaceScene {
         }
         const [a, b] = fm.f.fadeIn
         const t = Math.min(1, Math.max(0, (sec - a) / (b - a)))
-        if (!fm.host && m.children[0]) fadeCloud(m.children[0], t * t * (3 - 2 * t))
+        if (!fm.host && this.cloudR.has(fm.id) && m.children[0])
+          fadeCloud(m.children[0], t * t * (3 - 2 * t))
         if (shake) {
           const d = this.camera.position.distanceTo(this.controls.target) * shake
           this.shakeOff.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5)

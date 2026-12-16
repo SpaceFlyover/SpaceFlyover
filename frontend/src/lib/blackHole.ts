@@ -502,8 +502,48 @@ export function m87(tilt = new THREE.Vector3(0.3, 1, 0.2)): SpaceModel {
   }
 }
 
+interface Binary {
+  R: number
+  starPos: THREE.Vector3
+  base: string
+  bright: string
+  corona: string
+  aura: string
+  glow: string
+  rout: number
+  burst?: boolean
+}
+
 // cygX1 是黑洞和藍超巨星 HDE 226868 組成的雙星
 export function cygX1(): SpaceModel {
+  return xrayBinary({
+    R: 5.6,
+    starPos: new THREE.Vector3(-13, 0.6, -2.5),
+    base: '#2f7cf0',
+    bright: '#eaf7ff',
+    corona: '#7cc4ff',
+    aura: '#2f6fff',
+    glow: '#ff8a4a',
+    rout: 12,
+  })
+}
+
+// v404 是天鵝座 V404：黑洞吸走橙色巨星的物質，偶爾爆發
+export function v404(): SpaceModel {
+  return xrayBinary({
+    R: 1.6,
+    starPos: new THREE.Vector3(-7.6, 0.3, -1.5),
+    base: '#c2541c',
+    bright: '#ffd29a',
+    corona: '#ffa060',
+    aura: '#ff6a2a',
+    glow: '#ff8a4a',
+    rout: 9,
+    burst: true,
+  })
+}
+
+function xrayBinary(o: Binary): SpaceModel {
   const group = new THREE.Group()
   const inner = new THREE.Group()
   const normal = new THREE.Vector3(0.35, 1, 0.25).normalize()
@@ -513,37 +553,37 @@ export function cygX1(): SpaceModel {
     feed: 1,
     hot: '#fff6e0',
     warm: '#ff5a1f',
-    rout: 12,
+    rout: o.rout,
   })
   hole.mesh.scale.setScalar(1)
   const unit = 0.25
   const holeBox = new THREE.Group()
   holeBox.scale.setScalar(unit)
-  const flat = flatDisk(normal, 12, '#fff6e0', '#ff5a1f')
+  const flat = flatDisk(normal, o.rout, '#fff6e0', '#ff5a1f')
   flat.mesh.visible = false
   holeBox.add(hole.mesh, flat.mesh)
   let real = false
 
-  const R = 5.6
-  const starPos = new THREE.Vector3(-13, 0.6, -2.5)
+  const R = o.R
+  const starPos = o.starPos
   const pull = starPos.clone().negate().normalize()
   const starMat = new THREE.ShaderMaterial({
     uniforms: {
       time: { value: 0 },
       pull: { value: pull },
       stretch: { value: R * 0.1 },
-      base: { value: new THREE.Color('#2f7cf0') },
-      bright: { value: new THREE.Color('#eaf7ff') },
+      base: { value: new THREE.Color(o.base) },
+      bright: { value: new THREE.Color(o.bright) },
     },
     vertexShader: STAR_VS,
     fragmentShader: HOT_FS,
   })
   const star = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), starMat)
   star.position.copy(starPos)
-  const corona = soft('#7cc4ff', 1)
+  const corona = soft(o.corona, 1)
   corona.position.copy(starPos)
   corona.scale.setScalar(R * 3.4)
-  const aura = soft('#2f6fff', 0.6)
+  const aura = soft(o.aura, 0.6)
   aura.position.copy(starPos)
   aura.scale.setScalar(R * 7)
 
@@ -589,7 +629,7 @@ export function cygX1(): SpaceModel {
   const bx = new THREE.Vector3().crossVectors(by, normal).normalize()
   const side1 = new THREE.Vector3().crossVectors(pull, normal).normalize()
   const side2 = new THREE.Vector3().crossVectors(side1, pull).normalize()
-  const edge = 12 * unit * 0.95
+  const edge = o.rout * unit * 0.95
   const neck = starPos.clone().addScaledVector(pull, R * 1.45)
   const entryA = Math.atan2(neck.dot(by), neck.dot(bx)) - 0.9
   const end = bx
@@ -664,6 +704,7 @@ export function cygX1(): SpaceModel {
   }
 
   const jets: THREE.ShaderMaterial[] = []
+  const jetMeshes: THREE.Mesh[] = []
   for (const dir of [1, -1]) {
     const jm = new THREE.ShaderMaterial({
       uniforms: { time: { value: 0 } },
@@ -679,18 +720,21 @@ export function cygX1(): SpaceModel {
     const g = new THREE.CylinderGeometry(0.05, 0.5, len, 20, 1, true)
     g.translate(0, -len / 2, 0)
     const jet = new THREE.Mesh(g, jm)
+    jetMeshes.push(jet)
     jet.quaternion.setFromUnitVectors(
       new THREE.Vector3(0, -1, 0),
       normal.clone().multiplyScalar(dir),
     )
     inner.add(jet)
   }
-  const glow = soft('#ff8a4a', 0.35)
-  glow.scale.setScalar(12 * unit * 4)
+  const glow = soft(o.glow, 0.35)
+  glow.scale.setScalar(o.rout * unit * 4)
+  const flash = soft('#fff1d6', 0)
+  flash.scale.setScalar(o.rout * unit * 7)
   const base = soft('#bfe2ff', 0.55)
   base.position.copy(starPos).addScaledVector(pull, R * 1.15)
   base.scale.setScalar(R * 1.6)
-  inner.add(glow, aura, holeBox, corona, star, base, stream)
+  inner.add(glow, flash, aura, holeBox, corona, star, base, stream)
   inner.position.copy(starPos).multiplyScalar(-0.5)
   group.add(inner)
   return {
@@ -702,6 +746,13 @@ export function cygX1(): SpaceModel {
       starMat.uniforms.time!.value = t
       jets.forEach((m) => (m.uniforms.time!.value = t))
       place(t)
+      if (o.burst) {
+        const c = t % 14
+        const b = c < 9 ? 0 : c < 10 ? c - 9 : Math.exp(-(c - 10) * 0.9)
+        flash.material.opacity = 0.75 * b
+        glow.material.opacity = 0.35 + 0.5 * b
+        for (const j of jetMeshes) j.visible = b > 0.04
+      }
     },
     dispose: () => {
       hole.dispose()
@@ -713,4 +764,117 @@ export function cygX1(): SpaceModel {
       flat.mesh.visible = on
     },
   }
+}
+
+interface Quiet {
+  // a 是相對軌道半長軸，模型單位
+  a: number
+  e: number
+  // q 是恆星質量除以總質量
+  q: number
+  // R 是恆星真實半徑，模型單位
+  R: number
+  base: string
+  bright: string
+}
+
+function quietHole(o: Quiet): SpaceModel {
+  const group = new THREE.Group()
+  const tilt = new THREE.Group()
+  tilt.rotation.set(0.45, 0, 0.2)
+  group.add(tilt)
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 },
+      pull: { value: new THREE.Vector3(1, 0, 0) },
+      stretch: { value: 0 },
+      base: { value: new THREE.Color(o.base) },
+      bright: { value: new THREE.Color(o.bright) },
+    },
+    vertexShader: STAR_VS,
+    fragmentShader: STAR_FS,
+  })
+  const star = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), starMat)
+  const halo = soft(o.bright, 0.7)
+  const hole = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 32, 24),
+    new THREE.MeshBasicMaterial({ color: '#000000' }),
+  )
+  const ring = soft('#b9a6ff', 0.5)
+  const path = (k: number, color: string, opacity: number) => {
+    const pts: THREE.Vector3[] = []
+    for (let i = 0; i <= 256; i++) {
+      const E = (i / 256) * Math.PI * 2
+      pts.push(
+        new THREE.Vector3(
+          (Math.cos(E) - o.e) * o.a * k,
+          0,
+          Math.sqrt(1 - o.e * o.e) * Math.sin(E) * o.a * k,
+        ),
+      )
+    }
+    return new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity }),
+    )
+  }
+  const starPath = path(1 - o.q, o.bright, 0.35)
+  const holePath = path(-o.q, '#b9a6ff', 0.5)
+  tilt.add(starPath, holePath, hole, ring, star, halo)
+  let big = 1.1 / o.R
+  const size = () => {
+    const r = o.R * big
+    star.scale.setScalar(r)
+    halo.scale.setScalar(r * 5)
+    const h = big > 1 ? o.a * 0.03 : 1e-4
+    hole.scale.setScalar(h)
+    ring.scale.setScalar(h * 6)
+  }
+  size()
+  const T = 18
+  return {
+    group,
+    reach: o.a * 1.1,
+    tick: (t) => {
+      starMat.uniforms.time!.value = t
+      const M = ((t % T) / T) * Math.PI * 2
+      let E = M
+      for (let i = 0; i < 8; i++) E -= (E - o.e * Math.sin(E) - M) / (1 - o.e * Math.cos(E))
+      const x = (Math.cos(E) - o.e) * o.a
+      const z = Math.sqrt(1 - o.e * o.e) * Math.sin(E) * o.a
+      star.position.set(x * (1 - o.q), 0, z * (1 - o.q))
+      halo.position.copy(star.position)
+      hole.position.set(-x * o.q, 0, -z * o.q)
+      ring.position.copy(hole.position)
+    },
+    dispose: () => disposeAll(group),
+    trueSize: (on) => {
+      big = on ? 1 : 1.1 / o.R
+      size()
+    },
+  }
+}
+
+// gaiaBH1 是 Gaia BH1：黑洞和一顆像太陽的恆星互相繞轉，沒有吸積盤
+export function gaiaBH1(): SpaceModel {
+  return quietHole({
+    a: 20,
+    e: 0.45,
+    q: 0.93 / 10.55,
+    R: 0.0045 / 0.07,
+    base: '#ff9a3c',
+    bright: '#fff0c8',
+  })
+}
+
+// gaiaBH3 是 Gaia BH3：黑洞和一顆很老的恆星，軌道很扁
+export function gaiaBH3(): SpaceModel {
+  return quietHole({
+    a: 20,
+    e: 0.73,
+    q: 0.76 / 33.7,
+    R: 0.0228 / 0.81,
+    base: '#ff8a30',
+    bright: '#ffe2b0',
+  })
 }

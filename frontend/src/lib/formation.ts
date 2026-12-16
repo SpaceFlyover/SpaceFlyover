@@ -988,8 +988,116 @@ export function merger(): Formation {
   }
 }
 
+// planetary 是像太陽的恆星晚年：膨脹成紅巨星，外層一圈圈吹散，留下白矮星照亮行星狀星雲
+function planetary(): Formation {
+  const group = new THREE.Group()
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 },
+      pull: { value: new THREE.Vector3(0, 0, 0) },
+      stretch: { value: 0 },
+      base: { value: new THREE.Color('#ff9a2e') },
+      bright: { value: new THREE.Color('#fff2c4') },
+    },
+    vertexShader: STAR_VS,
+    fragmentShader: STAR_FS,
+  })
+  const star = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), starMat)
+  const starGlow = sprite('glow', '#ffb060')
+  const dwarf = sprite('glow', '#e6f0ff')
+  const uv = sprite('glow', '#7fe6ff')
+  const SH = 5
+  const PER = 4200
+  const N = SH * PER
+  const cloud = new Cloud(N)
+  const parts: { d: THREE.Vector3; sh: number; j: number; z: number }[] = []
+  for (let i = 0; i < N; i++) {
+    let d = new THREE.Vector3(gauss(), gauss(), gauss()).normalize()
+    while (Math.abs(d.y) > 0.55 && Math.random() < 0.7)
+      d = new THREE.Vector3(gauss(), gauss(), gauss()).normalize()
+    parts.push({ d, sh: Math.floor(i / PER), j: Math.random(), z: 0.6 + Math.random() * 0.8 })
+  }
+  group.add(uv, cloud.points, starGlow, star, dwarf)
+  const yellow = new THREE.Color('#ffe08a')
+  const red = new THREE.Color('#ff7a3a')
+  const dust = new THREE.Color('#ff9a5a')
+  const teal = new THREE.Color('#5fe0d0')
+  const green = new THREE.Color('#b8f0a0')
+  const rim = new THREE.Color('#ff4a5a')
+  const tmp = new THREE.Color()
+  const T = 22
+  const R0 = 0.05
+  const t0 = (k: number) => 7 + k * 1.1
+  return {
+    group,
+    length: T,
+    fadeIn: [T, T + 1],
+    view: (t) => 0.9 + 2.8 * ease((t - 2.5) / 10),
+    update(t, px, scl) {
+      starMat.uniforms.time!.value = t * 2
+      const swell = smooth(2.5, 7, t)
+      const strip = smooth(7.5, 13, t)
+      const pulse = 1 + 0.06 * swell * (1 - strip) * Math.sin(t * 5)
+      const r = (R0 + 0.28 * swell) * (1 - 0.96 * strip) * pulse
+      star.scale.setScalar(Math.max(0.004, r))
+      starMat.uniforms.base!.value.copy(yellow).lerp(red, swell)
+      starMat.uniforms.bright!.value.set('#fff2c4').lerp(new THREE.Color('#ffc080'), swell)
+      star.visible = strip < 0.98
+      starGlow.material.opacity = 0.6 * (1 - strip)
+      starGlow.scale.setScalar(r * 5 + 0.05)
+      const wd = smooth(12, 13.5, t)
+      dwarf.material.opacity = wd
+      dwarf.scale.setScalar(0.12)
+      const ion = smooth(13.5, 17, t)
+      uv.material.opacity = 0.35 * ion
+      uv.scale.setScalar(1.6)
+      for (let i = 0; i < N; i++) {
+        const p = parts[i]!
+        const a = t - t0(p.sh)
+        if (a <= 0) {
+          cloud.set(i, 0, 0, 0, 0, 0, 0, 0)
+          continue
+        }
+        const rr = (0.2 + 0.85 * (1 - Math.exp(-a / 4))) * (0.92 + 0.16 * p.j)
+        const squash = 1 - 0.35 * Math.abs(p.d.y)
+        const f = 1 - p.sh / (SH - 1)
+        tmp.copy(dust)
+        if (ion > 0) {
+          const c =
+            f < 0.5
+              ? tmp.copy(teal).lerp(green, f / 0.5)
+              : tmp.copy(green).lerp(rim, (f - 0.5) / 0.5)
+          tmp.copy(dust).lerp(c, ion)
+        }
+        const b = Math.min(1, a * 2) * (0.3 + 0.7 * ion) * (f > 0.7 ? 0.85 : 1.1)
+        cloud.set(
+          i,
+          p.d.x * rr * squash,
+          p.d.y * rr * 0.85,
+          p.d.z * rr * squash,
+          tmp.r * b * 0.45,
+          tmp.g * b * 0.45,
+          tmp.b * b * 0.45,
+          0.018 * p.z,
+        )
+      }
+      cloud.flush(px, scl)
+      return 0
+    },
+    dispose: () => disposeAll(group),
+  }
+}
+
+// FORM_R 是沒有雲氣模型的天體播放動畫時的大小，單位是千光年
+export const FORM_R: Record<string, number> = {
+  betelgeuse: 0.006,
+  ring: 0.004,
+  helix: 0.004,
+}
+
 export function formation(id: string): Formation | null {
-  if (id === 'crab') return supernova()
+  if (id === 'crab' || id === 'betelgeuse') return supernova()
+  if (id === 'ring' || id === 'helix') return planetary()
   if (id === 'pleiades') return starBirth('open', 9, '#7fa6ff', 'drift')
   if (id === 'orion') return starBirth('nebula', 12, '#ff5f86', 'blister')
   if (id === 'carina') return starBirth('nebula', 18, '#ff6a4f', 'eruption')

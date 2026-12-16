@@ -463,6 +463,22 @@ export const LANI_OBJECTS: LaniObject[] = [
     rank: 10,
     single: true,
   },
+  {
+    id: 'gw170817',
+    name: 'GW170817',
+    en: 'GW170817',
+    kind: '中子星合併',
+    l: 308.38,
+    b: 39.29,
+    cz: 2950,
+    mpc: 40,
+    inside: true,
+    text: '2017 年 8 月 17 日，兩顆中子星在 NGC 4993 星系裡相撞，離地球約 1.3 億光年。這是第一次同時收到重力波和光，證實金和鉑這類重元素可以在這種碰撞裡產生。',
+    r: 0.3,
+    color: '#c9b6ff',
+    rank: 10,
+    single: true,
+  },
 ]
 
 export const LANI_OBJECT = new Map(LANI_OBJECTS.map((o) => [o.id, o]))

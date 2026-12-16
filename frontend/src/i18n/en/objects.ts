@@ -403,4 +403,79 @@ export default {
   黃超巨星: 'Yellow supergiant',
   '黎明號在 2011 到 2012 年繞著它觀測，之後才飛去穀神星。':
     'Dawn orbited it in 2011 and 2012 before moving on to Ceres.',
+  '1.337 秒': '1.337 seconds',
+  '1967 年': '1967',
+  '2004 年 12 月 27 日': 'December 27, 2004',
+  '2004 年它發生一次大爆發。一瞬間放出的能量比太陽 10 萬年還多，連地球的電離層都受到影響。':
+    "In 2004 it had a giant flare. In an instant it released more energy than the Sun gives off in 100,000 years, and it even disturbed Earth's ionosphere.",
+  '2017 年 10 月': 'October 2017',
+  '2017 年 8 月 17 日，兩顆中子星在 NGC 4993 星系裡相撞，離地球約 1.3 億光年。這是第一次同時收到重力波和光，證實金和鉑這類重元素可以在這種碰撞裡產生。':
+    'On August 17, 2017, two neutron stars collided in the galaxy NGC 4993, about 130 million light-years away. It was the first time both gravitational waves and light were detected from one event, and it showed that heavy elements like gold and platinum can form in such collisions.',
+  '2017 年 9 月 9 日': 'September 9, 2017',
+  '2025 年 10 月 29 日': 'October 29, 2025',
+  '2025 年 7 月': 'July 2025',
+  '3I/ATLAS 是第三個被發現的星際天體，也是一顆彗星。':
+    '3I/ATLAS is the third interstellar object ever found, and it is a comet.',
+  '716 圈': '716 times',
+  'TRAPPIST-1 的 7 顆行星繞著恆星轉': 'The 7 planets of TRAPPIST-1 orbiting their star',
+  '一顆和太陽差不多的恆星，穩定地燒了幾十億年':
+    'A star much like the Sun burns steadily for billions of years',
+  '不到 5.6 公里': 'Under 5.6 km',
+  中子星合併: 'Neutron star merger',
+  '剩下又熱又小的核心，就是白矮星': 'What is left is a small, hot core: a white dwarf',
+  '參宿四是一顆紅超巨星，燃料快燒完了': 'Betelgeuse is a red supergiant running out of fuel',
+  可能有液態水的範圍: 'Where liquid water could exist',
+  '外層一次又一次被吹散，往外飄': 'Its outer layers are blown off again and again and drift away',
+  大爆發: 'Giant flare',
+  '太陽大約 50 億年後也會走到這一步': 'The Sun will reach this stage in about 5 billion years',
+  奧陌陌: "'Oumuamua",
+  '奧陌陌是第一個被發現從太陽系外飛來的天體。':
+    "'Oumuamua was the first object found coming from outside the solar system.",
+  '它的形狀很細長。離開時速度有一點點加快，原因還在爭論。':
+    'It is very elongated. It sped up slightly as it left, and the cause is still debated.',
+  '它的軌道不是封閉的橢圓，飛過太陽後就離開了，不會再回來。':
+    'Its path is not a closed ellipse. After passing the Sun it left and will never return.',
+  '它的速度比奧陌陌快很多，太陽的重力幾乎拉不彎它的路線。':
+    "It moves much faster than 'Oumuamua, so the Sun's gravity barely bends its path.",
+  '它離我們約 550 光年，太遠了，不會傷害地球':
+    'It is about 550 light-years away, too far to harm Earth',
+  '幾個月後慢慢變暗，獵戶座少了一邊的肩膀':
+    'Over the following months it fades, and Orion loses a shoulder',
+  所在星團: 'Cluster',
+  星際天體: 'Interstellar object',
+  '核心塌縮成中子星，可能在未來 10 萬年內發生':
+    'The core collapses into a neutron star, possibly within the next 100,000 years',
+  '核心的氫用完，外層膨脹成紅巨星':
+    'Its core runs out of hydrogen and the outer layers swell into a red giant',
+  每秒轉: 'Spins per second',
+  留下的碎片會擴散成像蟹狀星雲那樣的星雲: 'The debris spreads into a nebula like the Crab Nebula',
+  '畫面上的閃爍放慢了很多。': 'The blinking on screen is slowed down a lot.',
+  '白矮星的紫外線讓氣體發光，形成行星狀星雲':
+    'Ultraviolet light from the white dwarf makes the gas glow, forming a planetary nebula',
+  磁星: 'Magnetar',
+  '磁星是磁場特別強的中子星，大約是地球磁場的一千兆倍。':
+    "A magnetar is a neutron star with an extremely strong magnetic field, about a quadrillion times Earth's.",
+  '第 {n} 天': 'Day {n}',
+  '約 100 到 400 公尺': 'About 100 to 400 m',
+  '約 3 萬光年': 'About 30,000 light-years',
+  '約 7.6 秒': 'About 7.6 seconds',
+  脈衝星: 'Pulsar',
+  '脈衝星是快速自轉的中子星。它像燈塔一樣，每轉一圈掃過地球一次。':
+    'A pulsar is a fast-spinning neutron star. Like a lighthouse, its beam sweeps past Earth once each turn.',
+  '超新星爆炸。在臺灣白天也看得到，亮度可能接近半個月亮':
+    'Supernova. It would be visible in daylight from Taiwan, perhaps nearly as bright as a half Moon',
+  跳到下次回來: 'Jump to its next return',
+  跳到最接近地球的那天: 'Jump to its closest approach',
+  跳到羅塞塔號在旁邊的時候: 'Jump to when Rosetta was there',
+  跳到被發現的那天: 'Jump to the day it was found',
+  跳到離太陽最近的那天: 'Jump to its closest point to the Sun',
+  '軌道照真實比例，行星和恆星放大很多。整個系統比水星的軌道還小。':
+    "Orbits are to scale. The planets and star are drawn much larger. The whole system is smaller than Mercury's orbit.",
+  轉一圈: 'One spin',
+  '這是已知轉得最快的脈衝星，赤道的速度大約是光速的四分之一。':
+    'It is the fastest-spinning pulsar known. Its equator moves at about a quarter of the speed of light.',
+  '這是第一顆被發現的脈衝星。1967 年研究生貝爾在電波資料裡看到很規律的訊號。':
+    'This was the first pulsar ever found. In 1967 graduate student Jocelyn Bell noticed a very regular signal in radio data.',
+  長度: 'Length',
+  播放參宿四爆炸: 'Play Betelgeuse exploding',
 }
