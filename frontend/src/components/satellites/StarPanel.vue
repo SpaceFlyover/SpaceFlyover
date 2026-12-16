@@ -9,6 +9,7 @@ import { computed, ref, watch } from 'vue'
 import { closest, starAt } from '../../lib/spaceData'
 import { STAR, STARS, absMag, kindOf, lumLabel, starPhotos, visLum } from '../../lib/nearStars'
 import { t } from '../../i18n'
+import TrappistOrbits from './TrappistOrbits.vue'
 import { bigNum, num } from '../../i18n/units'
 
 const props = defineProps<{ id: string; years?: number }>()
@@ -185,6 +186,7 @@ const next = computed(() => STARS[(index.value + 1) % STARS.length]!)
         </div>
       </dl>
       <p v-for="(p, i) in star.text" :key="i" class="text">{{ t(p) }}</p>
+      <TrappistOrbits v-if="star.id === 'trappist1'" />
       <template v-if="star.comp?.length">
         <h3 class="sub">{{ t('伴星') }}</h3>
         <ul class="comps">
