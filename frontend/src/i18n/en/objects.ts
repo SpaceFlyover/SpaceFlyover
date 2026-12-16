@@ -311,5 +311,96 @@ export default {
   龍蝦星雲: 'Lobster Nebula',
   '龍蝦星雲在天空上就在貓掌星雲旁邊。':
     "In the sky the Lobster Nebula sits right next to the Cat's Paw Nebula.",
-  超巨星: 'Stars',
+  '0.89 年': '0.89 years',
+  '1.2 年': '1.2 years',
+  '2022 年': '2022',
+  '2024 年': '2024',
+  '2024 年韋伯太空望遠鏡確認的遙遠星系，公布時是已知最遠的星系。我們看到的是宇宙大約 3 億歲時的樣子。':
+    'A distant galaxy confirmed by the Webb telescope in 2024. When announced it was the most distant galaxy known. We see it as it was when the universe was about 300 million years old.',
+  '2029 年 4 月 13 日': 'April 13, 2029',
+  '2029 年 4 月 13 日，阿波菲斯會從離地面約 3.2 萬公里的地方飛過，比地球同步衛星還近。':
+    'On April 13, 2029, Apophis will pass about 32,000 km above the ground, closer than geostationary satellites.',
+  '3.53 億公里': '353 million km',
+  '3.6 年': '3.6 years',
+  '3C 273 是 1963 年第一個被認出來的類星體，也是天空上最亮的類星體。用業餘望遠鏡就看得到一個小光點。':
+    '3C 273 was the first quasar identified, in 1963, and is the brightest quasar in the sky. An amateur telescope shows it as a small point of light.',
+  '4.3 小時': '4.3 hours',
+  '5 小時 20 分': '5 hours 20 minutes',
+  '6.4 年': '6.4 years',
+  '67P 彗星': 'Comet 67P',
+  'GN-z11 是 2016 年哈伯太空望遠鏡發現的遙遠星系。我們看到的是宇宙大約 4 億歲時的樣子。':
+    'GN-z11 is a distant galaxy found by the Hubble telescope in 2016. We see it as it was when the universe was about 400 million years old.',
+  'Gaia BH1 是目前已知離地球最近的黑洞。': 'Gaia BH1 is the closest known black hole to Earth.',
+  'Gaia BH3 是銀河系裡已知質量最大的恆星黑洞。':
+    'Gaia BH3 is the most massive stellar black hole known in the Milky Way.',
+  'TON 618 是一個非常亮的類星體。中心的黑洞大約是太陽的 400 億倍，是已知最大的黑洞之一。':
+    "TON 618 is an extremely bright quasar. Its central black hole is about 40 billion times the Sun's mass, one of the largest known.",
+  'TRAPPIST-1 是一顆很小的紅矮星，只比木星大一點。':
+    'TRAPPIST-1 is a tiny red dwarf, only a little bigger than Jupiter.',
+  亮巨星: 'Bright giant',
+  '北極星幾乎就在地球自轉軸的方向，所以整晚看起來都不太動。':
+    "Polaris lies almost exactly along Earth's axis, so it barely moves all night.",
+  '在臺灣要往南方很低的地平線找。中國古代叫它南極老人星。':
+    'From Taiwan, look very low on the southern horizon. In ancient China it was called the Old Man of the South Pole.',
+  大熊座: 'Ursa Major',
+  '天文學家已經排除它在未來 100 年撞上地球的可能。':
+    'Astronomers have ruled out any impact with Earth for at least the next 100 years.',
+  天爐座: 'Fornax',
+  '天鵝座 V404': 'V404 Cygni',
+  '天鵝座 V404 的黑洞會吸走旁邊恆星的物質。':
+    'The black hole in V404 Cygni pulls matter off its companion star.',
+  '太陽的約 10 倍': 'About 10 times the Sun',
+  '太陽的約 33 倍': 'About 33 times the Sun',
+  '太陽的約 400 億倍': 'About 40 billion times the Sun',
+  '太陽的約 46 倍': 'About 46 times the Sun',
+  '太陽的約 71 倍': 'About 71 times the Sun',
+  '太陽的約 9 倍': 'About 9 times the Sun',
+  '奧西里斯-REx 在 2020 年從貝努採了樣本，2023 年送回地球。':
+    'OSIRIS-REx collected a sample from Bennu in 2020 and brought it back to Earth in 2023.',
+  子彈星系團: 'Bullet Cluster',
+  '子彈星系團是兩個星系團相撞後的樣子。氣體被撞得慢下來，暗物質卻直接穿過去，成為暗物質存在的重要證據。':
+    'The Bullet Cluster is two galaxy clusters that collided. The gas slowed down, but the dark matter passed straight through. It is key evidence that dark matter exists.',
+  '它偶爾會突然爆發，2015 年那次是當年天空上最亮的 X 射線源之一。':
+    'It flares up now and then. In 2015 it became one of the brightest X-ray sources in the sky.',
+  '它和一顆像太陽的恆星互相繞轉，沒有吸入物質，所以幾乎不發出 X 射線。':
+    'It orbits a Sun-like star without pulling in matter, so it gives off almost no X-rays.',
+  '它帶的菲萊登陸器是第一個降落在彗星上的探測器。':
+    'Its Philae lander was the first spacecraft to land on a comet.',
+  '它是一顆造父變星，亮度會規律地變化。':
+    'It is a Cepheid variable, so its brightness changes on a regular cycle.',
+  '它是從地球看最亮的小行星，條件好的時候肉眼勉強看得到。':
+    'It is the brightest asteroid seen from Earth. In good conditions it is just visible to the naked eye.',
+  '它是從旁邊那顆恆星的晃動發現的。': 'It was found from the wobble of the star orbiting it.',
+  '它是撞擊地球機率最高的小行星之一。最有可能的是 2182 年，機率大約 2,700 分之 1。':
+    'It is one of the asteroids most likely to hit Earth. The likeliest date is 2182, with odds of about 1 in 2,700.',
+  '它有 7 顆大小接近地球的行星，其中幾顆在可能有液態水的範圍裡。':
+    'It has 7 Earth-sized planets, and several are in the zone where liquid water could exist.',
+  '它的形狀像一隻橡皮鴨。': 'It is shaped like a rubber duck.',
+  室女座: 'Virgo',
+  小熊座: 'Ursa Minor',
+  小行星: 'Asteroid',
+  最接近地球: 'Closest to Earth',
+  灶神星: 'Vesta',
+  '灶神星是小行星帶裡第二大的天體。': 'Vesta is the second largest object in the asteroid belt.',
+  '約 1,560 光年': 'About 1,560 light-years',
+  '約 1,900 光年': 'About 1,900 light-years',
+  '約 310 光年': 'About 310 light-years',
+  '約 340 公尺': 'About 340 m',
+  '約 4 公里': 'About 4 km',
+  '約 430 光年': 'About 430 light-years',
+  '約 490 公尺': 'About 490 m',
+  '約 525 公里': 'About 525 km',
+  '約 7,800 光年': 'About 7,800 light-years',
+  '羅塞塔號在 2014 到 2016 年繞著 67P 彗星飛。': 'Rosetta orbited Comet 67P from 2014 to 2016.',
+  '老人星是全天第二亮的恆星，只輸給天狼星。':
+    'Canopus is the second brightest star in the sky, after Sirius.',
+  貝努: 'Bennu',
+  遙遠的星系: 'Distant galaxy',
+  阿波菲斯: 'Apophis',
+  '韋伯太空望遠鏡正在觀測這些行星有沒有大氣層。':
+    'The Webb telescope is checking whether these planets have atmospheres.',
+  類星體: 'Quasar',
+  黃超巨星: 'Yellow supergiant',
+  '黎明號在 2011 到 2012 年繞著它觀測，之後才飛去穀神星。':
+    'Dawn orbited it in 2011 and 2012 before moving on to Ceres.',
 }
