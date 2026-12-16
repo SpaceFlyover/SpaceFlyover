@@ -1529,6 +1529,376 @@ const EXTRA_PHOTOS: Record<string, Photo[]> = {
       caption: '銀河系俯視示意圖，可以看到中央棒狀結構和旋臂。',
     },
   ],
+  lagoon: [
+    {
+      file: 'lagoon-1',
+      credit: 'ESO/VPHAS+ team',
+      caption: 'VST 望遠鏡拍下的礁湖星雲，中間是年輕星團。',
+    },
+  ],
+  trifid: [
+    {
+      file: 'trifid-1',
+      credit: 'ESO',
+      caption: '三裂星雲被暗塵帶分成三瓣，上方是藍色反射星雲。',
+    },
+  ],
+  omega: [
+    {
+      file: 'omega-1',
+      credit: 'ESO',
+      caption: '歐米茄星雲 M17 的發光氣體與塵埃。',
+    },
+  ],
+  rosette: [
+    {
+      file: 'rosette-1',
+      credit:
+        'CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab)',
+      caption: '玫瑰星雲中央的星團把氣體吹出一個空洞。',
+    },
+  ],
+  northam: [
+    {
+      file: 'northam-1',
+      credit: 'KPNO/NOIRLab/NSF/AURA/Adam Block',
+      caption: '北美洲星雲和旁邊的鵜鶘星雲。',
+    },
+  ],
+  horsehead: [
+    {
+      file: 'horsehead-1',
+      credit: 'ESO',
+      caption: 'VLT 拍下的馬頭星雲暗塵輪廓。',
+    },
+  ],
+  m78: [
+    {
+      file: 'm78-1',
+      credit: 'ESO/Igor Chekalin',
+      caption: 'M78 反射星雲在獵戶座發出藍光。',
+    },
+  ],
+  flame: [
+    {
+      file: 'flame-1',
+      credit: 'ESO/J. Emerson/VISTA. Acknowledgment: Cambridge Astronomical Survey Unit',
+      caption: 'VISTA 用紅外線看穿塵埃的火焰星雲。',
+    },
+  ],
+  california: [
+    {
+      file: 'california-1',
+      credit: 'KPNO/NOIRLab/NSF/AURA/Adam Block',
+      caption: '加州星雲細長的紅色氫氣雲。',
+    },
+  ],
+  heart: [
+    {
+      file: 'heart-1',
+      credit:
+        'T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)',
+      caption: '心臟星雲中央的星團 IC 1805 和周圍的氣體。',
+    },
+  ],
+  soul: [
+    {
+      file: 'soul-1',
+      credit: 'NASA/JPL-Caltech/UCLA',
+      caption: 'WISE 用紅外線拍下的靈魂星雲。',
+    },
+  ],
+  catpaw: [
+    {
+      file: 'catpaw-1',
+      credit: 'ESO',
+      caption: '貓掌星雲的幾團紅色氣體像腳掌的肉球。',
+    },
+  ],
+  lobster: [
+    {
+      file: 'lobster-1',
+      credit:
+        'CTIO/NOIRLab/DOE/NSF/AURA. T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab)',
+      caption: '龍蝦星雲裡的大質量年輕恆星。',
+    },
+  ],
+  rhooph: [
+    {
+      file: 'rhooph-1',
+      credit: 'NASA/JPL-Caltech/WISE Team',
+      caption: 'WISE 紅外線影像中的蛇夫座ρ雲氣。',
+    },
+  ],
+  coalsack: [
+    {
+      file: 'coalsack-1',
+      credit: 'ESO/Digitized Sky Survey 2. Acknowledgment: Davide De Martin',
+      caption: '煤袋星雲的一部分，黑色塵埃擋住背景星光。',
+    },
+  ],
+  ring: [
+    {
+      file: 'ring-1',
+      credit: 'ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson',
+      caption: '韋伯望遠鏡拍的環狀星雲。',
+    },
+  ],
+  dumbbell: [
+    {
+      file: 'dumbbell-1',
+      credit: 'ESO/I. Appenzeller, W. Seifert, O. Stahl, M. Zamani',
+      caption: 'VLT 拍下的啞鈴星雲。',
+    },
+  ],
+  helix: [
+    {
+      file: 'helix-1',
+      credit: 'ESO',
+      caption: '螺旋星雲像一隻巨大的眼睛。',
+    },
+  ],
+  catseye: [
+    {
+      file: 'catseye-1',
+      credit: 'ESA, NASA, HEIC and The Hubble Heritage Team (STScI/AURA)',
+      caption: '哈伯拍下的貓眼星雲和一圈圈外殼。',
+    },
+  ],
+  butterfly: [
+    {
+      file: 'butterfly-1',
+      credit: 'NASA, ESA and the Hubble SM4 ERO Team',
+      caption: '蝴蝶星雲向兩側噴出氣體。',
+    },
+  ],
+  southring: [
+    {
+      file: 'southring-1',
+      credit: 'NASA, ESA, CSA, STScI, and the Webb ERO Production Team',
+      caption: '韋伯望遠鏡拍的南環狀星雲。',
+    },
+  ],
+  casa: [
+    {
+      file: 'casa-1',
+      credit:
+        'NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent)',
+      caption: '韋伯望遠鏡拍的仙后座A超新星殘骸。',
+    },
+  ],
+  veil: [
+    {
+      file: 'veil-1',
+      credit: 'NASA, ESA, Hubble Heritage Team',
+      caption: '哈伯拍下面紗星雲的一段細絲。',
+    },
+  ],
+  vela: [
+    {
+      file: 'vela-1',
+      credit: 'ESO/VPHAS+ team. Acknowledgement: Cambridge Astronomical Survey Unit',
+      caption: '船帆座超新星殘骸的絲狀雲氣。',
+    },
+  ],
+  tycho: [
+    {
+      file: 'tycho-1',
+      credit: 'X-ray: NASA/CXC/Rutgers/K.Eriksen et al.; Optical: DSS',
+      caption: '錢卓拉 X 光影像中的第谷超新星殘骸。',
+    },
+  ],
+  kepler: [
+    {
+      file: 'kepler-1',
+      credit: 'NASA, ESA, R. Sankrit and W. Blair (Johns Hopkins University)',
+      caption: '結合 X 光、可見光和紅外線的克卜勒超新星殘骸。',
+    },
+  ],
+  jellyfish: [
+    {
+      file: 'jellyfish-1',
+      credit: 'KPNO/NOIRLab/NSF/AURA/Tom Bash and John Fox/Adam Block',
+      caption: '水母星雲紅色的弧形外殼。',
+    },
+  ],
+  etacar: [
+    {
+      file: 'etacar-1',
+      credit:
+        'NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York)',
+      caption: '海山二向兩側噴出的兩團氣體。',
+    },
+  ],
+  pistol: [
+    {
+      file: 'pistol-1',
+      credit: 'Don F. Figer (UCLA), and NASA/ESA',
+      caption: '哈伯紅外線影像中的手槍星和周圍的星雲。',
+    },
+  ],
+  st218: [
+    {
+      file: 'st218-1',
+      credit: 'ALMA (ESO/NAOJ/NRAO)/M. Siebert et al.',
+      caption: '同一個星團裡的另一顆紅超巨星 DFK 52 和它拋出的氣體。',
+    },
+  ],
+  vycma: [
+    {
+      file: 'vycma-1',
+      credit: 'NASA/ESA and R. Humphreys (University of Minnesota)',
+      caption: '哈伯拍到大犬座 VY 周圍拋出的氣體和塵埃。',
+    },
+  ],
+  betelgeuse: [
+    {
+      file: 'betelgeuse-1',
+      credit: "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+      caption: 'ALMA 拍到的參宿四表面。',
+    },
+  ],
+  antares: [
+    {
+      file: 'antares-1',
+      credit: 'ESO/K. Ohnaka',
+      caption: 'VLTI 重建的心宿二表面影像。',
+    },
+  ],
+  polaris: [
+    {
+      file: 'polaris-1',
+      credit: 'NASA, ESA, N. Evans (Harvard-Smithsonian CfA), and H. Bond (STScI)',
+      caption: '哈伯拍到北極星和它的兩顆伴星。',
+    },
+  ],
+  beehive: [
+    {
+      file: 'beehive-1',
+      credit: 'NOIRLab/NSF/AURA',
+      caption: '蜂巢星團 M44。',
+    },
+  ],
+  doublecl: [
+    {
+      file: 'doublecl-1',
+      credit: 'N.A.Sharp/NOIRLab/NSF/AURA',
+      caption: '英仙座雙星團並排在一起。',
+    },
+  ],
+  m11: [
+    {
+      file: 'm11-1',
+      credit: 'ESO',
+      caption: '野鴨星團 M11，中央的藍色亮星是年輕的成員。',
+    },
+  ],
+  m7: [
+    {
+      file: 'm7-1',
+      credit: 'N.A.Sharp, REU program/NOIRLab/NSF/AURA',
+      caption: '托勒密星團 M7。',
+    },
+  ],
+  m6: [
+    {
+      file: 'm6-1',
+      credit: 'KPNO/NOIRLab/NSF/AURA/Lawrence Johnson and Kathy Ortega/Adam Block',
+      caption: '蝴蝶星團 M6。',
+    },
+  ],
+  jewelbox: [
+    {
+      file: 'jewelbox-1',
+      credit: 'ESO',
+      caption: '珠寶盒星團 NGC 4755。',
+    },
+  ],
+  m35: [
+    {
+      file: 'm35-1',
+      credit: 'N.A.Sharp/NOIRLab/NSF/AURA',
+      caption: '疏散星團 M35，右下角是更遠的 NGC 2158。',
+    },
+  ],
+  m4: [
+    {
+      file: 'm4-1',
+      credit: 'ESO. Acknowledgement: ESO Imaging Survey',
+      caption: '球狀星團 M4。',
+    },
+  ],
+  m22: [
+    {
+      file: 'm22-1',
+      credit: 'ESA/Hubble & NASA',
+      caption: '哈伯拍到的 M22 中心。',
+    },
+  ],
+  tuc47: [
+    {
+      file: 'tuc47-1',
+      credit:
+        'ESO/M.-R. Cioni/VISTA Magellanic Cloud survey. Acknowledgment: Cambridge Astronomical Survey Unit',
+      caption: 'VISTA 用紅外線拍的杜鵑座 47。',
+    },
+  ],
+  m3: [
+    {
+      file: 'm3-1',
+      credit: 'S.Kafka and K.Honeycutt, Indiana University/WIYN/NOIRLab/NSF',
+      caption: '球狀星團 M3。',
+    },
+  ],
+  m5: [
+    {
+      file: 'm5-1',
+      credit: 'Hillary Mathis, REU Program/NOIRLab/NSF/AURA',
+      caption: '球狀星團 M5。',
+    },
+  ],
+  m92: [
+    {
+      file: 'm92-1',
+      credit: 'ESA/Hubble & NASA. Acknowledgement: Gilles Chapdelaine',
+      caption: '哈伯拍到的球狀星團 M92。',
+    },
+  ],
+  gaiabh1: [
+    {
+      file: 'gaiabh1-1',
+      credit: 'International Gemini Observatory/NOIRLab/NSF/AURA/J. da Silva/Spaceengine/M. Zamani',
+      caption: 'Gaia BH1 和它的伴星示意圖。',
+    },
+  ],
+  gaiabh3: [
+    {
+      file: 'gaiabh3-1',
+      credit: 'ESO/L. Calçada/Space Engine (spaceengine.org)',
+      caption: 'Gaia BH3 和伴星軌道示意圖。',
+    },
+  ],
+  v404: [
+    {
+      file: 'v404-1',
+      credit: 'X-ray: NASA/CXC/U.Wisc-Madison/S. Heinz et al.; Optical/IR: Pan-STARRS',
+      caption: '錢卓拉拍到天鵝座 V404 爆發後的 X 光光環。',
+    },
+  ],
+  ter5ad: [
+    {
+      file: 'ter5ad-1',
+      credit: 'ESA/Hubble & NASA',
+      caption: '哈伯拍到的 Terzan 5，這顆脈衝星就在裡面。',
+    },
+  ],
+  sgr1806: [
+    {
+      file: 'sgr1806-1',
+      credit: 'ESO/L. Calçada',
+      caption: '磁星和它強大磁場的示意圖。',
+    },
+  ],
 }
 
 export function galaxyPhotos(id: string): { url: string; credit: string; caption: string }[] {

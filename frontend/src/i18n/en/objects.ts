@@ -478,4 +478,73 @@ export default {
     'This was the first pulsar ever found. In 1967 graduate student Jocelyn Bell noticed a very regular signal in radio data.',
   長度: 'Length',
   播放參宿四爆炸: 'Play Betelgeuse exploding',
+  'VST 望遠鏡拍下的礁湖星雲，中間是年輕星團。':
+    'The Lagoon Nebula seen by the VST telescope, with a young cluster in the middle.',
+  '三裂星雲被暗塵帶分成三瓣，上方是藍色反射星雲。':
+    'Dark dust lanes split the Trifid Nebula into three parts. Above it is a blue reflection nebula.',
+  '歐米茄星雲 M17 的發光氣體與塵埃。': 'Glowing gas and dust in the Omega Nebula, M17.',
+  '玫瑰星雲中央的星團把氣體吹出一個空洞。':
+    'The cluster at the heart of the Rosette Nebula has blown a hole in the gas.',
+  '北美洲星雲和旁邊的鵜鶘星雲。': 'The North America Nebula and the Pelican Nebula next to it.',
+  'VLT 拍下的馬頭星雲暗塵輪廓。':
+    'The dark dusty outline of the Horsehead Nebula, seen by the VLT.',
+  'M78 反射星雲在獵戶座發出藍光。': 'The reflection nebula M78 glows blue in Orion.',
+  'VISTA 用紅外線看穿塵埃的火焰星雲。':
+    'VISTA sees through the dust of the Flame Nebula in infrared.',
+  '加州星雲細長的紅色氫氣雲。': 'The long red hydrogen cloud of the California Nebula.',
+  '心臟星雲中央的星團 IC 1805 和周圍的氣體。':
+    'The cluster IC 1805 at the center of the Heart Nebula and the gas around it.',
+  'WISE 用紅外線拍下的靈魂星雲。': 'The Soul Nebula in infrared, seen by WISE.',
+  '貓掌星雲的幾團紅色氣體像腳掌的肉球。':
+    "The red clumps of the Cat's Paw Nebula look like the pads of a paw.",
+  '龍蝦星雲裡的大質量年輕恆星。': 'Massive young stars in the Lobster Nebula.',
+  'WISE 紅外線影像中的蛇夫座ρ雲氣。': 'The Rho Ophiuchi cloud in a WISE infrared image.',
+  '煤袋星雲的一部分，黑色塵埃擋住背景星光。':
+    'Part of the Coalsack. Dark dust blocks the light of the stars behind it.',
+  '韋伯望遠鏡拍的環狀星雲。': 'The Ring Nebula seen by the Webb telescope.',
+  'VLT 拍下的啞鈴星雲。': 'The Dumbbell Nebula seen by the VLT.',
+  '螺旋星雲像一隻巨大的眼睛。': 'The Helix Nebula looks like a giant eye.',
+  '哈伯拍下的貓眼星雲和一圈圈外殼。':
+    "The Cat's Eye Nebula and its rings of shells, seen by Hubble.",
+  '蝴蝶星雲向兩側噴出氣體。': 'The Butterfly Nebula blows gas out to both sides.',
+  '韋伯望遠鏡拍的南環狀星雲。': 'The Southern Ring Nebula seen by the Webb telescope.',
+  '韋伯望遠鏡拍的仙后座A超新星殘骸。':
+    'The supernova remnant Cassiopeia A seen by the Webb telescope.',
+  '哈伯拍下面紗星雲的一段細絲。': 'A thin strand of the Veil Nebula, seen by Hubble.',
+  '船帆座超新星殘骸的絲狀雲氣。': 'The thread-like clouds of the Vela supernova remnant.',
+  '錢卓拉 X 光影像中的第谷超新星殘骸。': "Tycho's supernova remnant in a Chandra X-ray image.",
+  '結合 X 光、可見光和紅外線的克卜勒超新星殘骸。':
+    "Kepler's supernova remnant in X-ray, visible and infrared light combined.",
+  '水母星雲紅色的弧形外殼。': 'The red curved shell of the Jellyfish Nebula.',
+  '海山二向兩側噴出的兩團氣體。': 'The two clouds of gas Eta Carinae blew out to either side.',
+  '哈伯紅外線影像中的手槍星和周圍的星雲。':
+    'The Pistol Star and the nebula around it in a Hubble infrared image.',
+  '同一個星團裡的另一顆紅超巨星 DFK 52 和它拋出的氣體。':
+    'DFK 52, another red supergiant in the same cluster, and the gas it threw off.',
+  '哈伯拍到大犬座 VY 周圍拋出的氣體和塵埃。':
+    'Gas and dust thrown off around VY Canis Majoris, seen by Hubble.',
+  'ALMA 拍到的參宿四表面。': 'The surface of Betelgeuse seen by ALMA.',
+  'VLTI 重建的心宿二表面影像。': 'An image of the surface of Antares rebuilt from VLTI data.',
+  '哈伯拍到北極星和它的兩顆伴星。': 'Polaris and its two companion stars, seen by Hubble.',
+  '蜂巢星團 M44。': 'The Beehive Cluster, M44.',
+  '英仙座雙星團並排在一起。': 'The Double Cluster in Perseus, side by side.',
+  '野鴨星團 M11，中央的藍色亮星是年輕的成員。':
+    'The Wild Duck Cluster, M11. The bright blue stars in the middle are young members.',
+  '托勒密星團 M7。': "Ptolemy's Cluster, M7.",
+  '蝴蝶星團 M6。': 'The Butterfly Cluster, M6.',
+  '珠寶盒星團 NGC 4755。': 'The Jewel Box Cluster, NGC 4755.',
+  '疏散星團 M35，右下角是更遠的 NGC 2158。':
+    'The open cluster M35. At bottom right is NGC 2158, much farther away.',
+  '球狀星團 M4。': 'The globular cluster M4.',
+  '哈伯拍到的 M22 中心。': 'The center of M22, seen by Hubble.',
+  'VISTA 用紅外線拍的杜鵑座 47。': '47 Tucanae in infrared, seen by VISTA.',
+  '球狀星團 M3。': 'The globular cluster M3.',
+  '球狀星團 M5。': 'The globular cluster M5.',
+  '哈伯拍到的球狀星團 M92。': 'The globular cluster M92, seen by Hubble.',
+  'Gaia BH1 和它的伴星示意圖。': 'Illustration of Gaia BH1 and its companion star.',
+  'Gaia BH3 和伴星軌道示意圖。': "Illustration of Gaia BH3 and its companion's orbit.",
+  '錢卓拉拍到天鵝座 V404 爆發後的 X 光光環。':
+    'X-ray rings around V404 Cygni after its outburst, seen by Chandra.',
+  '哈伯拍到的 Terzan 5，這顆脈衝星就在裡面。': 'Terzan 5 seen by Hubble. This pulsar is inside it.',
+  '磁星和它強大磁場的示意圖。': 'Illustration of a magnetar and its strong magnetic field.',
 }

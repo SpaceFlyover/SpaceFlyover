@@ -1410,6 +1410,7 @@ export class SpaceScene {
     if (this.scale === 'group') return this.playMerge(id)
     const m = this.galaxyMarks.get(id)
     if (this.scale !== 'galaxy' || !m) return
+    if (this.close) this.exitClose()
     const cloud = this.cloudR.has(id) ? m.children[0] : undefined
     this.stopForm(true)
     const f = formation(id)
