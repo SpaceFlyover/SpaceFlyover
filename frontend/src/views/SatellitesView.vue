@@ -3691,7 +3691,9 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  width: 15rem;
+  width: max-content;
+  min-width: 15rem;
+  max-width: min(30rem, calc(100% - 2rem));
   max-height: calc(100% - 7.5rem);
   pointer-events: none;
 }

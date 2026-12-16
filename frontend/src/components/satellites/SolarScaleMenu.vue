@@ -108,14 +108,15 @@ h2 {
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: 0.15rem;
   padding: 0.2rem;
   border-radius: 0.65rem;
   background: rgba(255, 255, 255, 0.06);
 }
 .tabs button {
-  padding: 0.35rem 0;
+  padding: 0.35rem 0.8rem;
   border: 0;
   border-radius: 0.5rem;
   background: none;
@@ -142,6 +143,11 @@ p {
   line-height: 1.5;
 }
 @media (max-width: 48em) {
+  .tabs button {
+    padding: 0.35rem 0.3rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
   .solar-scale {
     top: 3.5rem;
     left: 0.5rem;

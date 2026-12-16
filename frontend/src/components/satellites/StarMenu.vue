@@ -117,7 +117,9 @@ function thumb(id: string, color: string): Record<string, string> {
   z-index: 5;
   display: flex;
   flex-direction: column;
-  width: 15rem;
+  width: max-content;
+  min-width: 15rem;
+  max-width: min(30rem, calc(100% - 2rem));
   max-height: calc(100% - 7.5rem);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
@@ -185,7 +187,8 @@ function thumb(id: string, color: string): Record<string, string> {
 .tabs {
   flex-shrink: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: 0.15rem;
   margin: 0 0.6rem 0.4rem;
   padding: 0.2rem;
@@ -193,7 +196,7 @@ function thumb(id: string, color: string): Record<string, string> {
   background: rgba(255, 255, 255, 0.06);
 }
 .tabs button {
-  padding: 0.35rem 0;
+  padding: 0.35rem 0.8rem;
   border: 0;
   border-radius: 0.5rem;
   background: none;
@@ -279,8 +282,15 @@ function thumb(id: string, color: string): Record<string, string> {
     max-width: calc(100% - 4.4rem);
     max-height: calc(100% - 14rem);
   }
+  .tabs button {
+    padding: 0.35rem 0.3rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
   .body-menu.expanded {
-    width: 13.5rem;
+    width: max-content;
+    min-width: 13.5rem;
+    max-width: calc(100% - 1rem);
   }
   .inner {
     min-width: calc(13.5rem - 2px);
