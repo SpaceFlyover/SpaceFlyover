@@ -1288,14 +1288,18 @@ export class SpaceScene {
         .add(new THREE.Vector3(0, 0.6, 0))
         .normalize()
       const cloud = cr ? this.galaxyMarks.get(id)?.children[0] : undefined
-      if (cloud) {
+      if (cloud && this.local) {
         loadPhotoCloud(cloud, id)
         const pq = cloud.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()
-        const face = new THREE.Quaternion().setFromUnitVectors(
-          new THREE.Vector3(0, 0, 1),
-          this.flyDir,
+        const earth = this.local
+          .localToWorld(sunLocal(0))
+          .sub(cloud.getWorldPosition(new THREE.Vector3()))
+          .normalize()
+        const face = new THREE.Quaternion().setFromRotationMatrix(
+          new THREE.Matrix4().lookAt(earth, new THREE.Vector3(), this.camera.up),
         )
         cloud.quaternion.copy(pq.multiply(face))
+        this.flyDir.copy(earth)
       }
       if (id === 'sgra')
         this.flyDir

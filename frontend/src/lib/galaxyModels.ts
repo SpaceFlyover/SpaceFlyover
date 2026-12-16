@@ -280,18 +280,30 @@ export function cloudModel(id: string, radius: number): THREE.Group | null {
     }
     group.add(layer(pos, col, 0.12, 0.35, radius))
   } else if (spec.kind === 'open') {
-    for (let i = 0; i < 1400; i++) {
-      const v = new THREE.Vector3(g(), g(), g()).multiplyScalar(0.4)
-      add(v.x, v.y, v.z, pick(), 0.35)
-    }
-    group.add(layer(pos, col, 0.14, 0.18, radius))
+    const centers: [number, number, number, number][] =
+      id === 'doublecl'
+        ? [
+            [-0.5, 0, 0, 0.42],
+            [0.5, 0.05, 0.1, 0.42],
+          ]
+        : [[0, 0, 0, 0.9]]
     const sp: number[] = []
     const sc: number[] = []
-    for (let i = 0; i < 14; i++) {
-      sp.push(g() * 0.35, g() * 0.3, g() * 0.35)
-      sc.push(0.85, 0.92, 1)
+    for (const [cx, cy, cz, cr] of centers) {
+      for (let i = 0; i < 900; i++) {
+        const rad = cr * Math.min(1, 0.35 * Math.sqrt(-Math.log(r() + 1e-9)))
+        const v = new THREE.Vector3(g(), g(), g()).setLength(rad)
+        add(cx + v.x, cy + v.y, cz + v.z, pick(), 0.45 + 0.55 * r())
+      }
+      for (let i = 0; i < 12; i++) {
+        const v = new THREE.Vector3(g(), g(), g()).setLength(cr * 0.5 * r())
+        const c = pick(r() < 0.75 ? 0 : 2)
+        sp.push(cx + v.x, cy + v.y, cz + v.z)
+        sc.push(c.r, c.g, c.b)
+      }
     }
-    group.add(layer(sp, sc, 0.16, 1, radius))
+    group.add(layer(pos, col, 0.035, 0.7, radius))
+    group.add(layer(sp, sc, 0.09, 1, radius))
   } else if (spec.kind === 'dwarf') {
     const bar = id === 'lmc' ? 0.5 : 0.35
     for (let i = 0; i < 6000; i++) {
@@ -356,12 +368,12 @@ export function fadeCloud(group: THREE.Object3D, f: number) {
 // 照片只拍到一部分的天體，照片不能代表整體形狀
 const PHOTO_SKIP = new Set(['veil', 'heart', 'coalsack', 'lmc', 'smc'])
 
-// photoCloud 照照片的亮度和顏色排粒子，照片平面是 xy，z 是推測的厚度
-function photoCloud(group: THREE.Group, url: string, radius: number, seed: number) {
+// photoCloud 照照片排粒子。先扣掉背景，再把輪廓繞著長軸轉成立體，殼狀的天體把點放在表面
+function photoCloud(group: THREE.Group, url: string, radius: number, seed: number, shell: boolean) {
   const img = new Image()
   img.decoding = 'async'
   img.onload = () => {
-    const W = 180
+    const W = 200
     const k = W / Math.max(img.width, img.height)
     const w = Math.max(1, Math.round(img.width * k))
     const h = Math.max(1, Math.round(img.height * k))
@@ -372,47 +384,107 @@ function photoCloud(group: THREE.Group, url: string, radius: number, seed: numbe
     if (!ctx) return
     ctx.drawImage(img, 0, 0, w, h)
     const px = ctx.getImageData(0, 0, w, h).data
+    const lum = new Float32Array(w * h)
+    for (let i = 0; i < w * h; i++)
+      lum[i] = (0.3 * px[i * 4]! + 0.59 * px[i * 4 + 1]! + 0.11 * px[i * 4 + 2]!) / 255
+    const sorted = Float32Array.from(lum).sort()
+    const bg = sorted[Math.floor(sorted.length * 0.5)]!
+    const top = sorted[Math.floor(sorted.length * 0.995)]!
+    const span = Math.max(0.05, top - bg)
     const r = rng(seed)
     const g = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r())
-    const pos: number[] = []
-    const col: number[] = []
-    const sp: number[] = []
-    const sc: number[] = []
-    const half = Math.max(w, h) / 2
-    const tmp = new THREE.Color()
-    const hsl = { h: 0, s: 0, l: 0 }
-    for (let n = 0, tries = 0; n < 16000 && tries < 400000; tries++) {
+    const half = Math.min(w, h) / 2
+    type S = { u: number; v: number; c: number; i: number }
+    const pick: S[] = []
+    for (let tries = 0; pick.length < 14000 && tries < 600000; tries++) {
       const x = Math.floor(r() * w)
       const y = Math.floor(r() * h)
-      const i = (y * w + x) * 4
-      const R = px[i]! / 255
-      const G = px[i + 1]! / 255
-      const B = px[i + 2]! / 255
-      const lum = 0.3 * R + 0.59 * G + 0.11 * B
-      if (lum < 0.07 || r() > Math.pow(lum, 1.3)) continue
+      const idx = y * w + x
       const u = (x + r() - w / 2) / half
       const v = -(y + r() - h / 2) / half
-      const edge = Math.max(0, 1 - Math.hypot(u, v))
-      const z = g() * (0.08 + 0.3 * edge) * (0.5 + 0.5 * (1 - lum))
-      if (lum > 0.85 && r() < 0.15) {
-        sp.push(u, v, z * 0.3)
-        sc.push(R, G, B)
-      } else {
-        pos.push(u, v, z)
-        tmp.setRGB(R, G, B).getHSL(hsl)
-        tmp.setHSL(hsl.h, Math.min(1, hsl.s * 2.6), 0.28 + 0.34 * Math.sqrt(lum))
-        col.push(tmp.r, tmp.g, tmp.b)
-      }
-      n++
+      const rr = Math.hypot(u, v)
+      const vig = THREE.MathUtils.smoothstep(1.02, 0.7, rr)
+      const val = THREE.MathUtils.clamp((lum[idx]! - bg * 1.15) / span, 0, 1) * vig
+      if (val < 0.04 || r() > Math.pow(val, 0.9)) continue
+      pick.push({ u, v, c: val, i: idx })
     }
-    if (pos.length < 300) return
+    if (pick.length < 300) return
+    let mu = 0
+    let mv = 0
+    for (const p of pick) {
+      mu += p.u
+      mv += p.v
+    }
+    mu /= pick.length
+    mv /= pick.length
+    let suu = 0
+    let svv = 0
+    let suv = 0
+    for (const p of pick) {
+      const a = p.u - mu
+      const b = p.v - mv
+      suu += a * a
+      svv += b * b
+      suv += a * b
+    }
+    suu /= pick.length
+    svv /= pick.length
+    suv /= pick.length
+    const ang = 0.5 * Math.atan2(2 * suv, suu - svv)
+    const ax = Math.cos(ang)
+    const ay = Math.sin(ang)
+    const tr = (suu + svv) / 2
+    const df = Math.sqrt(((suu - svv) / 2) ** 2 + suv * suv)
+    const A = Math.min(1, 2.1 * Math.sqrt(tr + df))
+    const B = Math.min(A, 2.1 * Math.sqrt(Math.max(1e-4, tr - df)))
+    const C = (A + B) / 2
+    const pos: number[] = []
+    const col: number[] = []
+    const tmp = new THREE.Color()
+    const hsl = { h: 0, s: 0, l: 0 }
+    const paint = (idx: number, val: number) => {
+      tmp.setRGB(px[idx * 4]! / 255, px[idx * 4 + 1]! / 255, px[idx * 4 + 2]! / 255).getHSL(hsl)
+      tmp.setHSL(hsl.h, Math.min(1, hsl.s * 2.4), 0.22 + 0.4 * Math.sqrt(val))
+      col.push(tmp.r, tmp.g, tmp.b)
+    }
+    const at = (u: number, v: number) => {
+      const x = Math.floor((u + mu) * half + w / 2)
+      const y = Math.floor(-(v + mv) * half + h / 2)
+      if (x < 0 || y < 0 || x >= w || y >= h) return -1
+      return y * w + x
+    }
+    if (shell) {
+      for (let n = 0, tries = 0; n < 14000 && tries < 300000; tries++) {
+        const d = new THREE.Vector3(g(), g(), g()).normalize()
+        const k = 0.88 + 0.12 * r()
+        const a = d.x * A * k
+        const b = d.y * B * k
+        const u = a * ax - b * ay
+        const v = a * ay + b * ax
+        const idx = at(u, v)
+        if (idx < 0) continue
+        const val = THREE.MathUtils.clamp((lum[idx]! - bg) / span, 0, 1)
+        if (r() > 0.15 + 0.85 * val) continue
+        pos.push(u, v, d.z * C * k)
+        paint(idx, val)
+        n++
+      }
+    } else {
+      for (const p of pick) {
+        const a = ((p.u - mu) * ax + (p.v - mv) * ay) / A
+        const b = (-(p.u - mu) * ay + (p.v - mv) * ax) / B
+        const room = C * Math.max(0.2, Math.sqrt(Math.max(0, 1 - a * a - b * b)))
+        pos.push(p.u - mu, p.v - mv, g() * 0.45 * room)
+        paint(p.i, p.c)
+      }
+    }
+    if (pos.length < 900) return
     for (const c of [...group.children]) {
       c.removeFromParent()
       ;(c as THREE.Points).geometry.dispose()
       ;((c as THREE.Points).material as THREE.Material).dispose()
     }
     group.add(layer(pos, col, 0.02, 0.42, radius))
-    if (sp.length) group.add(layer(sp, sc, 0.05, 0.9, radius))
     for (const c of group.children) {
       const m = (c as THREE.Points).material as THREE.PointsMaterial
       c.userData.base = { opacity: m.opacity, size: m.size }
@@ -427,9 +499,15 @@ function photoCloud(group: THREE.Group, url: string, radius: number, seed: numbe
 export function loadPhotoCloud(group: THREE.Object3D, id: string) {
   if (group.userData.photoAsked || PHOTO_SKIP.has(id)) return
   const kind = CLOUDS[id]?.kind
-  if (!kind || kind === 'dwarf' || kind === 'dark') return
+  if (!kind || !['nebula', 'planetary', 'remnant'].includes(kind)) return
   const url = galaxyPhotos(id)[0]?.url
   if (!url) return
   group.userData.photoAsked = true
-  photoCloud(group as THREE.Group, url, group.scale.x, seedOf(id))
+  photoCloud(
+    group as THREE.Group,
+    url,
+    group.scale.x,
+    seedOf(id),
+    (kind === 'planetary' || kind === 'remnant') && id !== 'crab',
+  )
 }
