@@ -337,6 +337,7 @@ function thumb(id: string, color: string): Record<string, string> {
     padding: 0.35rem 0.3rem;
     white-space: normal;
     line-height: 1.2;
+    text-wrap: balance;
   }
   .body-menu.expanded {
     width: max-content;
