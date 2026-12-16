@@ -1104,7 +1104,16 @@ export class SpaceScene {
           pos: (this.galaxyBase.get(o.id) ?? new THREE.Vector3()).clone(),
           id: o.id,
           big: o.id === 'sun',
-          rank: o.id === 'sun' ? -99 : o.frame === 'center' ? -50 : o.group === 'arm' ? 20 : 0,
+          rank:
+            o.id === 'sun'
+              ? -99
+              : o.frame === 'center'
+                ? -50
+                : o.group === 'arm'
+                  ? 20
+                  : o.minor
+                    ? 10
+                    : 0,
         })),
         { name: '直徑約 8.7 萬光年', pos: new THREE.Vector3(0, 0, 46), rank: 99 },
       ]

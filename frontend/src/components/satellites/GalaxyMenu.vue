@@ -65,6 +65,7 @@ const SRC: {
             tabs: [
               { title: '重要天體', group: 'main' },
               { title: '星雲星團', group: 'nebula' },
+              { title: '巨星', group: 'star' },
               { title: '旋臂', group: 'arm' },
             ],
           }
