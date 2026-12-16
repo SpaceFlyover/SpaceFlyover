@@ -123,6 +123,18 @@ export const WEB_OBJECTS: WebObject[] = [
       ['星座', '室女座'],
     ],
     rank: 10,
+    photos: [
+      {
+        file: 'c3c273',
+        credit: 'ESA/Hubble & NASA',
+        caption: '哈伯拍的 3C 273，旁邊有一道噴流。',
+      },
+      {
+        file: 'c3c273-2',
+        credit: 'NASA, ESA, Bin Ren (Côte d’Azur Observatory)',
+        caption: '遮住類星體的光後，看得到周圍的母星系。',
+      },
+    ],
   },
   {
     id: 'bullet',
@@ -140,6 +152,14 @@ export const WEB_OBJECTS: WebObject[] = [
       ['星座', '船底座'],
     ],
     rank: 10,
+    photos: [
+      {
+        file: 'bullet',
+        credit:
+          'X-ray: NASA/CXC/CfA/M.Markevitch et al.; Optical: NASA/STScI; Magellan/U.Arizona/D.Clowe et al.; Lensing Map: NASA/STScI; ESO WFI; Magellan/U.Arizona/D.Clowe et al.',
+        caption: '粉紅色是熱氣體，藍色是用重力透鏡算出的質量分布。',
+      },
+    ],
   },
   {
     id: 'ton618',
@@ -157,6 +177,14 @@ export const WEB_OBJECTS: WebObject[] = [
       ['黑洞質量', '太陽的約 400 億倍'],
     ],
     rank: 10,
+    photos: [
+      {
+        file: 'ton618',
+        credit:
+          'Sloan Digital Sky Survey, Astrophysical Research Consortium at Apache Point Observatory',
+        caption: '史隆數位巡天的影像，中間的亮點就是 TON 618。',
+      },
+    ],
   },
   {
     id: 'gnz11',
@@ -174,6 +202,20 @@ export const WEB_OBJECTS: WebObject[] = [
       ['星座', '大熊座'],
     ],
     rank: 10,
+    photos: [
+      {
+        file: 'gnz11',
+        credit:
+          'NASA, ESA, CSA, B. Robertson (UC Santa Cruz), B. Johnson (CfA), S. Tacchella (Cambridge), M. Rieke (University of Arizona), D. Eisenstein (CfA)',
+        caption: '韋伯拍的 GOODS 北天區，放大框裡是 GN-z11。',
+      },
+      {
+        file: 'gnz11-2',
+        credit:
+          'NASA, ESA, P. Oesch (Yale University), G. Brammer (STScI), P. van Dokkum (Yale University), and G. Illingworth (University of California, Santa Cruz)',
+        caption: '2016 年哈伯找到 GN-z11 時的影像。',
+      },
+    ],
   },
   {
     id: 'jadesz14',
@@ -191,6 +233,14 @@ export const WEB_OBJECTS: WebObject[] = [
       ['星座', '天爐座'],
     ],
     rank: 10,
+    photos: [
+      {
+        file: 'jadesz14',
+        credit:
+          'NASA, ESA, CSA, STScI, Brant Robertson (UC Santa Cruz), Ben Johnson (CfA), Sandro Tacchella (Cambridge), Phill Cargile (CfA)',
+        caption: '韋伯拍的 JADES 天區，標出的就是 JADES-GS-z14-0。',
+      },
+    ],
   },
   {
     id: 'cmb',

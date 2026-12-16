@@ -133,6 +133,7 @@ async function loadOnce(id: string): Promise<THREE.Group | null> {
   }
   gltf.scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return
+    if (!o.geometry.getAttribute('normal')) o.geometry.computeVertexNormals()
     for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
       if (m instanceof THREE.MeshStandardMaterial) m.metalness = Math.min(m.metalness, 0.4)
     }

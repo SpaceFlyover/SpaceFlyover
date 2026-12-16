@@ -1815,6 +1815,13 @@ const EXTRA_PHOTOS: Record<string, Photo[]> = {
       caption: '參宿七照亮的女巫頭星雲 IC 2118。',
     },
   ],
+  psrb1919: [
+    {
+      file: 'psrb1919-1',
+      credit: 'Billthom, CC BY-SA 4.0',
+      caption: '1967 年 8 月劍橋電波望遠鏡的原始記錄紙，第一次記下脈衝星訊號。',
+    },
+  ],
   polaris: [
     {
       file: 'polaris-1',

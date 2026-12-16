@@ -350,6 +350,13 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#cfd8ff',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'm81',
+        credit: 'NASA, ESA and the Hubble Heritage Team (STScI/AURA)',
+        caption: '哈伯拍的波德星系。',
+      },
+    ],
   },
   {
     id: 'm82',
@@ -366,6 +373,13 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#ffc9a8',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'm82',
+        credit: 'NASA, ESA, and The Hubble Heritage Team (STScI/AURA)',
+        caption: '哈伯拍的雪茄星系，紅色是往外噴的氫氣。',
+      },
+    ],
   },
   {
     id: 'm51',
@@ -382,6 +396,13 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#cfd8ff',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'm51',
+        credit: 'NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)',
+        caption: '哈伯拍的 M51 和旁邊的伴星系 NGC 5195。',
+      },
+    ],
   },
   {
     id: 'm101',
@@ -398,6 +419,14 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#cfd8ff',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'm101',
+        credit:
+          'European Space Agency & NASA Acknowledgements: Project Investigators for the original Hubble data: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), and Y.-H. Chu (University of Illinois, Urbana) Image processing: Davide De Martin (ESA/Hubble) CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum NOAO image: George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF',
+        caption: '哈伯拼接的風車星系。',
+      },
+    ],
   },
   {
     id: 'm104',
@@ -414,6 +443,13 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#ffe2b8',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'm104',
+        credit: 'NASA/ESA and The Hubble Heritage Team (STScI/AURA)',
+        caption: '哈伯拍的草帽星系。',
+      },
+    ],
   },
   {
     id: 'cena',
@@ -430,6 +466,19 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#ffd9a8',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'cena',
+        credit: 'ESO',
+        caption: 'ESO 曝光超過 50 小時的半人馬座 A。',
+      },
+      {
+        file: 'cena-2',
+        credit:
+          'ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillimetre); NASA/CXC/CfA/R.Kraft et al. (X-ray)',
+        caption: '橘色是次毫米波，藍色是 X 射線，可以看到中心黑洞噴出的噴流。',
+      },
+    ],
   },
   {
     id: 'm83',
@@ -446,6 +495,13 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#cfd8ff',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'm83',
+        credit: 'ESO',
+        caption: 'ESO 拍的南風車星系。',
+      },
+    ],
   },
   {
     id: 'ngc253',
@@ -462,6 +518,13 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#ffe2b8',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'ngc253',
+        credit: 'ESO',
+        caption: 'ESO 拍的玉夫座星系。',
+      },
+    ],
   },
   {
     id: 'gw170817',
@@ -478,6 +541,14 @@ export const LANI_OBJECTS: LaniObject[] = [
     color: '#c9b6ff',
     rank: 10,
     single: true,
+    photos: [
+      {
+        file: 'gw170817',
+        credit:
+          'NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), and A. Fruchter and O. Fox (STScI)',
+        caption: '哈伯拍的星系 NGC 4993。小框裡是合併後逐漸變暗的千新星。',
+      },
+    ],
   },
 ]
 

@@ -588,4 +588,65 @@ export default {
   '天鵝座的天津四到天津一。': 'Deneb to Sadr in Cygnus.',
   '畢宿星團的廣角照片。': 'A wide view of the Hyades.',
   '參宿七照亮的女巫頭星雲 IC 2118。': 'The Witch Head Nebula, IC 2118, lit by Rigel.',
+  '1967 年 8 月劍橋電波望遠鏡的原始記錄紙，第一次記下脈衝星訊號。':
+    'The original August 1967 chart record from Cambridge that first caught the pulsar signal.',
+  '哈伯拍的波德星系。': "Bode's Galaxy by Hubble.",
+  '哈伯拍的雪茄星系，紅色是往外噴的氫氣。':
+    'The Cigar Galaxy by Hubble. The red is hydrogen blowing outward.',
+  '哈伯拍的 M51 和旁邊的伴星系 NGC 5195。': 'M51 and its companion NGC 5195, by Hubble.',
+  '哈伯拼接的風車星系。': 'The Pinwheel Galaxy, a Hubble mosaic.',
+  '哈伯拍的草帽星系。': 'The Sombrero Galaxy by Hubble.',
+  'ESO 曝光超過 50 小時的半人馬座 A。': 'Centaurus A from more than 50 hours of ESO exposures.',
+  '橘色是次毫米波，藍色是 X 射線，可以看到中心黑洞噴出的噴流。':
+    'Orange is submillimetre light and blue is X-rays. They trace jets from the central black hole.',
+  'ESO 拍的南風車星系。': 'The Southern Pinwheel Galaxy by ESO.',
+  'ESO 拍的玉夫座星系。': 'The Sculptor Galaxy by ESO.',
+  '哈伯拍的星系 NGC 4993。小框裡是合併後逐漸變暗的千新星。':
+    'Galaxy NGC 4993 by Hubble. The inset shows the fading kilonova from the merger.',
+  '哈伯拍的 3C 273，旁邊有一道噴流。': '3C 273 and its jet, by Hubble.',
+  '遮住類星體的光後，看得到周圍的母星系。':
+    'With the quasar light blocked, the host galaxy shows up.',
+  '粉紅色是熱氣體，藍色是用重力透鏡算出的質量分布。':
+    'Pink is hot gas. Blue is the mass mapped by gravitational lensing.',
+  '史隆數位巡天的影像，中間的亮點就是 TON 618。':
+    'A Sloan Digital Sky Survey image. TON 618 is the bright dot in the middle.',
+  '韋伯拍的 GOODS 北天區，放大框裡是 GN-z11。':
+    'Webb view of the GOODS-North field. The inset shows GN-z11.',
+  '2016 年哈伯找到 GN-z11 時的影像。': 'The Hubble image from 2016, when GN-z11 was found.',
+  '韋伯拍的 JADES 天區，標出的就是 JADES-GS-z14-0。':
+    'Webb JADES field with JADES-GS-z14-0 marked.',
+  '想像圖。七顆行星都沒有被直接拍到過。':
+    'Illustration. None of the seven planets has been imaged directly.',
+  '火星偵察軌道衛星拍的火衛一，顏色經過強化。':
+    'Phobos from Mars Reconnaissance Orbiter, in enhanced color.',
+  '火星偵察軌道衛星拍的火衛二，顏色經過強化。':
+    'Deimos from Mars Reconnaissance Orbiter, in enhanced color.',
+  '卡西尼號拍的土衛一，大坑是赫歇爾撞擊坑。': 'Mimas from Cassini. The big crater is Herschel.',
+  '卡西尼號拍的土衛二。': 'Enceladus from Cassini.',
+  '卡西尼號拍的土衛三，顏色經過強化。': 'Tethys from Cassini, in enhanced color.',
+  '卡西尼號拍的土衛四。': 'Dione from Cassini.',
+  '卡西尼號拼接的土衛五。': 'Rhea, a Cassini mosaic.',
+  '卡西尼號拍的土衛八，一半亮一半暗。': 'Iapetus from Cassini. One side is bright, the other dark.',
+  '1986 年航海家 2 號拍的天衛五。': 'Miranda from Voyager 2 in 1986.',
+  '1986 年航海家 2 號拍的天衛一。': 'Ariel from Voyager 2 in 1986.',
+  '航海家 2 號拍的天衛二，上方的亮環是汪達撞擊坑。':
+    'Umbriel from Voyager 2. The bright ring at the top is Wunda crater.',
+  '1986 年航海家 2 號拍的天衛三。': 'Titania from Voyager 2 in 1986.',
+  '1986 年航海家 2 號拍的天衛四。': 'Oberon from Voyager 2 in 1986.',
+  '新視野號拍的冥衛五，只有幾個像素。': 'Styx from New Horizons, only a few pixels across.',
+  '新視野號拍的冥衛二。': 'Nix from New Horizons.',
+  '新視野號疊合四張影像拍到的冥衛四。': 'Kerberos from four combined New Horizons images.',
+  '新視野號在 23 萬公里外拍的冥衛三。': 'Hydra from New Horizons at 231,000 km.',
+  '哈伯拍的妊神星，旁邊兩個光點是它的衛星。': 'Haumea by Hubble. The two faint dots are its moons.',
+  '哈伯拍的鬩神星，旁邊的小光點是鬩衛一。': 'Eris by Hubble. The small dot beside it is Dysnomia.',
+  '黎明號在 2011 年拍下的灶神星。': 'Vesta from Dawn in 2011.',
+  'OSIRIS-REx 拼接的貝努。': 'Bennu, an OSIRIS-REx mosaic.',
+  '2021 年用雷達拍到的阿波菲斯。': 'Apophis seen by radar in 2021.',
+  '羅塞塔號在 28.6 公里外拍的 67P 彗星。': 'Comet 67P from Rosetta at 28.6 km.',
+  '圓圈裡的光點就是奧陌陌，其他線條是被拉長的背景星。':
+    'The circled dot is Oumuamua. The streaks are background stars.',
+  '2025 年 7 月哈伯拍的 3I/ATLAS，周圍是塵埃。':
+    'Hubble view of 3I/ATLAS and its dust in July 2025.',
+  '2025 年 11 月過近日點後，哈伯再拍一次。':
+    'Hubble looked again in November 2025, after perihelion.',
 }

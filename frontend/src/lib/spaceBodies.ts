@@ -355,6 +355,9 @@ export const BODIES: Body[] = [
     text: ['火衛一形狀不規則，像一顆馬鈴薯。', '它離火星很近，一天繞火星 3 圈多。'],
     model: 'moon-phobos',
     texCredit: 'NASA/JPL-Caltech',
+    photo: 'phobos',
+    photoCredit: 'NASA / JPL-Caltech / University of Arizona',
+    photoCaption: '火星偵察軌道衛星拍的火衛一，顏色經過強化。',
   },
   {
     id: 'deimos',
@@ -374,6 +377,9 @@ export const BODIES: Body[] = [
     text: ['火衛二是火星比較小、比較遠的衛星。', '兩顆火星衛星可能都是被火星抓住的小行星。'],
     model: 'moon-deimos',
     texCredit: 'NASA/JPL-Caltech',
+    photo: 'deimos',
+    photoCredit: 'NASA/JPL-caltech/University of Arizona',
+    photoCaption: '火星偵察軌道衛星拍的火衛二，顏色經過強化。',
   },
   {
     id: 'ceres',
@@ -728,6 +734,9 @@ export const BODIES: Body[] = [
     text: ['土衛一上有一個很大的撞擊坑，讓它看起來像一隻眼睛。'],
     model: 'moon-mimas',
     texCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photo: 'mimas',
+    photoCredit: 'NASA / JPL-Caltech / Space Science Institute',
+    photoCaption: '卡西尼號拍的土衛一，大坑是赫歇爾撞擊坑。',
   },
   {
     id: 'enceladus',
@@ -747,6 +756,10 @@ export const BODIES: Body[] = [
     text: ['土衛二表面是很白的冰。', '卡西尼號在它的南極拍到噴出水氣的冰泉。'],
     tex: 'enceladus',
     texCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photo: 'enceladus',
+    photoCredit:
+      'National Aeronautics and Space Administration (NASA) / Jet Propulsion Laboratory (JPL)',
+    photoCaption: '卡西尼號拍的土衛二。',
   },
   {
     id: 'tethys',
@@ -766,6 +779,9 @@ export const BODIES: Body[] = [
     text: ['土衛三幾乎全部由冰組成，表面有一道很長的峽谷。'],
     tex: 'tethys',
     texCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photo: 'tethys',
+    photoCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photoCaption: '卡西尼號拍的土衛三，顏色經過強化。',
   },
   {
     id: 'dione',
@@ -785,6 +801,9 @@ export const BODIES: Body[] = [
     text: ['土衛四表面有許多明亮的冰崖。'],
     tex: 'dione',
     texCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photo: 'dione',
+    photoCredit: 'NASA',
+    photoCaption: '卡西尼號拍的土衛四。',
   },
   {
     id: 'rhea',
@@ -804,6 +823,9 @@ export const BODIES: Body[] = [
     text: ['土衛五是土星第二大的衛星，表面布滿撞擊坑。'],
     tex: 'rhea',
     texCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photo: 'rhea',
+    photoCredit: 'NASA/JPL/Space Science Institute',
+    photoCaption: '卡西尼號拼接的土衛五。',
   },
   {
     id: 'iapetus',
@@ -823,6 +845,9 @@ export const BODIES: Body[] = [
     text: ['土衛八一半很暗、一半很亮。', '它離土星很遠，繞一圈要將近 80 天。'],
     tex: 'iapetus',
     texCredit: 'NASA/JPL-Caltech/Space Science Institute',
+    photo: 'iapetus',
+    photoCredit: 'NASA / JPL / Space Science Institute',
+    photoCaption: '卡西尼號拍的土衛八，一半亮一半暗。',
   },
   {
     id: 'uranus',
@@ -878,6 +903,9 @@ export const BODIES: Body[] = [
     tex: 'miranda',
     texCredit: 'NASA/JPL',
     texNote: '航海家 2 號只拍到南半球，沒有拍到的區域用灰色補上。',
+    photo: 'miranda',
+    photoCredit: 'NASA',
+    photoCaption: '1986 年航海家 2 號拍的天衛五。',
   },
   {
     id: 'ariel',
@@ -898,6 +926,9 @@ export const BODIES: Body[] = [
     tex: 'ariel',
     texCredit: 'NASA/JPL',
     texNote: '航海家 2 號只拍到南半球，沒有拍到的區域用灰色補上。',
+    photo: 'ariel',
+    photoCredit: 'NASA/JPL',
+    photoCaption: '1986 年航海家 2 號拍的天衛一。',
   },
   {
     id: 'umbriel',
@@ -918,6 +949,9 @@ export const BODIES: Body[] = [
     tex: 'umbriel',
     texCredit: 'NASA/JPL',
     texNote: '航海家 2 號只拍到南半球，沒有拍到的區域用灰色補上。',
+    photo: 'umbriel',
+    photoCredit: 'NASA',
+    photoCaption: '航海家 2 號拍的天衛二，上方的亮環是汪達撞擊坑。',
   },
   {
     id: 'titania',
@@ -938,6 +972,9 @@ export const BODIES: Body[] = [
     tex: 'titania',
     texCredit: 'NASA/JPL',
     texNote: '航海家 2 號只拍到南半球，沒有拍到的區域用灰色補上。',
+    photo: 'titania',
+    photoCredit: 'NASA/JPL',
+    photoCaption: '1986 年航海家 2 號拍的天衛三。',
   },
   {
     id: 'oberon',
@@ -958,6 +995,9 @@ export const BODIES: Body[] = [
     tex: 'oberon',
     texCredit: 'NASA/JPL',
     texNote: '航海家 2 號只拍到南半球，沒有拍到的區域用灰色補上。',
+    photo: 'oberon',
+    photoCredit: 'NASA',
+    photoCaption: '1986 年航海家 2 號拍的天衛四。',
   },
   {
     id: 'neptune',
@@ -1129,6 +1169,9 @@ export const BODIES: Body[] = [
       ['繞冥王星一圈', '20.2 天'],
     ],
     text: ['冥衛五在 2012 年被發現，是冥王星最小的衛星。'],
+    photo: 'styx',
+    photoCredit: 'NASA/JHUAPL/SwRI',
+    photoCaption: '新視野號拍的冥衛五，只有幾個像素。',
   },
   {
     id: 'nix',
@@ -1146,6 +1189,9 @@ export const BODIES: Body[] = [
       ['繞冥王星一圈', '24.9 天'],
     ],
     text: ['冥衛二在 2005 年被發現，形狀不規則。'],
+    photo: 'nix',
+    photoCredit: 'NASA',
+    photoCaption: '新視野號拍的冥衛二。',
   },
   {
     id: 'kerberos',
@@ -1163,6 +1209,9 @@ export const BODIES: Body[] = [
       ['繞冥王星一圈', '32.2 天'],
     ],
     text: ['冥衛四在 2011 年被發現，看起來像兩顆小球黏在一起。'],
+    photo: 'kerberos',
+    photoCredit: 'NASA/JHUAPL/SwRI',
+    photoCaption: '新視野號疊合四張影像拍到的冥衛四。',
   },
   {
     id: 'hydra',
@@ -1180,6 +1229,9 @@ export const BODIES: Body[] = [
       ['繞冥王星一圈', '38.2 天'],
     ],
     text: ['冥衛三在 2005 年被發現，是冥王星最外側的衛星。'],
+    photo: 'hydra',
+    photoCredit: 'NASA/JHUAPL/SWRI',
+    photoCaption: '新視野號在 23 萬公里外拍的冥衛三。',
   },
   {
     id: 'haumea',
@@ -1232,6 +1284,9 @@ export const BODIES: Body[] = [
       ['繞妊神星一圈', '18.3 天'],
     ],
     text: ['妊衛二是妊神星比較小、比較近的衛星。'],
+    photo: 'namaka',
+    photoCredit: 'Renerpho, from Hubble WFC3 exposures (HST Proposal 13873, D. Ragozzine)',
+    photoCaption: '哈伯拍的妊神星，旁邊兩個光點是它的衛星。',
   },
   {
     id: 'hiiaka',
@@ -1249,6 +1304,9 @@ export const BODIES: Body[] = [
       ['繞妊神星一圈', '49.1 天'],
     ],
     text: ['妊衛一是妊神星比較大的衛星，表面可能有水冰。'],
+    photo: 'namaka',
+    photoCredit: 'Renerpho, from Hubble WFC3 exposures (HST Proposal 13873, D. Ragozzine)',
+    photoCaption: '哈伯拍的妊神星，旁邊兩個光點是它的衛星。',
   },
   {
     id: 'makemake',
@@ -1330,6 +1388,9 @@ export const BODIES: Body[] = [
       ['繞鬩神星一圈', '15.8 天'],
     ],
     text: ['鬩衛一在 2005 年被發現。', '天文學家用它的軌道算出鬩神星的質量。'],
+    photo: 'dysnomia',
+    photoCredit: 'NASA, ESA, and M. Brown (California Institute of Technology)',
+    photoCaption: '哈伯拍的鬩神星，旁邊的小光點是鬩衛一。',
   },
   {
     id: 'kuiper',
@@ -1367,7 +1428,6 @@ export const BODIES: Body[] = [
     color: '#b0a898',
     radiusKm: 263,
     rotH: 5.342,
-    shape: [1, 0.97, 0.8],
     orbit: small(
       '灶神星',
       263,
@@ -1386,6 +1446,11 @@ export const BODIES: Body[] = [
       '黎明號在 2011 到 2012 年繞著它觀測，之後才飛去穀神星。',
       '它是從地球看最亮的小行星，條件好的時候肉眼勉強看得到。',
     ],
+    model: 'body-vesta',
+    texCredit: 'NASA Visualization Technology Applications and Development (VTAD)',
+    photo: 'vesta',
+    photoCredit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+    photoCaption: '黎明號在 2011 年拍下的灶神星。',
   },
   {
     id: 'bennu',
@@ -1412,6 +1477,11 @@ export const BODIES: Body[] = [
       '奧西里斯-REx 在 2020 年從貝努採了樣本，2023 年送回地球。',
       '它是撞擊地球機率最高的小行星之一。最有可能的是 2182 年，機率大約 2,700 分之 1。',
     ],
+    model: 'body-bennu',
+    texCredit: 'NASA Visualization Technology Applications and Development (VTAD)',
+    photo: 'bennu',
+    photoCredit: 'NASA/Goddard/University of Arizona',
+    photoCaption: 'OSIRIS-REx 拼接的貝努。',
   },
   {
     id: 'apophis',
@@ -1439,6 +1509,9 @@ export const BODIES: Body[] = [
       '2029 年 4 月 13 日，阿波菲斯會從離地面約 3.2 萬公里的地方飛過，比地球同步衛星還近。',
       '天文學家已經排除它在未來 100 年撞上地球的可能。',
     ],
+    photo: 'apophis',
+    photoCredit: 'NASA/JPL-Caltech and NSF/AUI/GBO',
+    photoCaption: '2021 年用雷達拍到的阿波菲斯。',
   },
   {
     id: 'c67p',
@@ -1449,7 +1522,6 @@ export const BODIES: Body[] = [
     color: '#bfe3ff',
     radiusKm: 2,
     rotH: 12.76,
-    shape: [1.3, 0.9, 0.8],
     orbit: small(
       '67P 彗星',
       2,
@@ -1467,6 +1539,11 @@ export const BODIES: Body[] = [
       '它帶的菲萊登陸器是第一個降落在彗星上的探測器。',
       '它的形狀像一隻橡皮鴨。',
     ],
+    model: 'body-67p',
+    texCredit: 'ESA/Rosetta/NAVCAM, CC BY-SA 3.0 IGO',
+    photo: 'c67p',
+    photoCredit: 'ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0',
+    photoCaption: '羅塞塔號在 28.6 公里外拍的 67P 彗星。',
   },
   {
     id: 'oumuamua',
@@ -1496,6 +1573,9 @@ export const BODIES: Body[] = [
       '它的形狀很細長。離開時速度有一點點加快，原因還在爭論。',
     ],
     jump: { at: '2017-10-19T00:00:00Z', label: '跳到被發現的那天' },
+    photo: 'oumuamua',
+    photoCredit: 'ESO/K. Meech et al.',
+    photoCaption: '圓圈裡的光點就是奧陌陌，其他線條是被拉長的背景星。',
   },
   {
     id: 'atlas3i',
@@ -1523,6 +1603,17 @@ export const BODIES: Body[] = [
       '它的速度比奧陌陌快很多，太陽的重力幾乎拉不彎它的路線。',
     ],
     jump: { at: '2025-10-29T00:00:00Z', label: '跳到離太陽最近的那天' },
+    photo: 'atlas3i',
+    photoCredit: 'NASA, ESA, D. Jewitt (UCLA); Image Processing: J. DePasquale (STScI)',
+    photoCaption: '2025 年 7 月哈伯拍的 3I/ATLAS，周圍是塵埃。',
+    more: [
+      {
+        file: 'atlas3i-2',
+        credit:
+          'NASA, ESA, STScI, D. Jewitt (UCLA), M.-T. Hui (Shanghai Astronomical Observatory). Image Processing: J. DePasquale (STScI)',
+        caption: '2025 年 11 月過近日點後，哈伯再拍一次。',
+      },
+    ],
   },
   {
     id: 'halley',

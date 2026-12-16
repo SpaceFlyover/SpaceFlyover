@@ -207,6 +207,57 @@ const PHOTO_LINKS: Record<string, string> = {
   'stars/sirius': 'https://esahubble.org/images/heic0516a/',
   'stars/wolf359': 'https://commons.wikimedia.org/wiki/File:Wolf359.jpg',
   'web/cmb': 'https://map.gsfc.nasa.gov/media/121238/',
+  'galaxy/psrb1919-1':
+    'https://commons.wikimedia.org/wiki/File%3AChart_Showing_Radio_Signal_of_First_Identified_Pulsar%2C_crop_%26_rotate.jpg',
+  'lani/cena': 'https://www.eso.org/public/images/eso1221a/',
+  'lani/cena-2': 'https://www.eso.org/public/images/eso0903a/',
+  'lani/gw170817': 'https://esahubble.org/images/heic1717a/',
+  'lani/m101': 'https://esahubble.org/images/heic0602a/',
+  'lani/m104': 'https://esahubble.org/images/opo0328a/',
+  'lani/m51': 'https://esahubble.org/images/heic0506a/',
+  'lani/m81': 'https://esahubble.org/images/heic0710a/',
+  'lani/m82': 'https://esahubble.org/images/heic0604a/',
+  'lani/m83': 'https://www.eso.org/public/images/eso0825a/',
+  'lani/ngc253': 'https://www.eso.org/public/images/eso0902c/',
+  'solar/apophis': 'https://photojournal.jpl.nasa.gov/catalog/PIA24168',
+  'solar/ariel': 'https://photojournal.jpl.nasa.gov/catalog/PIA01534',
+  'solar/atlas3i': 'https://esahubble.org/images/heic2509a/',
+  'solar/atlas3i-2':
+    'https://science.nasa.gov/blogs/3iatlas/2025/12/04/nasas-hubble-space-telescope-revisits-interstellar-comet/',
+  'solar/bennu': 'https://commons.wikimedia.org/wiki/File%3ABennu_mosaic_OSIRIS-REx.jpg',
+  'solar/c67p':
+    'https://www.esa.int/ESA_Multimedia/Images/2014/09/Comet_on_19_September_2014_NavCam',
+  'solar/deimos': 'https://commons.wikimedia.org/wiki/File%3ADeimos-MRO.jpg',
+  'solar/dione': 'https://photojournal.jpl.nasa.gov/catalog/PIA09861',
+  'solar/dysnomia':
+    'https://commons.wikimedia.org/wiki/File:Eris_and_Dysnomia_(captured_by_the_Hubble_Space_Telescope).jpg',
+  'solar/enceladus': 'https://photojournal.jpl.nasa.gov/catalog/PIA17202',
+  'solar/hydra':
+    'https://commons.wikimedia.org/wiki/File%3AHydra_imaged_by_LORRI_from_231_000_kilometres.jpg',
+  'solar/iapetus': 'https://photojournal.jpl.nasa.gov/catalog/PIA08384',
+  'solar/kerberos': 'https://commons.wikimedia.org/wiki/File%3AKerberos_%28moon%29.jpg',
+  'solar/mimas': 'https://photojournal.jpl.nasa.gov/catalog/PIA12570',
+  'solar/miranda': 'https://photojournal.jpl.nasa.gov/catalog/PIA00043',
+  'solar/namaka': 'https://commons.wikimedia.org/wiki/File%3AHaumea_Hubble.png',
+  'solar/nix': 'https://www.nasa.gov/image-feature/homing-in-on-nix-plutos-small-satellite',
+  'solar/oberon': 'https://photojournal.jpl.nasa.gov/catalog/PIA00034',
+  'solar/oumuamua': 'https://www.eso.org/public/images/eso1737b/',
+  'solar/phobos': 'https://photojournal.jpl.nasa.gov/catalog/PIA10368',
+  'solar/rhea': 'https://photojournal.jpl.nasa.gov/catalog/PIA07763',
+  'solar/styx': 'https://commons.wikimedia.org/wiki/File%3AStyx_%28moon%29.jpg',
+  'solar/tethys': 'https://photojournal.jpl.nasa.gov/catalog/PIA18317',
+  'solar/titania': 'https://photojournal.jpl.nasa.gov/catalog/PIA00036',
+  'solar/umbriel': 'https://commons.wikimedia.org/wiki/File%3AUmbriel_Voyager2.jpg',
+  'stars/trappist1': 'https://photojournal.jpl.nasa.gov/catalog/PIA21422',
+  'web/bullet': 'https://chandra.harvard.edu/photo/2006/1e0657/',
+  'web/c3c273': 'https://esahubble.org/images/potw1346a/',
+  'web/c3c273-2':
+    'https://commons.wikimedia.org/wiki/File%3AHubble_view_of_heart_of_quasar_3C_273_%28opo2424a%29.jpg',
+  'web/gnz11': 'https://esawebb.org/images/weic2406a/',
+  'web/gnz11-2': 'https://hubblesite.org/contents/news-releases/2016/news-2016-07.html',
+  'web/jadesz14':
+    'https://blogs.nasa.gov/webb/2024/05/30/nasas-james-webb-space-telescope-finds-most-distant-known-galaxy/',
+  'web/ton618': 'https://commons.wikimedia.org/wiki/File%3ATON_618_SDSS9.jpg',
 }
 
 export const photoLink = (dir: string, file: string): string | undefined =>

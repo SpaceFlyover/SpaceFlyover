@@ -1384,7 +1384,7 @@ export class SpaceScene {
       return
     }
     this.flyGoal = null
-    const comet = BODY.get(id)?.kind === '彗星'
+    const comet = BODY.get(id)?.kind === '彗星' && !BODY.get(id)?.model
     const tiny = this.solar.isTrueSize
     this.controls.minDistance = Math.min(0.3, r * 1.5)
     const narrow = this.renderer.domElement.clientWidth < 768

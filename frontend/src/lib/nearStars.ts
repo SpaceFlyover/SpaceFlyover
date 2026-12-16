@@ -62,6 +62,13 @@ const TWOMASS = '2MASS，經 CDS hips2fits'
 const SKY = '2MASS 巡天的近紅外線影像。正中間就是這顆星。'
 
 const PHOTOS: Record<string, Photo[]> = {
+  trappist1: [
+    {
+      file: 'trappist1',
+      credit: 'NASA/JPL-Caltech',
+      caption: '想像圖。七顆行星都沒有被直接拍到過。',
+    },
+  ],
   sirius: [
     {
       file: 'sirius',
