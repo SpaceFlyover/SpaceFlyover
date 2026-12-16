@@ -22,6 +22,47 @@ const items = BODIES.filter((b) => KINDS.has(b.kind) && b.radiusKm >= 500)
   .map((b) => ({ b, size: Math.max(0.15, (b.radiusKm / MAX) * PX) }))
 
 const SUN_BODY = BODY.get('sun')!
+
+// 恆星半徑，單位是太陽半徑。紅超巨星的大小都是估計值，不同研究差很多
+const STAR_SIZES = [
+  { name: '太陽', r: 1, color: '#ffd27a' },
+  { name: '天狼星', r: 1.7, color: '#cfe0ff' },
+  { name: '大角星', r: 25, color: '#ffb46b' },
+  { name: '畢宿五', r: 45, color: '#ffa25c' },
+  { name: '參宿七', r: 74, color: '#bcd4ff' },
+  { name: '心宿二', r: 680, color: '#ff7a4a' },
+  { name: '參宿四', r: 760, color: '#ff8a4f' },
+  { name: '盾牌座 UY', r: 910, color: '#ff6f45' },
+  { name: '大犬座 VY', r: 1420, color: '#ff5d3d' },
+  { name: '史蒂文森 2-18', r: 2150, color: '#ff4f38' },
+]
+const AU_RSUN = 215
+const ORBITS = [
+  { name: '水星', au: 0.39 },
+  { name: '金星', au: 0.72 },
+  { name: '地球', au: 1 },
+  { name: '火星', au: 1.52 },
+  { name: '木星', au: 5.2 },
+  { name: '土星', au: 9.54 },
+]
+function reach(r: number): string {
+  const au = r / AU_RSUN
+  const inside = ORBITS.filter((o) => o.au < au)
+  const last = inside[inside.length - 1]
+  if (!last) return t('放在太陽的位置，還到不了水星')
+  if (last.name === '土星') return t('放在太陽的位置，會超過土星的軌道')
+  return t('放在太陽的位置，會超過{p}的軌道', { p: t(last.name) })
+}
+function starRow(list: typeof STAR_SIZES, maxRem: number) {
+  const big = Math.max(...list.map((x) => x.r))
+  return list.map((x) => ({ ...x, size: Math.max(0.25, (x.r / big) * maxRem) }))
+}
+const smallStars = starRow(STAR_SIZES.slice(0, 5), 8)
+const bigStars = starRow(STAR_SIZES.slice(4), 13)
+function starBall(color: string): Record<string, string> {
+  return { background: `radial-gradient(circle at 40% 38%, #fff6e0, ${color} 55%, #3a1408 120%)` }
+}
+const view = ref<'planets' | 'stars'>('planets')
 const toJupiter = Math.round(SUN / MAX)
 const toEarth = Math.round(SUN / BODY.get('earth')!.radiusKm)
 
@@ -38,7 +79,22 @@ onMounted(() => dlg.value?.showModal())
     <div class="head">
       <div>
         <h2 id="compare-title">{{ t('大小對比') }}</h2>
-        <p>
+        <div class="tabs" role="group" :aria-label="t('對比項目')">
+          <button type="button" :aria-pressed="view === 'planets'" @click="view = 'planets'">
+            {{ t('行星和衛星') }}
+          </button>
+          <button type="button" :aria-pressed="view === 'stars'" @click="view = 'stars'">
+            {{ t('恆星') }}
+          </button>
+        </div>
+        <p v-if="view === 'stars'">
+          {{
+            t(
+              '兩排各自照比例畫。參宿七在兩排都有，可以拿來對照。紅超巨星的大小是估計值，不同研究差很多。',
+            )
+          }}
+        </p>
+        <p v-else>
           {{
             t(
               '太陽以外照真實半徑排列。木衛三和土衛六比水星還大。太陽縮小畫，它的直徑大約是木星的 {j} 倍、地球的 {e} 倍。',
@@ -51,7 +107,21 @@ onMounted(() => dlg.value?.showModal())
         <span class="mi" aria-hidden="true">close</span>
       </button>
     </div>
-    <ul class="row">
+    <template v-if="view === 'stars'">
+      <ul v-for="(row, k) in [smallStars, bigStars]" :key="k" class="row stars">
+        <li v-for="x in row" :key="x.name">
+          <span
+            class="ball"
+            :style="{ ...starBall(x.color), width: `${x.size}rem`, height: `${x.size}rem` }"
+            aria-hidden="true"
+          ></span>
+          <span class="name">{{ t(x.name) }}</span>
+          <span class="km">{{ t('太陽的 {n} 倍', { n: x.r < 10 ? String(x.r) : num(x.r) }) }}</span>
+          <span v-if="x.r > 50" class="km reach">{{ reach(x.r) }}</span>
+        </li>
+      </ul>
+    </template>
+    <ul v-else class="row">
       <li class="sun">
         <span
           class="ball"
@@ -140,6 +210,35 @@ h2 {
 .close:hover {
   background: rgba(255, 255, 255, 0.08);
   color: var(--text);
+}
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+.tabs button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.tabs button[aria-pressed='true'] {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+}
+.stars li {
+  max-width: 9rem;
+}
+.km.reach {
+  max-width: 8.5rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
 }
 .row {
   display: flex;
