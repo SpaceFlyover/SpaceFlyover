@@ -64,19 +64,71 @@ export function sunBall(): GalaxyModel {
   }
 }
 
-type CloudKind = 'nebula' | 'remnant' | 'open' | 'globular' | 'dwarf'
+type CloudKind = 'nebula' | 'remnant' | 'open' | 'globular' | 'dwarf' | 'planetary' | 'dark'
 
-const CLOUDS: Record<string, { kind: CloudKind; colors: string[]; r?: number }> = {
-  orion: { kind: 'nebula', colors: ['#ff5f86', '#ff9fb4', '#8fc2ff', '#ffd1dc'], r: 0.012 },
-  carina: { kind: 'nebula', colors: ['#ff6a4f', '#ffad7a', '#9fd0ff', '#ffe0b8'], r: 0.23 },
-  eagle: { kind: 'nebula', colors: ['#6fd49a', '#ffcf7a', '#6bb6ff', '#e8a060'], r: 0.035 },
-  crab: { kind: 'remnant', colors: ['#7fb8ff', '#ff8a5c', '#ffd27a'], r: 0.0055 },
-  pleiades: { kind: 'open', colors: ['#bcd6ff', '#9cc2ff', '#e6f0ff'], r: 0.009 },
-  omegacen: { kind: 'globular', colors: ['#ffe2b0', '#fff2d8', '#ffc98a'], r: 0.075 },
-  m13: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.0725 },
-  lmc: { kind: 'dwarf', colors: ['#cfdcff', '#fff1dc', '#ff8fb0'], r: 16 },
-  smc: { kind: 'dwarf', colors: ['#d6e2ff', '#fff3e2', '#ff9ab8'], r: 9.5 },
-}
+const CLOUDS: Record<string, { kind: CloudKind; colors: string[]; r?: number; bipolar?: boolean }> =
+  {
+    orion: { kind: 'nebula', colors: ['#ff5f86', '#ff9fb4', '#8fc2ff', '#ffd1dc'], r: 0.012 },
+    carina: { kind: 'nebula', colors: ['#ff6a4f', '#ffad7a', '#9fd0ff', '#ffe0b8'], r: 0.23 },
+    eagle: { kind: 'nebula', colors: ['#6fd49a', '#ffcf7a', '#6bb6ff', '#e8a060'], r: 0.035 },
+    crab: { kind: 'remnant', colors: ['#7fb8ff', '#ff8a5c', '#ffd27a'], r: 0.0055 },
+    pleiades: { kind: 'open', colors: ['#bcd6ff', '#9cc2ff', '#e6f0ff'], r: 0.009 },
+    omegacen: { kind: 'globular', colors: ['#ffe2b0', '#fff2d8', '#ffc98a'], r: 0.075 },
+    m13: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.0725 },
+    lagoon: { kind: 'nebula', colors: ['#ff5a7a', '#ff8fa8', '#ffc0cf', '#9fc2ff'], r: 0.04 },
+    trifid: { kind: 'nebula', colors: ['#ff5f86', '#ff8a9a', '#6fa8ff', '#9cc6ff'], r: 0.021 },
+    omega: { kind: 'nebula', colors: ['#ff6a7a', '#ff9fae', '#ffd0d8', '#a8c8ff'], r: 0.02 },
+    rosette: { kind: 'nebula', colors: ['#ff4f6a', '#ff7f94', '#ffb3c1', '#ffd6de'], r: 0.065 },
+    northam: { kind: 'nebula', colors: ['#ff4a5e', '#ff7486', '#ffa0ae', '#ffd2da'], r: 0.05 },
+    horsehead: { kind: 'nebula', colors: ['#ff4a5a', '#ff7080', '#3a2a2a', '#9fc0ff'], r: 0.004 },
+    m78: { kind: 'nebula', colors: ['#7fa8ff', '#a8c4ff', '#d6e2ff', '#ffb0c0'], r: 0.002 },
+    flame: { kind: 'nebula', colors: ['#ff9a4a', '#ffc070', '#ff6a3a', '#ffe0a8'], r: 0.002 },
+    california: { kind: 'nebula', colors: ['#ff4a5e', '#ff6a7c', '#ff94a2', '#ffc4cc'], r: 0.05 },
+    heart: { kind: 'nebula', colors: ['#ff4a6a', '#ff7a92', '#ffaec0', '#ffd8e0'], r: 0.1 },
+    soul: { kind: 'nebula', colors: ['#ff4a6a', '#ff7a92', '#ffaec0', '#ffd8e0'], r: 0.05 },
+    catpaw: { kind: 'nebula', colors: ['#ff4a5a', '#ff7a6a', '#ffa090', '#ffd0c0'], r: 0.025 },
+    lobster: { kind: 'nebula', colors: ['#ff5a5a', '#ff8a7a', '#ffb6a6', '#a8c8ff'], r: 0.02 },
+    rhooph: { kind: 'nebula', colors: ['#ff8a4a', '#ffd070', '#6fa8ff', '#ff6a8a'], r: 0.02 },
+    coalsack: { kind: 'dark', colors: ['#4a3a30', '#5a4a3c', '#3a302a'], r: 0.0175 },
+    ring: { kind: 'planetary', colors: ['#6fd8ff', '#8ff0c0', '#ff5a4a'], r: 0.0007 },
+    dumbbell: {
+      kind: 'planetary',
+      colors: ['#7fd0ff', '#9ff0b0', '#ff6a5a'],
+      r: 0.0007,
+      bipolar: true,
+    },
+    helix: { kind: 'planetary', colors: ['#5fc8ff', '#8fe8c0', '#ff6a50'], r: 0.0014 },
+    catseye: { kind: 'planetary', colors: ['#7fe0ff', '#9ff0a0', '#ff8a6a'], r: 0.0002 },
+    butterfly: {
+      kind: 'planetary',
+      colors: ['#ffb070', '#ffe0a0', '#ff6a5a'],
+      r: 0.0015,
+      bipolar: true,
+    },
+    southring: { kind: 'planetary', colors: ['#7fb8ff', '#b0e0ff', '#ff9a50'], r: 0.0002 },
+    casa: { kind: 'remnant', colors: ['#7fd0ff', '#ff7a5a', '#b0ff9a'], r: 0.005 },
+    veil: { kind: 'remnant', colors: ['#7fd8ff', '#ff6a5a', '#a0e8c0'], r: 0.055 },
+    vela: { kind: 'remnant', colors: ['#ff6a6a', '#7fb8ff', '#ffa08a'], r: 0.05 },
+    tycho: { kind: 'remnant', colors: ['#ff9a6a', '#7fb0ff', '#ffd08a'], r: 0.01 },
+    kepler: { kind: 'remnant', colors: ['#ff7a5a', '#8fc0ff', '#ffd08a'], r: 0.007 },
+    jellyfish: { kind: 'remnant', colors: ['#ff8a5a', '#7fb8ff', '#ffc08a'], r: 0.035 },
+    hyades: { kind: 'open', colors: ['#ffe0b0', '#fff0d8', '#ffd090'], r: 0.01 },
+    beehive: { kind: 'open', colors: ['#fff0d8', '#ffe0b0', '#dce8ff'], r: 0.008 },
+    doublecl: { kind: 'open', colors: ['#bcd6ff', '#e6f0ff', '#ffc080'], r: 0.03 },
+    m11: { kind: 'open', colors: ['#dce8ff', '#fff0d8', '#ffd090'], r: 0.011 },
+    m7: { kind: 'open', colors: ['#cfe0ff', '#fff0d8', '#ffd090'], r: 0.012 },
+    m6: { kind: 'open', colors: ['#cfe0ff', '#fff0d8', '#ffb060'], r: 0.006 },
+    jewelbox: { kind: 'open', colors: ['#bcd6ff', '#e6f0ff', '#ff9a50'], r: 0.005 },
+    m35: { kind: 'open', colors: ['#cfe0ff', '#fff0d8', '#ffd090'], r: 0.012 },
+    m4: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.035 },
+    m22: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.05 },
+    tuc47: { kind: 'globular', colors: ['#ffe2b0', '#fff2d8', '#ffc98a'], r: 0.06 },
+    m3: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.09 },
+    m5: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.08 },
+    m92: { kind: 'globular', colors: ['#ffe8c0', '#fff6e0', '#ffd09a'], r: 0.05 },
+    lmc: { kind: 'dwarf', colors: ['#cfdcff', '#fff1dc', '#ff8fb0'], r: 16 },
+    smc: { kind: 'dwarf', colors: ['#d6e2ff', '#fff3e2', '#ff9ab8'], r: 9.5 },
+  }
 
 function dotTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas')
@@ -196,6 +248,36 @@ export function cloudModel(id: string, radius: number): THREE.Group | null {
     }
     group.add(layer(pos, col, 0.07, 0.75, radius))
     group.add(layer([0, 0, 0], [0.8, 0.9, 1], 0.25, 1, radius))
+  } else if (spec.kind === 'planetary') {
+    for (let i = 0; i < 5000; i++) {
+      let d = new THREE.Vector3(g(), g(), g()).normalize()
+      if (spec.bipolar) {
+        const lobe = r() < 0.5 ? 1 : -1
+        const t = r()
+        const w = 0.18 + 0.55 * Math.sin(t * Math.PI) ** 0.7
+        const a = r() * Math.PI * 2
+        const shell = 0.85 + 0.15 * r()
+        d = new THREE.Vector3(Math.cos(a) * w * shell, lobe * t, Math.sin(a) * w * shell * 0.8)
+        const f = d.length()
+        add(d.x, d.y, d.z, f < 0.45 ? pick(0) : f < 0.75 ? pick(1) : pick(2), 0.4 + 0.6 * (1 - f))
+        continue
+      }
+      while (Math.abs(d.y) > 0.6 && r() < 0.75) d = new THREE.Vector3(g(), g(), g()).normalize()
+      const shell = r()
+      const rad =
+        shell < 0.55 ? 0.75 + 0.2 * r() : shell < 0.85 ? 0.45 + 0.3 * r() : 0.1 + 0.35 * r()
+      const sq = 1 - 0.35 * Math.abs(d.y)
+      const c = rad > 0.72 ? pick(2) : rad > 0.45 ? pick(1) : pick(0)
+      add(d.x * rad * sq, d.y * rad * 0.85, d.z * rad * sq, c, rad > 0.72 ? 0.9 : 0.55)
+    }
+    group.add(layer(pos, col, 0.05, 0.55, radius))
+    group.add(layer([0, 0, 0], [0.9, 0.95, 1], 0.12, 1, radius))
+  } else if (spec.kind === 'dark') {
+    for (let i = 0; i < 1800; i++) {
+      const v = new THREE.Vector3(g(), g() * 0.7, g()).multiplyScalar(0.4)
+      add(v.x, v.y, v.z, pick(), 0.5)
+    }
+    group.add(layer(pos, col, 0.12, 0.35, radius))
   } else if (spec.kind === 'open') {
     for (let i = 0; i < 1400; i++) {
       const v = new THREE.Vector3(g(), g(), g()).multiplyScalar(0.4)

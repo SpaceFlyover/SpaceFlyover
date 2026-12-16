@@ -25,7 +25,7 @@ import { legIn, poseAt, type Base, type Focus } from './scaleFlight'
 import { SolarSystem } from './solarScene'
 import { BODY } from './spaceBodies'
 import { starSize } from './nearStars'
-import { sgrA, cygX1, v404, gaiaBH1, gaiaBH3 } from './blackHole'
+import { sgrA, cygX1, v404, gaiaBH1, gaiaBH3, giantStar, neutronStar } from './blackHole'
 import { cloudModel, cloudSize, fadeCloud, sunBall, type GalaxyModel } from './galaxyModels'
 import { FORM_R, formation, merger, type Formation } from './formation'
 import { Laniakea, laniSpot, pickGalaxy, type LaniLayers } from './laniScene'
@@ -243,6 +243,19 @@ const CLOSE: Record<string, { unit: number; view: number; min: number }> = {
   v404: { unit: 0.0183, view: 34, min: 1 },
   gaiabh1: { unit: 0.07, view: 52, min: 0.5 },
   gaiabh3: { unit: 0.81, view: 52, min: 0.5 },
+  st218: { unit: 9.997, view: 5, min: 1.3 },
+  vycma: { unit: 6.603, view: 5, min: 1.3 },
+  betelgeuse: { unit: 3.534, view: 5, min: 1.3 },
+  antares: { unit: 3.162, view: 5, min: 1.3 },
+  rigel: { unit: 0.3441, view: 5, min: 1.3 },
+  deneb: { unit: 0.93, view: 5, min: 1.3 },
+  etacar: { unit: 1.116, view: 5, min: 1.3 },
+  pistol: { unit: 1.423, view: 5, min: 1.3 },
+  polaris: { unit: 0.2139, view: 5, min: 1.3 },
+  canopus: { unit: 0.3301, view: 5, min: 1.3 },
+  psrb1919: { unit: 0.0005, view: 26, min: 2 },
+  ter5ad: { unit: 0.0005, view: 26, min: 2 },
+  sgr1806: { unit: 0.0005, view: 26, min: 2 },
 }
 // 銀河系場景裡飛到多近就切換到近看，單位是千光年
 const CLOSE_AT = 0.003
@@ -1538,6 +1551,20 @@ export class SpaceScene {
       gaiabh1: gaiaBH1,
       gaiabh3: gaiaBH3,
       sun: sunBall,
+      st218: () => giantStar({ base: '#b8361a', bright: '#ff9a5a', glow: '#ff6a3a' }),
+      vycma: () => giantStar({ base: '#b03a1a', bright: '#ff9a5a', glow: '#ff6a3a' }),
+      betelgeuse: () => giantStar({ base: '#b8401c', bright: '#ffa060', glow: '#ff7a3a' }),
+      antares: () => giantStar({ base: '#b8401c', bright: '#ffa060', glow: '#ff7a3a' }),
+      rigel: () => giantStar({ base: '#5f8fff', bright: '#e8f2ff', glow: '#9fc4ff' }),
+      deneb: () => giantStar({ base: '#c8d8ff', bright: '#ffffff', glow: '#dce8ff' }),
+      etacar: () =>
+        giantStar({ base: '#6f9fff', bright: '#eef4ff', glow: '#a8c8ff', lobes: '#ffcf9a' }),
+      pistol: () => giantStar({ base: '#6f9fff', bright: '#eef4ff', glow: '#a8c8ff' }),
+      polaris: () => giantStar({ base: '#e8c070', bright: '#fff6d8', glow: '#ffe2a0' }),
+      canopus: () => giantStar({ base: '#e8e0c8', bright: '#ffffff', glow: '#f4f0e0' }),
+      psrb1919: () => neutronStar({ spin: 1.337, beam: '#9fc8ff', field: '#7fa8ff' }),
+      ter5ad: () => neutronStar({ spin: 0.12, beam: '#9fc8ff', field: '#7fa8ff' }),
+      sgr1806: () => neutronStar({ spin: 7.6, beam: '#c8a8ff', field: '#b48cff', magnetar: true }),
     }
     return make[id]?.() ?? null
   }

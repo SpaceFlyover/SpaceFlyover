@@ -878,3 +878,154 @@ export function gaiaBH3(): SpaceModel {
     bright: '#ffe2b0',
   })
 }
+
+interface Giant {
+  base: string
+  bright: string
+  glow: string
+  // lobes 是噴出的雙極星雲，例如海山二
+  lobes?: string
+}
+
+// giantStar 是近看一顆恆星，半徑 1 是恆星半徑
+export function giantStar(o: Giant): SpaceModel {
+  const group = new THREE.Group()
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      time: { value: 0 },
+      pull: { value: new THREE.Vector3(1, 0, 0) },
+      stretch: { value: 0 },
+      base: { value: new THREE.Color(o.base) },
+      bright: { value: new THREE.Color(o.bright) },
+    },
+    vertexShader: STAR_VS,
+    fragmentShader: STAR_FS,
+  })
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), mat)
+  const glow = soft(o.glow, 0.85)
+  glow.scale.setScalar(4.2)
+  const halo = soft(o.glow, 0.25)
+  halo.scale.setScalar(9)
+  group.add(halo, glow, ball)
+  if (o.lobes) {
+    const pos: number[] = []
+    for (let i = 0; i < 6000; i++) {
+      const side = Math.random() < 0.5 ? 1 : -1
+      const t = Math.random()
+      const w = Math.sin(t * Math.PI) ** 0.6 * 2.2
+      const a = Math.random() * Math.PI * 2
+      const sh = 0.8 + 0.2 * Math.random()
+      pos.push(Math.cos(a) * w * sh, side * (1.4 + t * 5.5), Math.sin(a) * w * sh)
+    }
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+    const lobes = new THREE.Points(
+      geo,
+      new THREE.PointsMaterial({
+        size: 0.12,
+        color: o.lobes,
+        transparent: true,
+        opacity: 0.35,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    )
+    lobes.rotation.z = 0.5
+    group.add(lobes)
+  }
+  return {
+    group,
+    reach: o.lobes ? 6 : 1.6,
+    tick: (t) => {
+      mat.uniforms.time!.value = t * 0.6
+      ball.rotation.y = t * 0.02
+    },
+    dispose: () => disposeAll(group),
+  }
+}
+
+interface Neutron {
+  // spin 是畫面上轉一圈的秒數
+  spin: number
+  beam: string
+  field: string
+  magnetar?: boolean
+}
+
+// neutronStar 是近看脈衝星或磁星：自轉的中子星、兩道光束和磁力線
+export function neutronStar(o: Neutron): SpaceModel {
+  const group = new THREE.Group()
+  const spin = new THREE.Group()
+  group.add(spin)
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 48, 32),
+    new THREE.MeshBasicMaterial({ color: '#dfe9ff' }),
+  )
+  const glow = soft('#bcd4ff', 0.9)
+  glow.scale.setScalar(5)
+  group.add(glow)
+  const mag = new THREE.Group()
+  mag.rotation.z = 0.45
+  spin.add(ball, mag)
+  const beams: THREE.ShaderMaterial[] = []
+  for (const dir of [1, -1]) {
+    const len = 14
+    const g = new THREE.CylinderGeometry(0.3, 1.6, len, 24, 1, true)
+    g.translate(0, -len / 2 - 0.8, 0)
+    const bm = new THREE.ShaderMaterial({
+      uniforms: { time: { value: 0 } },
+      vertexShader: JET_VS,
+      fragmentShader: JET_FS,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    })
+    beams.push(bm)
+    const beam = new THREE.Mesh(g, bm)
+    beam.rotation.x = dir > 0 ? Math.PI : 0
+    mag.add(beam)
+  }
+  const loops = o.magnetar ? 14 : 8
+  for (let k = 0; k < loops; k++) {
+    const a = (k / loops) * Math.PI * 2
+    const L = 2.2 + (k % 3) * 1.4
+    const pts: THREE.Vector3[] = []
+    for (let i = 0; i <= 64; i++) {
+      const th = 0.25 + (i / 64) * (Math.PI - 0.5)
+      const r = L * Math.sin(th) ** 2
+      if (r < 1) continue
+      pts.push(
+        new THREE.Vector3(
+          r * Math.sin(th) * Math.cos(a),
+          r * Math.cos(th),
+          r * Math.sin(th) * Math.sin(a),
+        ),
+      )
+    }
+    mag.add(
+      new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({
+          color: o.field,
+          transparent: true,
+          opacity: o.magnetar ? 0.55 : 0.35,
+          blending: THREE.AdditiveBlending,
+        }),
+      ),
+    )
+  }
+  return {
+    group,
+    reach: 8,
+    tick: (t) => {
+      spin.rotation.y = (t / o.spin) * Math.PI * 2
+      for (const b of beams) b.uniforms.time!.value = t
+      if (o.magnetar) {
+        const c = t % 9
+        glow.material.opacity = 0.9 + (c < 0.4 ? 3 * (1 - c / 0.4) : 0)
+      }
+    },
+    dispose: () => disposeAll(group),
+  }
+}
