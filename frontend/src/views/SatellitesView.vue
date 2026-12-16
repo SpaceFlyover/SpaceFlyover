@@ -2252,7 +2252,13 @@ onBeforeUnmount(() => {
 
       <Transition name="slide-r">
         <div v-if="scale === 'solar' && body" :key="body" class="dock right card keep">
-          <SpaceBodyPanel :id="body" :now="spaceNow" @close="pickBody(null)" @pick="pickBody" />
+          <SpaceBodyPanel
+            :id="body"
+            :now="spaceNow"
+            @close="pickBody(null)"
+            @pick="pickBody"
+            @jump="spaceSet"
+          />
         </div>
       </Transition>
 

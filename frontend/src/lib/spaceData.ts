@@ -23,6 +23,8 @@ export interface Planet {
   radiusKm: number
   el: [number, number, number, number, number, number]
   rate: [number, number, number, number, number, number]
+  // tp 是雙曲線軌道通過近日點的儒略日，只有星際天體有
+  tp?: number
 }
 
 export const PLANETS: Planet[] = [
@@ -87,6 +89,7 @@ export const PLANETS: Planet[] = [
 const D = Math.PI / 180
 
 // planetXYZ 回傳行星在黃道座標的位置，單位是天文單位。M 是平近點角
+// 雙曲線軌道的 el[0] 是近日距
 export function planetXYZ(p: Planet, t: number, meanAnomaly?: number): [number, number, number] {
   const T = (t / 86400_000 + 2440587.5 - 2451545) / 36525
   const [a, e, I, L, w, O] = p.el.map((v, k) => v + p.rate[k]! * T) as [
@@ -97,16 +100,37 @@ export function planetXYZ(p: Planet, t: number, meanAnomaly?: number): [number, 
     number,
     number,
   ]
-  let M = meanAnomaly ?? ((((L - w) % 360) + 540) % 360) - 180
-  M *= D
-  let E = M + 0.85 * e * Math.sign(Math.sin(M))
-  for (let k = 0; k < 30; k++) {
-    const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E))
-    E -= d
-    if (Math.abs(d) < 1e-12) break
+  let xp: number
+  let yp: number
+  if (e >= 1) {
+    const q = a
+    const A = q / (e - 1)
+    let H: number
+    if (meanAnomaly !== undefined) {
+      H = (meanAnomaly / 180) * Math.acosh((1 + 12 / A) / e)
+    } else {
+      const M = (0.01720209895 / Math.sqrt(A * A * A)) * (t / 86400_000 + 2440587.5 - p.tp!)
+      H = Math.asinh(M / e)
+      for (let k = 0; k < 50; k++) {
+        const d = (e * Math.sinh(H) - H - M) / (e * Math.cosh(H) - 1)
+        H -= d
+        if (Math.abs(d) < 1e-12) break
+      }
+    }
+    xp = A * (e - Math.cosh(H))
+    yp = A * Math.sqrt(e * e - 1) * Math.sinh(H)
+  } else {
+    let M = meanAnomaly ?? ((((L - w) % 360) + 540) % 360) - 180
+    M *= D
+    let E = M + 0.85 * e * Math.sign(Math.sin(M))
+    for (let k = 0; k < 30; k++) {
+      const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E))
+      E -= d
+      if (Math.abs(d) < 1e-12) break
+    }
+    xp = a * (Math.cos(E) - e)
+    yp = a * Math.sqrt(1 - e * e) * Math.sin(E)
   }
-  const xp = a * (Math.cos(E) - e)
-  const yp = a * Math.sqrt(1 - e * e) * Math.sin(E)
   const om = (w - O) * D
   const o = O * D
   const i = I * D

@@ -52,8 +52,7 @@ export class SolarSystem {
   nodes = new Map<string, Node>()
   private loader = new THREE.TextureLoader()
   onTexture: ((t: THREE.Texture) => void) | null = null
-  private tail: THREE.Points | null = null
-  private tailSeed: number[] = []
+  private tails: { id: string; pts: THREE.Points; seed: number[] }[] = []
   private dots: THREE.Points
   private asteroids: THREE.Points
   private dotList: Node[] = []
@@ -86,12 +85,16 @@ export class SolarSystem {
         prev = v
       }
       const base =
-        b.kind === '彗星' ? 0.2 : b.kind === '矮行星' || b.kind === '小行星' ? 0.08 : 0.35
+        b.kind === '彗星' || b.kind === '星際天體'
+          ? 0.2
+          : b.kind === '矮行星' || b.kind === '小行星'
+            ? 0.08
+            : 0.35
       const line = lines(orbit, b.color, base)
       this.keep(line)
       this.orbits.set(b.id, { line, base })
       g.add(line)
-      if (b.kind.endsWith('行星') && b.kind !== '矮行星') this.addTrail(b)
+      if (b.kind.endsWith('行星') && b.kind !== '矮行星' && b.kind !== '小行星') this.addTrail(b)
     }
 
     for (const b of BODIES) {
@@ -152,23 +155,27 @@ export class SolarSystem {
     ;(this.dots.material as THREE.ShaderMaterial).depthTest = true
     g.add(this.dots)
 
-    const tp: number[] = []
-    const tc: number[] = []
-    const ts: number[] = []
-    const N = 700
-    this.tailSeed = []
-    for (let i = 0; i < N; i++) {
-      tp.push(0, 0, 0)
-      const k = Math.pow(Math.random(), 1.6)
-      const f = 1 - k
-      tc.push(0.6 * f, 0.8 * f, f)
-      ts.push(5 * f + 1)
-      const a = Math.random() * Math.PI * 2
-      const r = Math.sqrt(Math.random())
-      this.tailSeed.push(k, Math.cos(a) * r, Math.sin(a) * r)
+    this.tails = []
+    for (const b of BODIES) {
+      if (b.kind !== '彗星') continue
+      const tp: number[] = []
+      const tc: number[] = []
+      const ts: number[] = []
+      const seed: number[] = []
+      for (let i = 0; i < 700; i++) {
+        tp.push(0, 0, 0)
+        const k = Math.pow(Math.random(), 1.6)
+        const f = 1 - k
+        tc.push(0.6 * f, 0.8 * f, f)
+        ts.push(5 * f + 1)
+        const a = Math.random() * Math.PI * 2
+        const r = Math.sqrt(Math.random())
+        seed.push(k, Math.cos(a) * r, Math.sin(a) * r)
+      }
+      const pts = points(tp, tc, ts)
+      this.tails.push({ id: b.id, pts, seed })
+      g.add(pts)
     }
-    this.tail = points(tp, tc, ts)
-    g.add(this.tail)
   }
 
   private keep<T extends THREE.Object3D & { geometry: THREE.BufferGeometry }>(o: T): T {
@@ -485,30 +492,32 @@ export class SolarSystem {
   }
 
   private updateTail(t: number) {
-    const h = this.nodes.get('halley')
-    if (!h || !this.tail) return
-    const p = h.holder.position
-    const d = ecl(helio(h.body, t)!, 1).length()
-    const len = Math.max(0, (4 - d) / 4) * 6
-    const dir = p.clone().normalize()
-    const u = new THREE.Vector3(0, 1, 0).cross(dir).normalize()
-    const v = dir.clone().cross(u)
-    const attr = this.tail.geometry.getAttribute('position') as THREE.BufferAttribute
-    const sd = this.tailSeed
-    for (let i = 0; i < attr.count; i++) {
-      const k = sd[i * 3]! * len
-      const w = 0.04 + sd[i * 3]! * len * 0.12
-      const x = sd[i * 3 + 1]! * w
-      const y = sd[i * 3 + 2]! * w
-      attr.setXYZ(
-        i,
-        p.x + dir.x * k + u.x * x + v.x * y,
-        p.y + dir.y * k + u.y * x + v.y * y,
-        p.z + dir.z * k + u.z * x + v.z * y,
-      )
+    for (const tl of this.tails) {
+      const h = this.nodes.get(tl.id)
+      if (!h) continue
+      const p = h.holder.position
+      const d = ecl(helio(h.body, t)!, 1).length()
+      const len = Math.max(0, (4 - d) / 4) * 6
+      const dir = p.clone().normalize()
+      const u = new THREE.Vector3(0, 1, 0).cross(dir).normalize()
+      const v = dir.clone().cross(u)
+      const attr = tl.pts.geometry.getAttribute('position') as THREE.BufferAttribute
+      const sd = tl.seed
+      for (let i = 0; i < attr.count; i++) {
+        const k = sd[i * 3]! * len
+        const w = 0.04 + sd[i * 3]! * len * 0.12
+        const x = sd[i * 3 + 1]! * w
+        const y = sd[i * 3 + 2]! * w
+        attr.setXYZ(
+          i,
+          p.x + dir.x * k + u.x * x + v.x * y,
+          p.y + dir.y * k + u.y * x + v.y * y,
+          p.z + dir.z * k + u.z * x + v.z * y,
+        )
+      }
+      attr.needsUpdate = true
+      tl.pts.visible = len > 0.05
     }
-    attr.needsUpdate = true
-    this.tail.visible = len > 0.05
   }
 
   position(id: string): THREE.Vector3 | null {

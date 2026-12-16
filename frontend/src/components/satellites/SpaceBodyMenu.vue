@@ -55,7 +55,19 @@ const GROUPS: { title: string; ids: string[] }[] = [
   { title: '矮行星', ids: ['ceres', 'pluto', 'haumea', 'makemake', 'eris'] },
   {
     title: '其他',
-    ids: ['halley', 'c67p', 'vesta', 'bennu', 'apophis', 'belt', 'kuiper', 'voyager1', 'voyager2'],
+    ids: [
+      'halley',
+      'c67p',
+      'atlas3i',
+      'oumuamua',
+      'vesta',
+      'bennu',
+      'apophis',
+      'belt',
+      'kuiper',
+      'voyager1',
+      'voyager2',
+    ],
   },
 ]
 

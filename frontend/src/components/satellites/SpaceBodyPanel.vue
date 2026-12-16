@@ -21,7 +21,7 @@ import {
 import { locale, t } from '../../i18n'
 
 const props = defineProps<{ id: string; now: number }>()
-const emit = defineEmits<{ close: []; pick: [id: string] }>()
+const emit = defineEmits<{ close: []; pick: [id: string]; jump: [ms: number] }>()
 
 const body = computed(() => BODY.get(props.id)!)
 const moons = computed(() => BODIES.filter((b) => b.parent === props.id))
@@ -122,6 +122,13 @@ const credits = computed(() => {
       </dl>
 
       <p v-for="(line, i) in body.text" :key="i" class="text">{{ t(line) }}</p>
+      <ul v-if="body.jump" class="moons jump">
+        <li>
+          <button type="button" @click="emit('jump', Date.parse(body.jump.at))">
+            <span class="mi" aria-hidden="true">event</span>{{ t(body.jump.label) }}
+          </button>
+        </li>
+      </ul>
       <template v-if="moons.length || body.parent">
         <h3 class="moons-title">{{ t(body.parent ? '母星' : '衛星') }}</h3>
         <ul class="moons">
@@ -176,6 +183,17 @@ const credits = computed(() => {
   font: inherit;
   font-size: 0.8125rem;
   cursor: pointer;
+}
+.jump {
+  margin-top: 0.75rem;
+}
+.jump button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.jump .mi {
+  font-size: 1rem;
 }
 .moons button:hover {
   background: rgba(255, 255, 255, 0.12);
