@@ -325,7 +325,7 @@ export class Laniakea {
     const p = GALAXIES.pos
     const v = new THREE.Vector3()
     for (const o of LANI_OBJECTS) {
-      if (o.id === 'mw' || o.id === 'ga' || o.id === 'm87') continue
+      if (o.id === 'mw' || o.id === 'ga' || o.id === 'm87' || o.single) continue
       const c = laniPos(o)
       const los = c.clone().normalize()
       const radial = o.r > 5 ? o.r : o.r * 4

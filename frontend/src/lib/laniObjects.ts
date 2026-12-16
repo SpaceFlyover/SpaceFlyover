@@ -19,6 +19,8 @@ export interface LaniObject {
   color: string
   photos?: { file: string; credit: string; caption: string; by?: string }[]
   rank?: number
+  mpc?: number
+  single?: boolean
 }
 
 export const LANI_OBJECTS: LaniObject[] = [
@@ -333,6 +335,134 @@ export const LANI_OBJECTS: LaniObject[] = [
     ],
     rank: 0,
   },
+  {
+    id: 'm81',
+    name: '波德星系',
+    en: "Bode's Galaxy",
+    kind: '旋渦星系',
+    l: 142.09,
+    b: 40.9,
+    cz: -34,
+    mpc: 3.62,
+    inside: true,
+    text: '波德星系在大熊座，用雙筒望遠鏡就看得到。它的重力正在拉扯旁邊的雪茄星系。',
+    r: 0.3,
+    color: '#cfd8ff',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'm82',
+    name: '雪茄星系',
+    en: 'Cigar Galaxy',
+    kind: '星暴星系',
+    l: 141.41,
+    b: 40.57,
+    cz: 203,
+    mpc: 3.68,
+    inside: true,
+    text: '雪茄星系形成恆星的速度比銀河系快很多。大量氣體從中間往上下兩邊噴出去。',
+    r: 0.3,
+    color: '#ffc9a8',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'm51',
+    name: '渦狀星系',
+    en: 'Whirlpool Galaxy',
+    kind: '旋渦星系',
+    l: 104.85,
+    b: 68.56,
+    cz: 600,
+    mpc: 9.5,
+    inside: true,
+    text: '渦狀星系是第一個被看出有旋臂的星系。旁邊有一個小星系正在和它互相拉扯。',
+    r: 0.3,
+    color: '#cfd8ff',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'm101',
+    name: '風車星系',
+    en: 'Pinwheel Galaxy',
+    kind: '旋渦星系',
+    l: 102.04,
+    b: 59.77,
+    cz: 241,
+    mpc: 6.4,
+    inside: true,
+    text: '風車星系比銀河系大，正面朝著我們。2011 年和 2023 年都有超新星在這裡爆發。',
+    r: 0.3,
+    color: '#cfd8ff',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'm104',
+    name: '草帽星系',
+    en: 'Sombrero Galaxy',
+    kind: '旋渦星系',
+    l: 298.46,
+    b: 51.15,
+    cz: 1024,
+    mpc: 9.55,
+    inside: true,
+    text: '草帽星系幾乎是側面朝著我們。中間有一條很明顯的塵埃帶，看起來像一頂草帽。',
+    r: 0.3,
+    color: '#ffe2b8',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'cena',
+    name: '半人馬座 A',
+    en: 'Centaurus A',
+    kind: '橢圓星系',
+    l: 309.52,
+    b: 19.42,
+    cz: 547,
+    mpc: 3.68,
+    inside: true,
+    text: '半人馬座 A 是天空上最亮的電波星系之一。中心的黑洞往兩邊噴出很長的噴流。',
+    r: 0.3,
+    color: '#ffd9a8',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'm83',
+    name: '南風車星系',
+    en: 'Southern Pinwheel Galaxy',
+    kind: '棒旋星系',
+    l: 314.58,
+    b: 31.97,
+    cz: 513,
+    mpc: 4.6,
+    inside: true,
+    text: '南風車星系是離我們最近的棒旋星系之一。這裡已經觀測到好幾顆超新星。',
+    r: 0.3,
+    color: '#cfd8ff',
+    rank: 10,
+    single: true,
+  },
+  {
+    id: 'ngc253',
+    name: '玉夫座星系',
+    en: 'Sculptor Galaxy',
+    kind: '星暴星系',
+    l: 97.36,
+    b: -87.96,
+    cz: 243,
+    mpc: 3.5,
+    inside: true,
+    text: '玉夫座星系是天空上最亮的星系之一，用雙筒望遠鏡就看得到。它也是一個星暴星系。',
+    r: 0.3,
+    color: '#ffe2b8',
+    rank: 10,
+    single: true,
+  },
 ]
 
 export const LANI_OBJECT = new Map(LANI_OBJECTS.map((o) => [o.id, o]))
@@ -359,10 +489,10 @@ const EQ2GAL = [
 ]
 
 // laniPos 回傳場景座標，單位是 Mpc/h，xz 是超星系平面
-export function laniPos(o: { l: number; b: number; cz: number }) {
+export function laniPos(o: { l: number; b: number; cz: number; mpc?: number }) {
   if (!o.cz) return new THREE.Vector3()
   const g = unit(o.l, o.b)
-  const d = (o.cz + 369.82 * dot(g, CMB)) / 100
+  const d = o.mpc ? o.mpc * 0.75 : (o.cz + 369.82 * dot(g, CMB)) / 100
   return new THREE.Vector3(dot(g, SGX) * d, dot(g, SGZ) * d, -dot(g, SGY) * d)
 }
 
