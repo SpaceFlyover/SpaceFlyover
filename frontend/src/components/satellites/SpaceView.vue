@@ -42,6 +42,18 @@ const closeTrue = ref<boolean | null>(null)
 const formPaused = ref(false)
 watch(formPaused, (on) => scene?.pauseForm(on))
 const closeId = ref<string | null>(null)
+const STAR_CLOSE = new Set([
+  'st218',
+  'vycma',
+  'betelgeuse',
+  'antares',
+  'rigel',
+  'deneb',
+  'etacar',
+  'pistol',
+  'polaris',
+  'canopus',
+])
 const realSize = ref(false)
 watch(realSize, (on) => scene?.setRealSize(on))
 const formLen = ref(1)
@@ -248,6 +260,9 @@ defineExpose({
     </div>
     <p v-if="formSec === null && !closeId" class="note">
       <span class="note-long">{{ note }}</span><span class="note-short">{{ short }}</span>
+    </p>
+    <p v-if="closeId && STAR_CLOSE.has(closeId)" class="note">
+      {{ t('藍色圓圈是把它放在太陽的位置時，行星軌道有多大。') }}
     </p>
     <div v-if="closeTrue" class="size-pick" :class="{ 'on-sheet': sheetOpen }">
       <div v-seg class="seg" role="group" :aria-label="t('黑洞大小')">

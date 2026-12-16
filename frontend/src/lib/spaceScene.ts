@@ -26,7 +26,14 @@ import { SolarSystem } from './solarScene'
 import { BODY } from './spaceBodies'
 import { starSize } from './nearStars'
 import { sgrA, cygX1, v404, gaiaBH1, gaiaBH3, giantStar, neutronStar } from './blackHole'
-import { cloudModel, cloudSize, fadeCloud, sunBall, type GalaxyModel } from './galaxyModels'
+import {
+  cloudModel,
+  cloudSize,
+  fadeCloud,
+  loadPhotoCloud,
+  sunBall,
+  type GalaxyModel,
+} from './galaxyModels'
 import { FORM_R, formation, merger, type Formation } from './formation'
 import { Laniakea, laniSpot, pickGalaxy, type LaniLayers } from './laniScene'
 import { CosmicWeb, webSpot } from './webScene'
@@ -1280,6 +1287,16 @@ export class SpaceScene {
         .normalize()
         .add(new THREE.Vector3(0, 0.6, 0))
         .normalize()
+      const cloud = cr ? this.galaxyMarks.get(id)?.children[0] : undefined
+      if (cloud) {
+        loadPhotoCloud(cloud, id)
+        const pq = cloud.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()
+        const face = new THREE.Quaternion().setFromUnitVectors(
+          new THREE.Vector3(0, 0, 1),
+          this.flyDir,
+        )
+        cloud.quaternion.copy(pq.multiply(face))
+      }
       if (id === 'sgra')
         this.flyDir
           .setY(0)
@@ -1552,17 +1569,43 @@ export class SpaceScene {
       gaiabh1: gaiaBH1,
       gaiabh3: gaiaBH3,
       sun: sunBall,
-      st218: () => giantStar({ base: '#b8361a', bright: '#ff9a5a', glow: '#ff6a3a' }),
-      vycma: () => giantStar({ base: '#b03a1a', bright: '#ff9a5a', glow: '#ff6a3a' }),
-      betelgeuse: () => giantStar({ base: '#b8401c', bright: '#ffa060', glow: '#ff7a3a' }),
-      antares: () => giantStar({ base: '#b8401c', bright: '#ffa060', glow: '#ff7a3a' }),
-      rigel: () => giantStar({ base: '#5f8fff', bright: '#e8f2ff', glow: '#9fc4ff' }),
-      deneb: () => giantStar({ base: '#c8d8ff', bright: '#ffffff', glow: '#dce8ff' }),
+      st218: () => giantStar({ teff: 3200, radius: 2150 }),
+      vycma: () =>
+        giantStar({
+          teff: 3490,
+          radius: 1420,
+          dust: 1,
+          nebula: { color: '#b0583a', reach: 40, lopsided: 0.6, count: 12000 },
+        }),
+      betelgeuse: () =>
+        giantStar({
+          teff: 3600,
+          radius: 764,
+          bulge: true,
+          nebula: { color: '#ff9a60', reach: 6, lopsided: 0.85, count: 3000 },
+        }),
+      antares: () =>
+        giantStar({
+          teff: 3660,
+          radius: 680,
+          companions: [{ name: '心宿二B', dist: 174, teff: 18500, size: 0.0076 }],
+        }),
+      rigel: () => giantStar({ teff: 12100, radius: 74 }),
+      deneb: () => giantStar({ teff: 8525, radius: 203 }),
       etacar: () =>
-        giantStar({ base: '#6f9fff', bright: '#eef4ff', glow: '#a8c8ff', lobes: '#ffcf9a' }),
-      pistol: () => giantStar({ base: '#6f9fff', bright: '#eef4ff', glow: '#a8c8ff' }),
-      polaris: () => giantStar({ base: '#e8c070', bright: '#fff6d8', glow: '#ffe2a0' }),
-      canopus: () => giantStar({ base: '#e8e0c8', bright: '#ffffff', glow: '#f4f0e0' }),
+        giantStar({
+          teff: 9400,
+          radius: 240,
+          companions: [{ name: '海山二B', dist: 13.8, teff: 37000, size: 0.06 }],
+        }),
+      pistol: () => giantStar({ teff: 11800, radius: 306 }),
+      polaris: () =>
+        giantStar({
+          teff: 6015,
+          radius: 46,
+          companions: [{ name: '北極星Ab', dist: 88, teff: 6900, size: 0.0226 }],
+        }),
+      canopus: () => giantStar({ teff: 7350, radius: 71 }),
       psrb1919: () => neutronStar({ spin: 1.337, beam: '#9fc8ff', field: '#7fa8ff' }),
       ter5ad: () => neutronStar({ spin: 0.12, beam: '#9fc8ff', field: '#7fa8ff' }),
       sgr1806: () => neutronStar({ spin: 7.6, beam: '#c8a8ff', field: '#b48cff', magnetar: true }),
@@ -1603,6 +1646,11 @@ export class SpaceScene {
       (x): x is THREE.Points | THREE.LineSegments => !!x && x.visible,
     )
     hidden.forEach((x) => (x.visible = false))
+    const sprites: THREE.Object3D[] = []
+    this.groups.get('galaxy')?.traverse((x) => {
+      if (x instanceof THREE.Sprite && x.visible) sprites.push(x)
+    })
+    sprites.forEach((x) => (x.visible = false))
     const tuned: [THREE.ShaderMaterial, number, number][] = []
     this.groups.get('galaxy')?.traverse((x) => {
       const u = x instanceof THREE.Points && (x.material as THREE.ShaderMaterial).uniforms
@@ -1613,6 +1661,7 @@ export class SpaceScene {
       u.floorPx.value = 1
     })
     cc.update(this.renderer, this.scene)
+    sprites.forEach((x) => (x.visible = true))
     tuned.forEach(([m, n, f]) => {
       m.uniforms.near!.value = n
       m.uniforms.floorPx!.value = f

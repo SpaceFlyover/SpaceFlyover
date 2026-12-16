@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import * as THREE from 'three'
+import { galaxyPhotos } from './galaxyObjects'
 import { BODY, texURL } from './spaceBodies'
 
 function glowTexture(): THREE.CanvasTexture {
@@ -349,4 +350,86 @@ export function fadeCloud(group: THREE.Object3D, f: number) {
     const b = c.userData.base as { opacity: number } | undefined
     if (b) m.opacity = b.opacity * f
   }
+  group.userData.fade = f
+}
+
+// 照片只拍到一部分的天體，照片不能代表整體形狀
+const PHOTO_SKIP = new Set(['veil', 'heart', 'coalsack', 'lmc', 'smc'])
+
+// photoCloud 照照片的亮度和顏色排粒子，照片平面是 xy，z 是推測的厚度
+function photoCloud(group: THREE.Group, url: string, radius: number, seed: number) {
+  const img = new Image()
+  img.decoding = 'async'
+  img.onload = () => {
+    const W = 180
+    const k = W / Math.max(img.width, img.height)
+    const w = Math.max(1, Math.round(img.width * k))
+    const h = Math.max(1, Math.round(img.height * k))
+    const cv = document.createElement('canvas')
+    cv.width = w
+    cv.height = h
+    const ctx = cv.getContext('2d', { willReadFrequently: true })
+    if (!ctx) return
+    ctx.drawImage(img, 0, 0, w, h)
+    const px = ctx.getImageData(0, 0, w, h).data
+    const r = rng(seed)
+    const g = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r())
+    const pos: number[] = []
+    const col: number[] = []
+    const sp: number[] = []
+    const sc: number[] = []
+    const half = Math.max(w, h) / 2
+    const tmp = new THREE.Color()
+    const hsl = { h: 0, s: 0, l: 0 }
+    for (let n = 0, tries = 0; n < 16000 && tries < 400000; tries++) {
+      const x = Math.floor(r() * w)
+      const y = Math.floor(r() * h)
+      const i = (y * w + x) * 4
+      const R = px[i]! / 255
+      const G = px[i + 1]! / 255
+      const B = px[i + 2]! / 255
+      const lum = 0.3 * R + 0.59 * G + 0.11 * B
+      if (lum < 0.07 || r() > Math.pow(lum, 1.3)) continue
+      const u = (x + r() - w / 2) / half
+      const v = -(y + r() - h / 2) / half
+      const edge = Math.max(0, 1 - Math.hypot(u, v))
+      const z = g() * (0.08 + 0.3 * edge) * (0.5 + 0.5 * (1 - lum))
+      if (lum > 0.85 && r() < 0.15) {
+        sp.push(u, v, z * 0.3)
+        sc.push(R, G, B)
+      } else {
+        pos.push(u, v, z)
+        tmp.setRGB(R, G, B).getHSL(hsl)
+        tmp.setHSL(hsl.h, Math.min(1, hsl.s * 2.6), 0.28 + 0.34 * Math.sqrt(lum))
+        col.push(tmp.r, tmp.g, tmp.b)
+      }
+      n++
+    }
+    if (pos.length < 300) return
+    for (const c of [...group.children]) {
+      c.removeFromParent()
+      ;(c as THREE.Points).geometry.dispose()
+      ;((c as THREE.Points).material as THREE.Material).dispose()
+    }
+    group.add(layer(pos, col, 0.02, 0.42, radius))
+    if (sp.length) group.add(layer(sp, sc, 0.05, 0.9, radius))
+    for (const c of group.children) {
+      const m = (c as THREE.Points).material as THREE.PointsMaterial
+      c.userData.base = { opacity: m.opacity, size: m.size }
+    }
+    fadeCloud(group, (group.userData.fade as number | undefined) ?? 1)
+    group.userData.photo = true
+  }
+  img.src = url
+}
+
+// loadPhotoCloud 在第一次選到天體時才載入照片
+export function loadPhotoCloud(group: THREE.Object3D, id: string) {
+  if (group.userData.photoAsked || PHOTO_SKIP.has(id)) return
+  const kind = CLOUDS[id]?.kind
+  if (!kind || kind === 'dwarf' || kind === 'dark') return
+  const url = galaxyPhotos(id)[0]?.url
+  if (!url) return
+  group.userData.photoAsked = true
+  photoCloud(group as THREE.Group, url, group.scale.x, seedOf(id))
 }

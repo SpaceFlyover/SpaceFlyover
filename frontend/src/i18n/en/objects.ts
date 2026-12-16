@@ -547,4 +547,14 @@ export default {
     'X-ray rings around V404 Cygni after its outburst, seen by Chandra.',
   '哈伯拍到的 Terzan 5，這顆脈衝星就在裡面。': 'Terzan 5 seen by Hubble. This pulsar is inside it.',
   '磁星和它強大磁場的示意圖。': 'Illustration of a magnetar and its strong magnetic field.',
+  '藍色圓圈是把它放在太陽的位置時，行星軌道有多大。':
+    "The blue circles show how big the planets' orbits would be if this star sat where the Sun is.",
+  水星軌道: "Mercury's orbit",
+  地球軌道: "Earth's orbit",
+  火星軌道: "Mars's orbit",
+  木星軌道: "Jupiter's orbit",
+  土星軌道: "Saturn's orbit",
+  心宿二B: 'Antares B',
+  海山二B: 'Eta Carinae B',
+  北極星Ab: 'Polaris Ab',
 }

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import * as THREE from 'three'
+import { t } from '../i18n'
 
 export const NOISE = `
 float hash3(vec3 p) {
@@ -879,34 +880,118 @@ export function gaiaBH3(): SpaceModel {
   })
 }
 
+// starColor 把表面溫度換成顏色，dust 是塵埃讓星光變紅的程度
+export function starColor(teff: number, dust = 0): THREE.Color {
+  const t = teff / 100
+  const r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332)
+  const g = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755)
+  const b = t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04
+  const f = (v: number) => Math.pow(THREE.MathUtils.clamp(v / 255, 0, 1), 1.6)
+  return new THREE.Color(f(r), f(g) * (1 - dust * 0.35), f(b) * (1 - dust * 0.7))
+}
+
+const ORBITS: [string, number][] = [
+  ['水星軌道', 0.387],
+  ['地球軌道', 1],
+  ['木星軌道', 5.2],
+  ['土星軌道', 9.54],
+]
+
+function textSprite(text: string, color: string) {
+  const c = document.createElement('canvas')
+  const g = c.getContext('2d')!
+  g.font = '500 40px "Noto Sans TC", sans-serif'
+  c.width = Math.ceil(g.measureText(text).width) + 16
+  c.height = 56
+  g.font = '500 40px "Noto Sans TC", sans-serif'
+  g.fillStyle = color
+  g.textBaseline = 'middle'
+  g.fillText(text, 8, 28)
+  const s = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(c),
+      transparent: true,
+      depthTest: false,
+      sizeAttenuation: false,
+    }),
+  )
+  s.scale.set((0.032 * c.width) / c.height, 0.032, 1)
+  s.center.set(0, 0.5)
+  s.renderOrder = 5
+  return s
+}
+
+interface Companion {
+  name: string
+  // dist 是離主星多遠，用主星半徑當單位
+  dist: number
+  teff: number
+  size: number
+}
+
 interface Giant {
-  base: string
-  bright: string
-  glow: string
+  teff: number
+  // radius 是太陽半徑的幾倍
+  radius: number
+  dust?: number
   // lobes 是噴出的雙極星雲，例如海山二
   lobes?: string
+  // nebula 是周圍噴出的塵埃或氣體
+  nebula?: { color: string; reach: number; lopsided: number; count: number }
+  // bulge 讓表面不對稱，參宿四有一個亮斑和一側的氣體
+  bulge?: boolean
+  companions?: Companion[]
+}
+
+let dotTex: THREE.CanvasTexture | null = null
+
+function roundDot() {
+  if (dotTex) return dotTex
+  const c = document.createElement('canvas')
+  c.width = c.height = 32
+  const g = c.getContext('2d')!
+  const r = g.createRadialGradient(16, 16, 0, 16, 16, 16)
+  r.addColorStop(0, 'rgba(255,255,255,1)')
+  r.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = r
+  g.fillRect(0, 0, 32, 32)
+  dotTex = new THREE.CanvasTexture(c)
+  return dotTex
 }
 
 // giantStar 是近看一顆恆星，半徑 1 是恆星半徑
 export function giantStar(o: Giant): SpaceModel {
   const group = new THREE.Group()
+  const col = starColor(o.teff, o.dust)
+  const hot = o.teff > 6500
+  const base = col.clone().multiplyScalar(hot ? 0.8 : 0.5)
+  const bright = col.clone().lerp(new THREE.Color(1, 1, 1), hot ? 0.35 : 0.15)
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       time: { value: 0 },
       pull: { value: new THREE.Vector3(1, 0, 0) },
       stretch: { value: 0 },
-      base: { value: new THREE.Color(o.base) },
-      bright: { value: new THREE.Color(o.bright) },
+      base: { value: base },
+      bright: { value: bright },
     },
     vertexShader: STAR_VS,
-    fragmentShader: STAR_FS,
+    fragmentShader: hot ? HOT_FS : STAR_FS,
   })
   const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), mat)
-  const glow = soft(o.glow, 0.85)
-  glow.scale.setScalar(4.2)
-  const halo = soft(o.glow, 0.25)
+  if (o.bulge) ball.scale.set(1.04, 0.97, 1)
+  const hex = `#${col.getHexString()}`
+  const glow = soft(hex, hot ? 0.95 : 0.85)
+  glow.scale.setScalar(hot ? 5 : 4.2)
+  const halo = soft(hex, 0.25)
   halo.scale.setScalar(9)
   group.add(halo, glow, ball)
+  if (o.bulge) {
+    const spot = soft('#ffd9a0', 0.55)
+    spot.scale.setScalar(1.1)
+    spot.position.set(0.35, 0.45, 0.75)
+    group.add(spot)
+  }
+  let reach = o.lobes ? 6 : 1.6
   if (o.lobes) {
     const pos: number[] = []
     for (let i = 0; i < 6000; i++) {
@@ -933,12 +1018,83 @@ export function giantStar(o: Giant): SpaceModel {
     lobes.rotation.z = 0.5
     group.add(lobes)
   }
+  if (o.nebula) {
+    const nb = o.nebula
+    const pos: number[] = []
+    const g = () =>
+      Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(2 * Math.PI * Math.random())
+    for (let i = 0; i < nb.count; i++) {
+      const d = new THREE.Vector3(g(), g(), g()).normalize()
+      if (d.x < 0 && Math.random() < nb.lopsided) d.x = -d.x
+      const arc = Math.random() < 0.4
+      const r = arc
+        ? 1.3 + Math.floor(Math.random() * 4) * nb.reach * 0.2 + Math.random() * 0.15
+        : 1.1 + Math.abs(g()) * nb.reach * 0.45
+      pos.push(d.x * r, d.y * r, d.z * r)
+    }
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+    group.add(
+      new THREE.Points(
+        geo,
+        new THREE.PointsMaterial({
+          size: 0.004 * nb.reach,
+          map: roundDot(),
+          color: nb.color,
+          transparent: true,
+          opacity: 0.45,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      ),
+    )
+    reach = Math.max(reach, nb.reach)
+  }
+  for (const c of o.companions ?? []) {
+    const cc = starColor(c.teff)
+    const p = new THREE.Vector3(c.dist * 0.8, c.dist * 0.15, c.dist * 0.58)
+    const star = new THREE.Mesh(
+      new THREE.SphereGeometry(c.size, 24, 16),
+      new THREE.MeshBasicMaterial({ color: cc }),
+    )
+    star.position.copy(p)
+    const cg = soft(`#${cc.getHexString()}`, 0.9)
+    cg.scale.setScalar(Math.max(c.size * 8, c.dist * 0.04))
+    cg.position.copy(p)
+    const label = textSprite(t(c.name), '#cfe0ff')
+    label.position.copy(p)
+    group.add(star, cg, label)
+  }
+  const AU = 215 / o.radius
+  for (const [k, [name, au]] of ORBITS.entries()) {
+    const r = au * AU
+    if (r < 0.08 || r > 14) continue
+    const pts: THREE.Vector3[] = []
+    for (let i = 0; i <= 128; i++) {
+      const a = (i / 128) * Math.PI * 2
+      pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r))
+    }
+    const ring = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({
+        color: '#9fc4ff',
+        transparent: true,
+        opacity: 0.55,
+        depthTest: false,
+      }),
+    )
+    ring.renderOrder = 4
+    const label = textSprite(t(name), '#9fc4ff')
+    const a = 0.5 + k * 0.9
+    label.position.set(r * Math.cos(a), 0, r * Math.sin(a))
+    group.add(ring, label)
+  }
   return {
     group,
-    reach: o.lobes ? 6 : 1.6,
-    tick: (t) => {
-      mat.uniforms.time!.value = t * 0.6
-      ball.rotation.y = t * 0.02
+    reach,
+    tick: (time) => {
+      mat.uniforms.time!.value = time * (hot ? 0.3 : 0.6)
+      ball.rotation.y = time * 0.02
     },
     dispose: () => disposeAll(group),
   }
