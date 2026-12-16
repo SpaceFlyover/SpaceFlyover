@@ -3732,6 +3732,10 @@ h1 {
   flex-shrink: 1;
   min-height: 0;
 }
+.solar-side > .layer-menu {
+  flex-shrink: 0;
+  max-height: 60%;
+}
 .solar-side,
 :deep(.body-menu) {
   transition:

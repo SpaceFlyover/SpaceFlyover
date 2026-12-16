@@ -44,7 +44,12 @@ function pick(id: string) {
 </script>
 
 <template>
-  <nav ref="menuNav" class="body-menu" :class="{ expanded: open }" :aria-label="t(title ?? '星空')">
+  <nav
+    ref="menuNav"
+    class="body-menu layer-menu"
+    :class="{ expanded: open }"
+    :aria-label="t(title ?? '星空')"
+  >
     <button type="button" class="toggle" :aria-expanded="open" @click="open = !open">
       <span ref="menuLabel" class="label">{{ t(title ?? '星空') }}</span>
       <span class="mi chev" aria-hidden="true">expand_more</span>

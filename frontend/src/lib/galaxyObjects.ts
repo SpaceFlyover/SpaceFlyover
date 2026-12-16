@@ -1488,7 +1488,7 @@ const EXTRA_PHOTOS: Record<string, Photo[]> = {
   leo1: [
     {
       file: 'leo1-1',
-      credit: 'NASA/ESA Hubble ACS; Tammy Smecker-Hane et al. & Melina Thévenot',
+      credit: 'NASA/ESA Hubble ACS; Tammy Smecker-Hane et al. & Melina Thévenot, CC BY-SA 4.0',
       caption: '用哈伯望遠鏡資料處理的獅子座 I 局部。',
     },
     {

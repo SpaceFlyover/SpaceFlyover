@@ -147,7 +147,7 @@ export const BODIES: Body[] = [
       '在水星上，從日出到下一次日出要 176 個地球日。',
     ],
     photo: 'mercury',
-    photoCredit: 'NASA/JHUAPL/Carnegie Institution of Washington',
+    photoCredit: 'NASA/JHUAPL/Arizona State University/Carnegie Institution of Washington',
     more: [
       {
         file: 'mercury-2',
@@ -413,7 +413,7 @@ export const BODIES: Body[] = [
       },
       {
         file: 'ceres-3',
-        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',
+        credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI',
         caption: '阿胡納山是一座冰火山，高約 4 公里。',
       },
     ],
@@ -481,7 +481,7 @@ export const BODIES: Body[] = [
       '1610 年，伽利略用望遠鏡發現了木星最大的四顆衛星。',
     ],
     photo: 'jupiter',
-    photoCredit: 'NASA, ESA, A. Simon/GSFC',
+    photoCredit: 'NASA, ESA, A. Simon (GSFC), M.H. Wong (UC Berkeley)',
     more: [
       {
         file: 'jupiter-2',
@@ -563,7 +563,7 @@ export const BODIES: Body[] = [
         credit: 'NASA/JPL/University of Arizona',
         caption: '冰殼裂開又重新凍結，形成一塊塊的混沌地形。',
       },
-      { file: 'europa-3', credit: 'NASA/JPL', caption: '冰殼裂成一塊塊的冰筏，像海上浮冰。' },
+      { file: 'europa-3', credit: 'NASA/JPL/ASU', caption: '冰殼裂成一塊塊的冰筏，像海上浮冰。' },
     ],
     tex: 'europa',
     texCredit: 'NASA/JPL/USGS',
