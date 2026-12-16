@@ -206,8 +206,8 @@ export default {
   暫停輪播: 'Pause slideshow',
   開始輪播: 'Play slideshow',
   '第 {n} 張': 'Photo {n}',
-  '照片：{credit}': 'Photo: {credit}',
-  '{by}：{credit}': '{by}: {credit}',
+  '照片：': 'Photo: ',
+  '{by}：': '{by}: ',
 
   // 恆星面板
   關閉: 'Close',

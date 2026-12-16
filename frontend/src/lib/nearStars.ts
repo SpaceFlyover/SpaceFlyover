@@ -5,6 +5,7 @@
 import { t } from '../i18n'
 import { num } from '../i18n/units'
 import { NEAR_STARS, type Star } from './spaceData'
+import { photoLink } from './photoLinks'
 
 const LY_PER_PC = 3.26156
 const SUN_ABS = 4.83
@@ -173,9 +174,13 @@ const PHOTOS: Record<string, Photo[]> = {
   ],
 }
 
-export function starPhotos(id: string): { url: string; credit: string; caption: string }[] {
+export function starPhotos(
+  id: string,
+): { url: string; credit: string; caption: string; link?: string }[] {
   return (PHOTOS[id] ?? []).flatMap((p) => {
     const url = photos[`../assets/stars/photo-${p.file}.webp`]
-    return url ? [{ url, credit: p.credit, caption: p.caption }] : []
+    return url
+      ? [{ url, credit: p.credit, caption: p.caption, link: photoLink('stars', p.file) }]
+      : []
   })
 }

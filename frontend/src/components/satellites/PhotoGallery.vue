@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 import { computed, ref, watch } from 'vue'
 import { t } from '../../i18n'
 
-export type Photo = { url: string; credit: string; caption?: string; by?: string }
+export type Photo = { url: string; credit: string; caption?: string; by?: string; link?: string }
 
 const props = defineProps<{ photos: Photo[]; name: string; resetKey: string }>()
 
@@ -104,9 +104,13 @@ function up(e: PointerEvent) {
     </div>
     <figcaption>
       <span v-if="photo.caption" class="cap">{{ t(photo.caption) }}</span>
-      <span class="by">{{
-        t('{by}：{credit}', { by: t(photo.by ?? '照片'), credit: t(photo.credit) })
-      }}</span>
+      <span class="by"
+        >{{ t('{by}：', { by: t(photo.by ?? '照片') })
+        }}<a v-if="photo.link" :href="photo.link" target="_blank" rel="noopener">{{
+          t(photo.credit)
+        }}</a
+        ><template v-else>{{ t(photo.credit) }}</template></span
+      >
     </figcaption>
   </figure>
 </template>
@@ -283,6 +287,14 @@ figcaption {
 .by {
   color: var(--muted);
   font-size: 0.6875rem;
+}
+.by a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.by a:hover {
+  color: var(--text);
 }
 @media (prefers-reduced-motion: reduce) {
   .next-enter-active,

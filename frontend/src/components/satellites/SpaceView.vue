@@ -12,6 +12,7 @@ import type { Scale } from '../../lib/spaceData'
 import type { Label, SkyLayers, SpaceScene } from '../../lib/spaceScene'
 import type { Base } from '../../lib/scaleFlight'
 import type { LaniLayers } from '../../lib/laniScene'
+import type { CatalogLayers } from '../../lib/galaxyCatalogs'
 import { t } from '../../i18n'
 
 const props = defineProps<{
@@ -21,6 +22,7 @@ const props = defineProps<{
   selected?: string | null
   skyLayers?: SkyLayers
   laniLayers?: LaniLayers
+  galaxyLayers?: CatalogLayers
   laniYears?: number
   compact?: boolean
   trueSize?: boolean
@@ -168,6 +170,7 @@ onMounted(async () => {
   }
   if (props.skyLayers) scene.setSkyLayers(props.skyLayers)
   if (props.laniLayers) scene.setLaniLayers(props.laniLayers)
+  if (props.galaxyLayers) scene.setGalaxyLayers(props.galaxyLayers)
   scene.setLaniTime((props.laniYears ?? 0) / 10)
   scene.setCompact(!!props.compact)
   scene.setTrueSize(!!props.trueSize)
@@ -206,6 +209,12 @@ watch(
 watch(
   () => props.laniYears,
   (y) => scene?.setLaniTime((y ?? 0) / 10),
+)
+
+watch(
+  () => props.galaxyLayers,
+  (m) => m && scene?.setGalaxyLayers(m),
+  { deep: true },
 )
 
 watch(

@@ -34,6 +34,7 @@ import { STAR } from '../lib/nearStars'
 import GalaxyMenu from '../components/satellites/GalaxyMenu.vue'
 import GalaxyPanel from '../components/satellites/GalaxyPanel.vue'
 import { GALAXY_OBJECT, earthEra } from '../lib/galaxyObjects'
+import { CATALOG_LAYERS, catalogItem, type CatalogLayers } from '../lib/galaxyCatalogs'
 import { GROUP_OBJECT } from '../lib/groupObjects'
 import { laniItem, type LaniLayers } from '../lib/laniScene'
 import { webItem } from '../lib/webScene'
@@ -192,10 +193,10 @@ function pickStar(id: string | null) {
 const galaxyObj = ref<string | null>(null)
 const forming = ref(false)
 function pickGalaxy(id: string | null) {
-  galaxyObj.value = id && GALAXY_OBJECT.has(id) ? id : null
+  galaxyObj.value = id && (GALAXY_OBJECT.has(id) || catalogItem(id)) ? id : null
   const query = { ...route.query }
   delete query.obj
-  if (galaxyObj.value) query.obj = galaxyObj.value
+  if (galaxyObj.value && GALAXY_OBJECT.has(galaxyObj.value)) query.obj = galaxyObj.value
   void router.replace({ query })
 }
 const groupObj = ref<string | null>(null)
@@ -210,6 +211,12 @@ const laniObj = ref<string | null>(null)
 function pickLani(id: string | null) {
   laniObj.value = id && laniItem(id) ? id : null
 }
+const galaxyLayers = reactive<CatalogLayers>({
+  pulsars: false,
+  magnetars: false,
+  globulars: false,
+  exoplanets: false,
+})
 const laniLayers = reactive<LaniLayers>({ galaxies: true, flow: true, shell: true })
 const LANI_LAYERS = [
   { id: 'galaxies', name: '星系', sub: '2MASS 紅移巡天的 4.2 萬個星系', color: '#ffd9a8' },
@@ -1886,6 +1893,7 @@ onBeforeUnmount(() => {
         "
         :sky-layers="skyLayers"
         :lani-layers="laniLayers"
+        :galaxy-layers="galaxyLayers"
         :lani-years="laniYears"
         :compact="solarMode === 'compact'"
         :true-size="solarMode === 'true'"
@@ -2210,7 +2218,18 @@ onBeforeUnmount(() => {
         <SpaceBodyMenu :current="body" @pick="pickBody" />
       </div>
       <StarMenu v-if="scale === 'stars'" :current="star" @pick="pickStar" />
-      <GalaxyMenu v-if="scale === 'galaxy'" :current="galaxyObj" @pick="pickGalaxy" />
+      <div v-if="scale === 'galaxy'" class="solar-side">
+        <GalaxyMenu :current="galaxyObj" @pick="pickGalaxy" />
+        <SkyLayerMenu
+          :title="t('星表')"
+          :items="CATALOG_LAYERS"
+          :layers="{ ...galaxyLayers }"
+          @toggle="
+            (id: string) =>
+              (galaxyLayers[id as keyof CatalogLayers] = !galaxyLayers[id as keyof CatalogLayers])
+          "
+        />
+      </div>
       <GalaxyMenu v-if="scale === 'group'" set="group" :current="groupObj" @pick="pickGroup" />
       <SkyLayerMenu
         v-if="scale === 'sky'"

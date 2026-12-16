@@ -39,6 +39,14 @@ import { Laniakea, laniSpot, pickGalaxy, type LaniLayers } from './laniScene'
 import { CosmicWeb, webSpot } from './webScene'
 import { t } from '../i18n'
 import { bigNum } from '../i18n/units'
+import {
+  CATALOG_COLOR,
+  loadCatalog,
+  parseCatalogId,
+  type CatalogId,
+  type CatalogLayers,
+  type Row,
+} from './galaxyCatalogs'
 
 const FORM_RATE = 0.65
 const BLINKERS = GALAXY_OBJECTS.filter((o) => o.blink)
@@ -214,6 +222,24 @@ function planetRingTexture() {
   g.beginPath()
   g.arc(32, 32, 26, 0, Math.PI * 2)
   g.stroke()
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+function markTexture() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 64
+  const g = c.getContext('2d')!
+  g.strokeStyle = '#fff'
+  g.lineWidth = 3
+  g.beginPath()
+  g.arc(32, 32, 26, 0, Math.PI * 2)
+  g.stroke()
+  g.fillStyle = '#fff'
+  g.beginPath()
+  g.arc(32, 32, 6, 0, Math.PI * 2)
+  g.fill()
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -401,6 +427,14 @@ export class SpaceScene {
   private bar: THREE.Points | null = null
   private local: THREE.Group | null = null
   private galaxyMarks = new Map<string, THREE.Points>()
+  private catPts = new Map<CatalogId, THREE.Points>()
+  private catOn: CatalogLayers = {
+    pulsars: false,
+    magnetars: false,
+    globulars: false,
+    exoplanets: false,
+  }
+  private catMark: THREE.Sprite | null = null
   private galaxyBase = new Map<string, THREE.Vector3>()
   driven = false
   paused = false
@@ -1033,6 +1067,13 @@ export class SpaceScene {
   }
 
   private galaxyPos(id: string): THREE.Vector3 | null {
+    const c = parseCatalogId(id)
+    if (c) {
+      const pts = this.catPts.get(c.cat)
+      const a = pts?.geometry.getAttribute('position')
+      if (!pts || !a || c.k >= a.count) return null
+      return pts.localToWorld(new THREE.Vector3(a.getX(c.k), a.getY(c.k), a.getZ(c.k)))
+    }
     return this.labels.find((l) => l.id === id)?.pos.clone() ?? null
   }
 
@@ -1221,6 +1262,7 @@ export class SpaceScene {
     this.lastMove = NaN
     this.flyLag = null
     this.flyRate = 5
+    if (this.catMark && !(id && parseCatalogId(id))) this.catMark.visible = false
     this.solar?.highlight(id)
     if (!id || this.scale !== 'stars') this.showBall(null)
     if (this.close && this.close.id !== id) this.exitClose()
@@ -1264,6 +1306,24 @@ export class SpaceScene {
         .sub(this.controls.target)
         .normalize()
         .add(new THREE.Vector3(0, 0.4, 0))
+        .normalize()
+      return
+    }
+    if (this.scale === 'galaxy' && parseCatalogId(id)) {
+      const p = this.galaxyPos(id)
+      if (!p) return
+      const { cat, k } = parseCatalogId(id)!
+      this.markCatalog(cat, k)
+      this.controls.minDistance = 0.05
+      this.flying = true
+      this.flyGoal = null
+      this.flyRate = 3
+      this.flyDist = cat === 'exoplanets' ? 0.6 : cat === 'globulars' ? 6 : 3
+      this.flyDir
+        .copy(this.camera.position)
+        .sub(this.controls.target)
+        .normalize()
+        .add(new THREE.Vector3(0, 0.5, 0))
         .normalize()
       return
     }
@@ -1927,6 +1987,7 @@ export class SpaceScene {
         bestD = d
       }
     })
+    if (!best && this.scale === 'galaxy') return this.pickCatalog(x, y)
     if (best || this.scale !== 'lani' || !this.lani.galaxiesOn()) return best
     const w = this.el.clientWidth
     const h = this.el.clientHeight
@@ -1937,6 +1998,82 @@ export class SpaceScene {
       return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h }
     })
     return k >= 0 ? `g:${k}` : null
+  }
+
+  setGalaxyLayers(on: CatalogLayers) {
+    this.catOn = { ...on }
+    for (const id of Object.keys(on) as CatalogId[]) {
+      const pts = this.catPts.get(id)
+      if (pts) pts.visible = on[id]
+      else if (on[id]) void loadCatalog(id).then((rows) => this.buildCatalog(id, rows))
+    }
+  }
+
+  private buildCatalog(id: CatalogId, rows: Row[]) {
+    if (this.catPts.has(id)) return
+    const galaxy = this.groups.get('galaxy')
+    if (!galaxy || !this.local) return
+    const sun = sunLocal(0)
+    const pos: number[] = []
+    const col: number[] = []
+    const size: number[] = []
+    const c = new THREE.Color(CATALOG_COLOR[id])
+    const px = id === 'globulars' ? 8 : id === 'magnetars' ? 7 : 4.5
+    for (const r of rows) {
+      const v = sun.clone().add(gal(galactic(r[1], r[2]), r[3] / 1000))
+      pos.push(v.x, v.y, v.z)
+      col.push(c.r, c.g, c.b)
+      size.push(px)
+    }
+    const pts = points(pos, col, size, 1, 2.5)
+    pts.visible = this.catOn[id]
+    ;(id === 'globulars' ? galaxy : this.local).add(pts)
+    this.catPts.set(id, pts)
+    if (this.selected && parseCatalogId(this.selected)?.cat === id) this.select(this.selected)
+  }
+
+  private markCatalog(cat: CatalogId, k: number) {
+    const pts = this.catPts.get(cat)
+    const a = pts?.geometry.getAttribute('position')
+    if (!pts?.parent || !a) return
+    if (!this.catMark) {
+      this.catMark = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: markTexture(),
+          sizeAttenuation: false,
+          depthTest: false,
+          transparent: true,
+        }),
+      )
+      this.catMark.scale.setScalar(0.035)
+      this.catMark.renderOrder = 10
+    }
+    pts.parent.add(this.catMark)
+    this.catMark.position.set(a.getX(k), a.getY(k), a.getZ(k))
+    this.catMark.visible = true
+  }
+
+  private pickCatalog(x: number, y: number): string | null {
+    const w = this.el.clientWidth
+    const h = this.el.clientHeight
+    const v = new THREE.Vector3()
+    let best: string | null = null
+    let bestD = 9
+    for (const [id, pts] of this.catPts) {
+      if (!pts.visible) continue
+      const a = pts.geometry.getAttribute('position')
+      pts.updateMatrixWorld()
+      for (let k = 0; k < a.count; k++) {
+        v.set(a.getX(k), a.getY(k), a.getZ(k)).applyMatrix4(pts.matrixWorld).project(this.camera)
+        if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1) continue
+        const d = Math.hypot(((v.x + 1) / 2) * w - x, ((1 - v.y) / 2) * h - y)
+        if (d < bestD) {
+          bestD = d
+          best = `c:${id}:${k}`
+        }
+      }
+    }
+    return best
   }
 
   setLaniLayers(on: LaniLayers) {

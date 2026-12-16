@@ -12,6 +12,7 @@ import { GALAXY_OBJECTS, GALAXY_OBJECT, galaxyPhotos } from '../../lib/galaxyObj
 import { GROUP_OBJECTS, GROUP_OBJECT } from '../../lib/groupObjects'
 import { LANI_ITEMS, laniItem, laniPhotos } from '../../lib/laniScene'
 import { WEB_ITEMS, webItem, webPhotos } from '../../lib/webScene'
+import { catalogItem } from '../../lib/galaxyCatalogs'
 
 const props = defineProps<{
   id: string
@@ -51,13 +52,15 @@ const obj = computed(
       ? laniItem(props.id)
       : props.set === 'web'
         ? webItem(props.id)
-        : map.get(props.id))!,
+        : (map.get(props.id) ?? catalogItem(props.id)))!,
 )
 const photos = computed(() => {
   if (props.set === 'lani') return laniPhotos(props.id)
   if (props.set === 'web') return webPhotos(props.id)
   return galaxyPhotos(props.id)
 })
+const simbad = computed(() => obj.value.facts.some(([k]) => k === '光譜型' || k.startsWith('Gaia')))
+const gaia = computed(() => obj.value.facts.some(([k]) => k.startsWith('Gaia')))
 const list = computed(() => all.filter((o) => o.group === obj.value.group))
 const index = computed(() => list.value.findIndex((o) => o.id === props.id))
 const prev = computed(() => list.value[(index.value - 1 + list.value.length) % list.value.length]!)
@@ -98,6 +101,15 @@ const next = computed(() => list.value[(index.value + 1) % list.value.length]!)
       </dl>
       <p v-for="(s, i) in obj.text" :key="i" class="text">{{ t(s) }}</p>
       <p v-if="obj.group === 'arm'" class="credit">{{ t('旋臂位置：Reid 等人 2019') }}</p>
+      <p v-if="simbad" class="credit">
+        {{ t('數值：')
+        }}<a href="https://simbad.cds.unistra.fr/simbad/" target="_blank" rel="noopener">SIMBAD</a
+        ><template v-if="gaia"
+          >、<a href="https://www.cosmos.esa.int/web/gaia/dr3" target="_blank" rel="noopener"
+            >ESA/Gaia/DPAC</a
+          ></template
+        >
+      </p>
     </div>
     <nav v-if="list.length > 1" class="steps" :aria-label="t('其他天體')">
       <button type="button" @click="emit('pick', prev.id)">
@@ -202,6 +214,11 @@ h2 {
   margin: 0.2rem 0 0;
   color: var(--muted);
   font-size: 0.75rem;
+}
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .steps {
   display: flex;

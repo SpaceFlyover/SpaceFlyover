@@ -6,6 +6,7 @@ import { PLANETS, planetXYZ, type Planet } from './spaceData'
 import { VOYAGER_1, VOYAGER_2 } from './voyagerPath'
 import { t } from '../i18n'
 import { bigNum, num } from '../i18n/units'
+import { photoLink } from './photoLinks'
 
 const files = import.meta.glob('../assets/solar/*.webp', {
   eager: true,
@@ -1641,13 +1642,22 @@ export function photoURL(b: Body): string | undefined {
   return b.photo ? asset(`photo-${b.photo}`) : undefined
 }
 
-export function gallery(b: Body): { url: string; credit: string; caption?: string }[] {
-  const out: { url: string; credit: string; caption?: string }[] = []
+type GalleryPhoto = { url: string; credit: string; caption?: string; link?: string }
+
+export function gallery(b: Body): GalleryPhoto[] {
+  const out: GalleryPhoto[] = []
   const main = photoURL(b)
-  if (main) out.push({ url: main, credit: b.photoCredit ?? '', caption: b.photoCaption })
+  if (main)
+    out.push({
+      url: main,
+      credit: b.photoCredit ?? '',
+      caption: b.photoCaption,
+      link: b.photo ? photoLink('solar', b.photo) : undefined,
+    })
   for (const p of b.more ?? []) {
     const url = asset(`photo-${p.file}`)
-    if (url) out.push({ url, credit: p.credit, caption: p.caption })
+    if (url)
+      out.push({ url, credit: p.credit, caption: p.caption, link: photoLink('solar', p.file) })
   }
   return out
 }

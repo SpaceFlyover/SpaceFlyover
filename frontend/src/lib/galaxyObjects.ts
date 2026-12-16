@@ -5,6 +5,7 @@
 import { t } from '../i18n'
 import { bigNum } from '../i18n/units'
 import { ARMS, ARM_PERIOD, R0_LY, SUN_PERIOD, armRadius } from './milkyWay'
+import { photoLink } from './photoLinks'
 
 export type GalaxyGroup = 'main' | 'nebula' | 'star' | 'arm'
 export type Frame = 'center' | 'local' | 'halo' | 'arm'
@@ -141,6 +142,9 @@ const BODIES: GalaxyObject[] = [
     view: 4,
     facts: [
       ['離太陽', '7,300 光年'],
+      ['光譜型', 'O9.7 Iab'],
+      ['視星等', '8.9'],
+      ['Gaia DR3 視差', '0.444 毫角秒'],
       ['黑洞質量', '太陽的 21 倍'],
       ['發現', '1964 年'],
     ],
@@ -386,6 +390,8 @@ const MORE: GalaxyObject[] = [
     RSG,
     [
       ['離太陽', '約 3,800 光年'],
+      ['光譜型', 'M5 Iae'],
+      ['視星等', '約 8.7'],
       ['半徑', '太陽的約 1,420 倍'],
       ['星座', '大犬座'],
     ],
@@ -744,6 +750,8 @@ const MORE: GalaxyObject[] = [
     RSG,
     [
       ['離太陽', '約 550 光年'],
+      ['光譜型', 'M1–M2 Ia–Iab'],
+      ['視星等', '約 0.4，會變'],
       ['半徑', '太陽的約 760 倍'],
       ['星座', '獵戶座'],
     ],
@@ -763,6 +771,8 @@ const MORE: GalaxyObject[] = [
     RSG,
     [
       ['離太陽', '約 550 光年'],
+      ['光譜型', 'M1.5 Iab'],
+      ['視星等', '0.91'],
       ['半徑', '太陽的約 680 倍'],
       ['星座', '天蠍座'],
     ],
@@ -779,6 +789,8 @@ const MORE: GalaxyObject[] = [
     '#bcd4ff',
     [
       ['離太陽', '約 860 光年'],
+      ['光譜型', 'B8 Ia'],
+      ['視星等', '0.13'],
       ['半徑', '太陽的約 74 倍'],
       ['星座', '獵戶座'],
     ],
@@ -795,6 +807,8 @@ const MORE: GalaxyObject[] = [
     '#e8f0ff',
     [
       ['離太陽', '約 1,500 到 2,600 光年'],
+      ['光譜型', 'A2 Ia'],
+      ['視星等', '1.25'],
       ['星座', '天鵝座'],
     ],
     ['天津四是夏季大三角的其中一顆。', '它離我們很遠，卻還是很亮，所以本身非常亮。'],
@@ -1164,6 +1178,7 @@ const MORE: GalaxyObject[] = [
     '#9fc4ff',
     [
       ['離太陽', '約 1,560 光年'],
+      ['Gaia DR3 視差', '2.07 毫角秒'],
       ['黑洞質量', '太陽的約 10 倍'],
       ['發現', '2022 年'],
     ],
@@ -1183,6 +1198,7 @@ const MORE: GalaxyObject[] = [
     '#9fc4ff',
     [
       ['離太陽', '約 1,900 光年'],
+      ['Gaia DR3 視差', '1.64 毫角秒'],
       ['黑洞質量', '太陽的約 33 倍'],
       ['發現', '2024 年'],
     ],
@@ -1199,6 +1215,8 @@ const MORE: GalaxyObject[] = [
     '#9fc4ff',
     [
       ['離太陽', '約 7,800 光年'],
+      ['光譜型', 'K0 III'],
+      ['Gaia DR3 視差', '0.30 毫角秒'],
       ['黑洞質量', '太陽的約 9 倍'],
       ['星座', '天鵝座'],
     ],
@@ -1218,6 +1236,8 @@ const MORE: GalaxyObject[] = [
     '#fff2c8',
     [
       ['離太陽', '約 430 光年'],
+      ['光譜型', 'F8 Ib'],
+      ['視星等', '2.02'],
       ['半徑', '太陽的約 46 倍'],
       ['星座', '小熊座'],
     ],
@@ -1237,6 +1257,8 @@ const MORE: GalaxyObject[] = [
     '#f4f0ff',
     [
       ['離太陽', '約 310 光年'],
+      ['光譜型', 'A9 II'],
+      ['視星等', '−0.74'],
       ['半徑', '太陽的約 71 倍'],
       ['星座', '船底座'],
     ],
@@ -1765,6 +1787,34 @@ const EXTRA_PHOTOS: Record<string, Photo[]> = {
       caption: 'VLTI 重建的心宿二表面影像。',
     },
   ],
+  canopus: [
+    {
+      file: 'canopus-1',
+      credit: 'NASA',
+      caption: '國際太空站上的太空人拍到的老人星。',
+    },
+  ],
+  deneb: [
+    {
+      file: 'deneb-1',
+      credit: 'Giuseppe Donatiello',
+      caption: '天鵝座的天津四到天津一。',
+    },
+  ],
+  hyades: [
+    {
+      file: 'hyades-1',
+      credit: 'NOIRLab/NSF/AURA/Digitized Sky Survey 2',
+      caption: '畢宿星團的廣角照片。',
+    },
+  ],
+  rigel: [
+    {
+      file: 'rigel-1',
+      credit: 'NASA/STScI Digitized Sky Survey/Noel Carboni',
+      caption: '參宿七照亮的女巫頭星雲 IC 2118。',
+    },
+  ],
   polaris: [
     {
       file: 'polaris-1',
@@ -1901,12 +1951,16 @@ const EXTRA_PHOTOS: Record<string, Photo[]> = {
   ],
 }
 
-export function galaxyPhotos(id: string): { url: string; credit: string; caption: string }[] {
+export function galaxyPhotos(
+  id: string,
+): { url: string; credit: string; caption: string; link?: string }[] {
   const own = GALAXY_OBJECT.get(id)?.photo
   const key = id.startsWith('arm-') ? 'arm' : id
   return [...(own ? [own] : []), ...(EXTRA_PHOTOS[key] ?? [])].flatMap((p) => {
     const url = photos[`../assets/galaxy/photo-${p.file}.webp`]
-    return url ? [{ url, credit: p.credit, caption: p.caption }] : []
+    return url
+      ? [{ url, credit: p.credit, caption: p.caption, link: photoLink('galaxy', p.file) }]
+      : []
   })
 }
 

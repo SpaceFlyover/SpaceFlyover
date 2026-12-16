@@ -8,6 +8,7 @@ import cmbUrl from '../assets/web/cmb.webp'
 import { CMB_R, SGX, SGY, SGZ, WEB_OBJECT, WEB_OBJECTS, webPos } from './webObjects'
 import { lyText, type LaniLabel } from './laniScene'
 import { t } from '../i18n'
+import { photoLink } from './photoLinks'
 
 // 星系和類星體：DESI DR1，DESI Collaboration 2025。類星體：Quaia，Storey-Fisher 等人 2024。
 // 微波背景：WMAP 九年資料，NASA / WMAP Science Team。單位是億光年，xz 是超星系平面
@@ -222,7 +223,9 @@ const PHOTOS = import.meta.glob('../assets/web/photo-*.webp', {
 export function webPhotos(id: string) {
   return (WEB_OBJECT.get(id)?.photos ?? []).flatMap((p) => {
     const url = PHOTOS[`../assets/web/photo-${p.file}.webp`]
-    return url ? [{ url, credit: p.credit, caption: p.caption }] : []
+    return url
+      ? [{ url, credit: p.credit, caption: p.caption, link: photoLink('web', p.file) }]
+      : []
   })
 }
 

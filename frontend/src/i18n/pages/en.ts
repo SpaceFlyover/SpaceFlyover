@@ -59,13 +59,17 @@ const pages: Pages = {
             'HYG Database v4.1 by David Nash, CC BY-SA 4.0. Constellation lines from d3-celestial.',
           ],
           ['Exoplanets', 'NASA Exoplanet Archive.'],
+          ['Pulsars', 'ATNF Pulsar Catalogue v2.6, Manchester et al. 2005.'],
+          ['Magnetars', 'McGill Online Magnetar Catalog, Olausen & Kaspi 2014.'],
+          ['Globular clusters', 'Harris 1996, 2010 edition.'],
+          ['Star data', 'SIMBAD, CDS Strasbourg. Parallaxes from ESA Gaia DR3.'],
           [
             'Galaxies and cosmic structure',
             '2MASS Redshift Survey, Cosmicflows-4, DESI DR1, Quaia, WMAP.',
           ],
           [
             'Photos',
-            'NASA, ESA, the Hubble and Webb space telescopes and others. Each photo shows its credit.',
+            'NASA, ESA, the Hubble and Webb space telescopes and others. Each photo shows its credit with a link to the source page.',
           ],
           ['Starlink model', 'Malacodart, CC BY 4.0.'],
         ],

@@ -175,7 +175,13 @@ const next = computed(() => STARS[(index.value + 1) % STARS.length]!)
         </div>
         <figcaption>
           <span v-if="photo.caption" class="cap">{{ t(photo.caption) }}</span>
-          <span class="by">{{ t('照片：{credit}', { credit: t(photo.credit) }) }}</span>
+          <span class="by"
+            >{{ t('照片：')
+            }}<a v-if="photo.link" :href="photo.link" target="_blank" rel="noopener">{{
+              t(photo.credit)
+            }}</a
+            ><template v-else>{{ t(photo.credit) }}</template></span
+          >
         </figcaption>
       </figure>
 
@@ -438,6 +444,14 @@ figcaption {
 .by {
   color: var(--muted);
   font-size: 0.6875rem;
+}
+.by a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.by a:hover {
+  color: var(--text);
 }
 @media (prefers-reduced-motion: reduce) {
   .next-enter-active,

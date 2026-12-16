@@ -8,6 +8,7 @@ import { m87, type SpaceModel } from './blackHole'
 import { locale, t } from '../i18n'
 import { bigNum, num } from '../i18n/units'
 import { LANI_OBJECT, LANI_OBJECTS, LY_PER_UNIT, laniPos, laniRaDec } from './laniObjects'
+import { photoLink } from './photoLinks'
 
 // 星系：2MASS 紅移巡天，Huchra 等人 2012。流線和邊界：Cosmicflows-4，Courtois 等人 2023、Dupuy 和 Courtois 2023
 // 單位是 Mpc/h，xz 是超星系平面
@@ -174,7 +175,9 @@ const PHOTOS = import.meta.glob('../assets/lani/photo-*.webp', {
 export function laniPhotos(id: string) {
   return (LANI_OBJECT.get(id)?.photos ?? []).flatMap((p) => {
     const url = PHOTOS[`../assets/lani/photo-${p.file}.webp`]
-    return url ? [{ url, credit: p.credit, caption: p.caption, by: p.by }] : []
+    return url
+      ? [{ url, credit: p.credit, caption: p.caption, by: p.by, link: photoLink('lani', p.file) }]
+      : []
   })
 }
 
