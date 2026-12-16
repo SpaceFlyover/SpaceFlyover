@@ -8,9 +8,17 @@ SPDX-License-Identifier: AGPL-3.0-only
 import { computed, ref, shallowRef, watch } from 'vue'
 import { t } from '../../i18n'
 import { ORBITS, displayName, type Meta } from '../../lib/satellites'
+import { SCALES } from '../../lib/spaceData'
+import { searchSpace, type IndexScale } from '../../lib/spaceIndex'
 
 const props = defineProps<{ meta: Meta | null; sky?: boolean }>()
-const emit = defineEmits<{ select: [i: number]; sky: [ra: number, dec: number, kind: SkyKind] }>()
+const emit = defineEmits<{
+  select: [i: number]
+  sky: [ra: number, dec: number, kind: SkyKind]
+  space: [scale: IndexScale, id: string]
+}>()
+
+type Hit = { key: string; name: string; raw: string; orbit: string; go: () => void }
 
 type SkyKind = 'names' | 'zodiac' | 'cn' | 'in' | 'ar'
 type SkyItem = { n: string; zh?: string; at: number[]; kind: SkyKind }
@@ -45,7 +53,7 @@ const loose = (v: string) => v.toUpperCase().replace(/[\s\-_.()/]/g, '')
 const skyResults = computed(() => {
   const s = q.value.trim().toUpperCase()
   if (!s) return []
-  const out: { i: number; name: string; raw: string; orbit: string }[] = []
+  const out: Hit[] = []
   const list = skyList.value
   for (let i = 0; i < list.length && out.length < 8; i++) {
     const x = list[i]!
@@ -54,22 +62,34 @@ const skyResults = computed(() => {
     if (hit) {
       const label = x.zh ? `${name}・${t(x.zh)}` : name
       out.push({
-        i,
+        key: `k${i}`,
         name: label,
         raw: label,
         orbit: t(SKY_KINDS.find((k) => k.id === x.kind)!.name),
+        go: () => emit('sky', x.at[0]!, x.at[1]!, x.kind),
       })
     }
   }
   return out
 })
 
-const results = computed(() => {
-  if (props.sky) return skyResults.value
+const spaceResults = computed<Hit[]>(() =>
+  searchSpace(q.value.trim()).map((e) => ({
+    key: `${e.scale}:${e.id}`,
+    name: t(e.name),
+    raw: t(e.name),
+    orbit: e.kind
+      ? `${t(e.kind)}・${t(SCALES.find((x) => x.id === e.scale)!.label)}`
+      : t(SCALES.find((x) => x.id === e.scale)!.label),
+    go: () => emit('space', e.scale, e.id),
+  })),
+)
+
+const satResults = computed(() => {
   const m = props.meta
   const s = q.value.trim().toUpperCase()
   if (!m || !s) return []
-  const out: { i: number; name: string; raw: string; orbit: string }[] = []
+  const out: Hit[] = []
   const isNum = /^\d+$/.test(s)
   const key = loose(s)
   for (let i = 0; i < m.names.length && out.length < 8; i++) {
@@ -80,15 +100,25 @@ const results = computed(() => {
       : raw.includes(s) ||
         (name !== raw && name.toUpperCase().includes(s)) ||
         (key.length > 1 && (loose(raw).includes(key) || loose(name).includes(key)))
-    if (hit) out.push({ i, name, raw, orbit: t(ORBITS[m.orbit[i]!]!.label) })
+    if (hit)
+      out.push({
+        key: `s${i}`,
+        name,
+        raw,
+        orbit: t(ORBITS[m.orbit[i]!]!.label),
+        go: () => emit('select', i),
+      })
   }
   return out
 })
 
-function choose(i: number) {
-  const x = props.sky ? skyList.value[i] : null
-  if (x) emit('sky', x.at[0]!, x.at[1]!, x.kind)
-  else emit('select', i)
+const results = computed(() => {
+  const near = props.sky ? skyResults.value : satResults.value
+  return [...spaceResults.value, ...near].slice(0, 10)
+})
+
+function choose(r: Hit) {
+  r.go()
   q.value = ''
   open.value = false
   input.value?.blur()
@@ -106,7 +136,7 @@ function onKey(e: KeyboardEvent) {
   } else if (e.key === 'Enter') {
     e.preventDefault()
     const r = results.value[active.value]
-    if (r) choose(r.i)
+    if (r) choose(r)
   } else if (e.key === 'Escape') {
     if (q.value || open.value) e.stopPropagation()
     q.value = ''
@@ -124,7 +154,7 @@ defineExpose({ focus: () => input.value?.focus() })
 
 <template>
   <div class="search" role="search">
-    <label for="sat-q" class="visually-hidden">{{ sky ? t('搜尋星空') : t('搜尋衛星') }}</label>
+    <label for="sat-q" class="visually-hidden">{{ t('搜尋') }}</label>
     <span class="mi" aria-hidden="true">search</span>
     <input
       id="sat-q"
@@ -134,7 +164,7 @@ defineExpose({ focus: () => input.value?.focus() })
       role="combobox"
       autocomplete="off"
       spellcheck="false"
-      :placeholder="sky ? t('搜尋星名或星座') : t('搜尋名稱或編號')"
+      :placeholder="sky ? t('搜尋星名、星座或天體') : t('搜尋衛星或天體')"
       maxlength="40"
       aria-autocomplete="list"
       aria-controls="sat-q-list"
@@ -150,18 +180,18 @@ defineExpose({ focus: () => input.value?.focus() })
       <li
         v-for="(r, k) in results"
         :id="`sat-q-${k}`"
-        :key="r.i"
+        :key="r.key"
         role="option"
         :aria-selected="k === active"
-        @mousedown.prevent="choose(r.i)"
+        @mousedown.prevent="choose(r)"
         @mouseenter="active = k"
       >
         <span class="name">{{ r.name }}</span>
         <span class="sub">{{ r.name === r.raw ? '' : r.raw + '・' }}{{ r.orbit }}</span>
       </li>
     </ul>
-    <p v-if="open && q.trim() && (sky || meta) && !results.length" class="empty" role="status">
-      {{ sky ? t('找不到這個星名') : t('找不到這顆衛星') }}
+    <p v-if="open && q.trim() && !results.length" class="empty" role="status">
+      {{ t('找不到符合的結果') }}
     </p>
   </div>
 </template>
@@ -214,18 +244,6 @@ kbd {
 .search:focus-within kbd {
   display: none;
 }
-@media (max-width: 48em) {
-  kbd {
-    display: none;
-  }
-  ul,
-  .empty {
-    position: fixed;
-    top: 3.75rem;
-    left: 0.5rem;
-    right: 0.5rem;
-  }
-}
 ul,
 .empty {
   position: absolute;
@@ -263,5 +281,18 @@ li[aria-selected='true'] {
 .sub {
   color: var(--muted);
   font-size: 0.75rem;
+}
+@media (max-width: 48em) {
+  kbd {
+    display: none;
+  }
+  ul,
+  .empty {
+    position: fixed;
+    top: 3.75rem;
+    left: 0.5rem;
+    right: 0.5rem;
+    z-index: 42;
+  }
 }
 </style>

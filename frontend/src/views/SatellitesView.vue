@@ -1280,6 +1280,16 @@ function lookSky(ra: number, dec: number, kind: SkyLayer) {
   space.value?.lookSky(ra, dec)
 }
 
+async function pickFromIndex(s: Scale, id: string) {
+  if (scale.value !== s) {
+    if (traveling.value) return
+    await travelTo(s)
+    await nextFrame()
+    await nextFrame()
+  }
+  pickSpace(id)
+}
+
 async function pickFromSearch(i: number) {
   if (scale.value !== 'earth') {
     if (traveling.value) return
@@ -1821,6 +1831,7 @@ onBeforeUnmount(() => {
             :sky="scale === 'sky'"
             @select="pickFromSearch"
             @sky="lookSky"
+            @space="pickFromIndex"
           />
           <NavButton kind="stats" text />
           <NavButton kind="about" />
