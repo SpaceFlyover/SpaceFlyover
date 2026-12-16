@@ -53,7 +53,10 @@ const GROUPS: { title: string; ids: string[] }[] = [
     ],
   },
   { title: '矮行星', ids: ['ceres', 'pluto', 'haumea', 'makemake', 'eris'] },
-  { title: '其他', ids: ['halley', 'belt', 'kuiper', 'voyager1', 'voyager2'] },
+  {
+    title: '其他',
+    ids: ['halley', 'c67p', 'vesta', 'bennu', 'apophis', 'belt', 'kuiper', 'voyager1', 'voyager2'],
+  },
 ]
 
 const open = ref(typeof window === 'undefined' || window.matchMedia('(min-width: 48em)').matches)

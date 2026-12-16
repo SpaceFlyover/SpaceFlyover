@@ -85,7 +85,8 @@ export class SolarSystem {
         if (prev) orbit.push(prev.x, prev.y, prev.z, v.x, v.y, v.z)
         prev = v
       }
-      const base = b.kind === '彗星' ? 0.2 : b.kind === '矮行星' ? 0.08 : 0.35
+      const base =
+        b.kind === '彗星' ? 0.2 : b.kind === '矮行星' || b.kind === '小行星' ? 0.08 : 0.35
       const line = lines(orbit, b.color, base)
       this.keep(line)
       this.orbits.set(b.id, { line, base })

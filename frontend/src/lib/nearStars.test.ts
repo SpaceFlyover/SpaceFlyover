@@ -8,7 +8,7 @@ import { closest } from './spaceData'
 
 describe('nearStars', () => {
   it('每顆星都有資料', () => {
-    expect(STARS.length).toBe(25)
+    expect(STARS.length).toBe(26)
     for (const s of STARS) {
       expect(s.spec).toBeTruthy()
       expect(s.mag).toBeTypeOf('number')

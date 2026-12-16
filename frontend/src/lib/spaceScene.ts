@@ -1075,6 +1075,7 @@ export class SpaceScene {
         pos: this.solar!.position(b.id)!,
         big: b.id === 'sun',
         near: b.parent ? 30 : undefined,
+        rank: b.kind === '小行星' || b.id === 'c67p' ? 10 : undefined,
       }))
     if (s === 'stars')
       return [
